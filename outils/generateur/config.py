@@ -63,10 +63,14 @@ def works(keys, root, fn, **kw):
 
 # ---------- Données structurées ------------------------------------------------
 
+# Le studio est basé à Menton (ville seulement : pas d'adresse postale publiée ici) et travaille partout en France.
+ADRESSE = {"@type": "PostalAddress", "addressLocality": "Menton", "postalCode": "06500", "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"}
+ZONE = [{"@type": "City", "name": "Menton"}, {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}, {"@type": "Country", "name": "France"}]
+
 ORG = {"@type": "Organization", "@id": O + "#studio", "name": "MTX Studio", "url": O,
        "logo": O + "assets/img/apple-touch-icon.png", "image": O + "assets/img/og-mtx-studio.png", "email": "mtxstudio@proton.me",
-       "description": "MTX Studio conçoit des sites internet, des applications (iPhone, iPad, Apple Watch, Mac, web) et des solutions d’intelligence artificielle pour les entreprises.",
-       "alternateName": ["MTX Développement", "MTX"], "areaServed": {"@type": "Country", "name": "France"}, "knowsLanguage": "fr",
+       "description": "MTX Studio, studio indépendant basé à Menton, conçoit des sites internet, des applications (iPhone, iPad, Apple Watch, Mac, web) et des solutions d’intelligence artificielle pour les entreprises.",
+       "alternateName": ["MTX Développement", "MTX"], "address": ADRESSE, "areaServed": ZONE, "knowsLanguage": "fr",
        "contactPoint": {"@type": "ContactPoint", "email": "mtxstudio@proton.me", "contactType": "sales", "availableLanguage": ["fr"]},
        "knowsAbout": ["Création de sites internet", "Refonte de sites internet", "Référencement naturel", "Développement d’applications iOS", "Développement d’applications macOS", "Swift", "SwiftUI", "Applications web", "TypeScript", "React", "Python", "Intelligence artificielle", "IA locale", "Assistants documentaires", "Automatisation"],
        "makesOffer": [
@@ -79,7 +83,7 @@ ITEMS = {"@type": "ItemList", "@id": O + "#realisations", "name": "Réalisations
 
 def service(path, nom, stype, desc, audience, catalog=None):
     s = {"@type": "Service", "@id": O + path + "#service", "name": nom, "serviceType": stype, "url": O + path, "description": desc,
-         "provider": {"@id": O + "#studio"}, "areaServed": {"@type": "Country", "name": "France"}, "availableLanguage": "fr",
+         "provider": {"@id": O + "#studio"}, "areaServed": ZONE, "availableLanguage": "fr",
          "audience": {"@type": "BusinessAudience", "audienceType": audience}}
     if catalog: s["hasOfferCatalog"] = catalog
     return s
@@ -97,29 +101,29 @@ WEB_SERVICE_DESC = "Sites vitrines, sites sur mesure et boutiques en ligne pour 
 
 PAGES = [
     dict(out='index.html', path='', root='', body='accueil.html', css=['mtx.css'], js=['site.js', 'contact.js'],
-         title='MTX Studio · Sites internet, applications et IA sur mesure',
-         desc='Sites internet, applications iPhone, Mac et web et outils d’IA sur mesure, conçus et codés sans sous-traitance. Prix fixe écrit, devis gratuit sous 24 h.',
+         title='MTX Studio, Menton · Sites internet, apps et IA sur mesure',
+         desc='Studio à Menton : sites internet, applications iPhone, Mac et web et outils d’IA sur mesure, codés sans sous-traitance. Prix fixe, devis gratuit sous 24 h.',
          about=O + '#studio', ld=[ORG, SITE_LD, ITEMS],
          hub=True,
          tokens={'WORKS_HUB': works(ORDRE, '', work_index), 'WORKS_PREVIEW': works(ORDRE, '', work_preview)}),
     dict(out='sites-internet/index.html', path='sites-internet/', root='../', pole='web', lnav='apercu', body='web.html',
          css=['mtx.css'], js=['site.js', 'pole.js', 'contact.js'],
-         title='Création de site internet et de site vitrine · MTX Studio',
-         desc='Création de site vitrine, sur mesure ou boutique pour entreprise : rapide, adapté au mobile, pensé pour Google. Prix fixe sur devis gratuit, sous 24 h.',
+         title='Création de site internet et site vitrine à Menton · MTX Studio',
+         desc='Création de site vitrine, sur mesure ou boutique à Menton, sur la Côte d’Azur et partout en France : rapide, pensé pour Google. Devis gratuit sous 24 h.',
          og='og-sites-internet.png', og_alt='MTX Studio, création de sites internet pour les entreprises',
          crumbs=[('Sites internet', 'sites-internet/')], about=O + 'sites-internet/#service',
          ld=[lambda b: service('sites-internet/', 'Création et refonte de sites internet pour entreprises', 'Création de site internet', WEB_SERVICE_DESC, 'Entreprises, indépendants, commerces, PME, startups et associations')],
          tokens={'WORKS_WEB': works(['volta', 'startup3d', 'knowledge-ai', 'steno', 'kompagnion', 'mue'], '../', work_fig, idp='w-')}),
     dict(out='sites-internet/tarifs/index.html', path='sites-internet/tarifs/', root='../../', pole='web', lnav='tarifs', body='web-tarifs.html',
          css=['mtx.css'], js=['site.js', 'pole.js', 'contact.js'],
-         title='Formules de site internet : vitrine, sur mesure, boutique · MTX Studio',
+         title='Formules de site vitrine, sur mesure ou boutique · MTX Studio',
          desc='Site d’une page, vitrine, sur mesure ou boutique : ce que comprend chaque formule, les frais annexes, et une demande de devis gratuite, chiffrée sous 24 h.',
          og='og-sites-internet.png', og_alt='Formules de création de site internet, MTX Studio',
          crumbs=[('Sites internet', 'sites-internet/'), ('Tarifs', 'sites-internet/tarifs/')], about=O + 'sites-internet/#service',
          ld=[lambda b: service('sites-internet/', 'Création et refonte de sites internet pour entreprises', 'Création de site internet', WEB_SERVICE_DESC, 'Entreprises, indépendants, commerces, PME, startups et associations', web_catalog(b))]),
     dict(out='sites-internet/refonte/index.html', path='sites-internet/refonte/', root='../../', pole='web', lnav='refonte', body='web-refonte.html',
          css=['mtx.css'], js=['site.js', 'pole.js', 'contact.js'],
-         title='Refonte de site internet sans perdre son référencement · MTX Studio',
+         title='Refonte de site internet sans perdre son SEO · MTX Studio',
          desc='Refonte de site internet sans perdre votre référencement : audit gratuit, redirections, site plus rapide et adapté au mobile. Devis gratuit sous 24 h.',
          og='og-sites-internet.png', og_alt='Refonte de site internet, MTX Studio',
          crumbs=[('Sites internet', 'sites-internet/'), ('Refonte', 'sites-internet/refonte/')], about=O + 'sites-internet/refonte/#service',

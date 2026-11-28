@@ -150,7 +150,7 @@ def footer(p):
             f'    </div>\n'
             f'    <div class="foot-bottom">\n'
             f'      <span>© 2026 MTX Studio (MTX Développement)</span>\n'
-            f'      <span>Studio indépendant, partout en France</span>\n'
+            f'      <span>Studio indépendant à Menton, partout en France</span>\n'
             f'      <button class="push" type="button" data-theme-toggle><span data-theme-label>Thème sombre</span></button>\n'
             f'      <a href="#contenu" data-top>Haut de page ↑</a>\n'
             f'    </div>\n  </div>\n</footer>\n')

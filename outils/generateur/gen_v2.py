@@ -187,21 +187,6 @@ def versionne(dossier, nom):
     nom = nom.split('?')[0]
     return f'{nom}?v={empreinte(os.path.join(ASSETS, dossier, nom))}'
 
-def minifie_css(css):
-    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
-    css = re.sub(r'\s+', ' ', css)
-    css = re.sub(r'\s*([{};])\s*', r'\1', css)
-    css = re.sub(r',\s+', ',', css)
-    css = re.sub(r':\s+', ':', css)
-    return css.replace(';}', '}').strip() + '\n'
-
-def regroupe_css():
-    """Assemble site.css et pole.css (les sources) en un seul fichier minifié : mtx.css."""
-    src = [os.path.join(ASSETS, 'css', n) for n in ('site.css', 'pole.css')]
-    corps = '/* MTX Studio — fichier assemblé par outils/generateur/gen.py depuis site.css et pole.css. Ne pas modifier à la main. */\n'
-    corps += ''.join(minifie_css(open(f, encoding='utf8').read()) for f in src)
-    open(os.path.join(ASSETS, 'css', 'mtx.css'), 'w', encoding='utf8').write(corps)
-
 # Scripts intégrés à l'en-tête et politique de sécurité du contenu (CSP). GitHub Pages n'envoie pas d'en-têtes
 # personnalisés : la CSP passe par une balise meta. Les deux scripts intégrés sont autorisés par leur empreinte
 # SHA-256 ; tout autre script doit être un fichier du site. Les attributs style="" restent autorisés.

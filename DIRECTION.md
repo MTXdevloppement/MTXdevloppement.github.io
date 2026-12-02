@@ -81,8 +81,8 @@ les sites des réalisations. Les captures existent en clair et en sombre : la pa
 - `assets/js/studio.js` (menu, thème, adresse ajustée, index des réalisations, rubrique en cours),
   `scene.js` (la scène de l’accueil), `pole.js` (vitrine, comparateur, devis, citations), `contact.js` (copie de
   l’adresse, partagé avec les réalisations).
-- `site.css`, `pole.css`, `mtx.css` et `site.js` restent pour les pages rangées dans `/realisations/`
-  (politiques de confidentialité des apps), qui gardent la présentation de la version 2.
+- `mtx.css` et `site.js` (version 2, figés) ne servent plus qu’aux pages rangées dans `/realisations/`
+  (politiques de confidentialité des apps), qui gardent leur présentation d’origine.
 
 ## 7. Ton
 

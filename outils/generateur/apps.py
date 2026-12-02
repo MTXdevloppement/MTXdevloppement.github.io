@@ -3,10 +3,13 @@
 # Les données décrites ici viennent du code des apps (autorisations Info.plist, frameworks, absence de réseau
 # et de SDK tiers), relu le 26 novembre 2026. Si une app change (pub, compte, serveur, statistiques), mettre
 # à jour sa fiche AVANT de publier la nouvelle version.
-# Usage (depuis la racine du dépôt, après gen.py) : python3 outils/generateur/apps.py .
+# Les politiques de confidentialité vivent dans /realisations/ : elles gardent le gabarit de la version 2
+# (gen_v2.py) et ne sont réécrites qu’avec l’option --confidentialite. La page d’assistance suit le site (gen.py).
+# Usage (depuis la racine du dépôt, après gen.py) : python3 outils/generateur/apps.py . [--apercu] [--confidentialite]
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
+import gen_v2
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 O = gen.O
@@ -135,20 +138,19 @@ def page_confidentialite(a):
     return p, body
 
 def page_assistance():
-    root = '../'
+    root = '{{ROOT}}'
     mail_assistance = gen.mailto('Assistance', 'Bonjour,\n\nApp :\nAppareil et version du système :\n\nMa question ou le problème rencontré :\n\n')
     mail_securite = gen.mailto('Signalement de sécurité', 'Bonjour,\n\nApp ou page concernée :\nDescription :\n\n')
     blocs = ''.join(f'''
       <h3 id="{a["slug"]}">{a["nom"]}</h3>
       <dl>
         <div><dt>Appareils</dt><dd>{a["appareils"]}, {a["systeme"]}</dd></div>
-        <div><dt>Liens</dt><dd><a href="{root}realisations/{a["slug"]}/">Site de l’app</a> · <a href="{root}realisations/{a["slug"]}/confidentialite/">Confidentialité</a> · <a href="{mail(a["nom"], "Assistance")}">Écrire à l’assistance</a></dd></div>
+        <div><dt>Liens</dt><dd><a href="{{{{BASE}}}}realisations/{a["slug"]}/">Site de l’app</a> · <a href="{{{{BASE}}}}realisations/{a["slug"]}/confidentialite/">Confidentialité</a> · <a href="{mail(a["nom"], "Assistance")}">Écrire à l’assistance</a></dd></div>
       </dl>''' for a in APPS)
-    body = f'''<div class="text-page">
-  <div class="wrap">
+    body = f'''  <div class="wrap">
     <header class="text-head">
-      <nav aria-label="Fil d’Ariane"><ol class="crumbs"><li><a href="{root}">MTX Studio</a></li><li aria-current="page">Assistance</li></ol></nav>
-      <h1 class="d1">Assistance des apps.</h1>
+      <nav aria-label="Fil d’Ariane"><ol class="path"><li><a href="{root}" translate="no">mtx-developpement.fr</a></li><li aria-current="page">assistance</li></ol></nav>
+      <h1 class="h1">Assistance des apps.</h1>
       <p class="lede">Une question, un problème, une idée pour l’une des apps de MTX Studio&#8239;? Écrivez directement au studio qui les développe&#8239;: réponse sous 24&nbsp;h ouvrées.</p>
     </header>
 
@@ -175,15 +177,15 @@ def page_assistance():
 
       <p class="note">Mise à jour le {MAJ}.</p>
     </div>
-  </div>
-</div>'''
-    p = dict(out='assistance/index.html', path='assistance/', root=root, css=['mtx.css'], js=['site.js', 'contact.js'],
+  </div>'''
+    p = dict(out='assistance/index.html', path='assistance/', main='text-page', js=['studio.js', 'contact.js'],
              title='Assistance des apps · MTX Studio',
              desc='Assistance des apps de MTX Studio (GoRun, Space, MTX Viewer, Triade, Kompagnion, Mue) : contact, confidentialité, suppression des données, conditions.',
              crumbs=[('Assistance', 'assistance/')])
     return p, body
 
 def build(p, body):
+    gen = gen_v2
     url = O + p['path']
     graph = [gen.breadcrumbs(p), {"@type": "WebPage", "@id": url + "#page", "url": url, "name": p['title'], "inLanguage": "fr-FR",
              "isPartOf": {"@id": O + "#site"}, "description": p['desc']}]
@@ -196,5 +198,7 @@ def build(p, body):
     print(f"{p['out']:46s} {len(out)//1024:3d} Ko")
 
 if __name__ == '__main__':
-    build(*page_assistance())
-    for a in APPS: build(*page_confidentialite(a))
+    p, body = page_assistance()
+    gen.build(p, body)
+    if '--confidentialite' in sys.argv:
+        for a in APPS: build(*page_confidentialite(a))

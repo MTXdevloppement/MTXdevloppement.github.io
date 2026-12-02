@@ -10,7 +10,7 @@ erreurs, avis = [], []
 
 pages = []
 for d, dirs, files in os.walk(RACINE):
-    dirs[:] = [x for x in dirs if not x.startswith('.') and x not in ('outils', 'node_modules')]
+    dirs[:] = [x for x in dirs if not x.startswith('.') and x not in ('outils', 'node_modules', 'apercu')]
     pages += [os.path.join(d, f) for f in files if f.endswith('.html')]
 
 cache = {}

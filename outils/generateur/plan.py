@@ -16,7 +16,7 @@ def lastmod(rel):
 
 pages = []
 for dirpath, dirs, files in os.walk(SITE):
-    dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d != 'outils' and d != 'node_modules')
+    dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in ('outils', 'node_modules', 'apercu'))
     for f in sorted(files):
         if not f.endswith('.html'): continue
         rel = os.path.relpath(os.path.join(dirpath, f), SITE)

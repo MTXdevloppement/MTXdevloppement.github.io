@@ -24,6 +24,10 @@
   --muted: #575E6B;      /* texte secondaire (5,9:1 sur le fond) */
   --line: #CDD1D8;       /* filets */
   --stamp: #2433E0;      /* encre de tampon : le seul accent */
+  /* dégradé du logo (X de l’ancien site) : couleurs d’origine sur fond sombre, version plus dense sur fond clair
+     pour garder un contraste d’au moins 3:1 sur les grands titres */
+  --grad-vif: linear-gradient(100deg, #2997ff 0%, #a78bfa 40%, #ff6ec7 75%, #ffb86b 100%);
+  --grad: linear-gradient(100deg, #1f6fe0 0%, #7357f0 40%, #d93a95 75%, #d8691a 100%);
   --on-stamp: #FFFFFF;
   --band: #0E1116;       /* bande sombre (fidélité, contact) */
   --on-band: #F1F2F4;
@@ -48,6 +52,7 @@
   --paper: #0C0E12; --card: #151920; --surface: #1B2029; --ink: #ECEEF2; --muted: #A0A7B4;
   --line: #2A303B; --stamp: #7684FF; --on-stamp: #0C0E12; --band: #161A23; --on-band: #ECEEF2;
   --band-muted: #A0A7B4; --band-line: #2C3240; --band-accent: #8B97FF; --warm: #A8825C;
+  --grad: var(--grad-vif);
   color-scheme: dark;
 }
 /* sombre: fin */
@@ -56,6 +61,7 @@
     --paper: #0C0E12; --card: #151920; --surface: #1B2029; --ink: #ECEEF2; --muted: #A0A7B4;
     --line: #2A303B; --stamp: #7684FF; --on-stamp: #0C0E12; --band: #161A23; --on-band: #ECEEF2;
     --band-muted: #A0A7B4; --band-line: #2C3240; --band-accent: #8B97FF; --warm: #A8825C;
+    --grad: var(--grad-vif);
     color-scheme: dark;
   }
 }
@@ -95,7 +101,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .menu-open .hd { background: var(--paper); }
 .hd-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--hd); }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
-.logo svg { width: 34px; height: 34px; flex: none; }
+.logo svg { width: 24px; height: 30px; flex: none; }
 .logo small { font-family: var(--font-body); font-weight: 500; font-size: .84rem; color: var(--muted); letter-spacing: 0; }
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav-links { display: flex; align-items: center; gap: 2px; }
@@ -172,7 +178,6 @@ body.menu-open { overflow: hidden; }
 .hero-title--md { font-size: clamp(2.7rem, 7.6vw, 7.2rem); }
 .hero-title .line { display: block; overflow: hidden; padding-bottom: .07em; margin-bottom: -.03em; }
 .hero-title .line > span { display: inline-block; }
-.hero-title em { font-style: normal; color: var(--stamp); }
 .hero-title .outline { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
 .hero-bottom { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 32px; align-items: end;
   margin-top: clamp(28px, 4vw, 48px); padding-top: 24px; border-top: 1px solid var(--line); }
@@ -575,7 +580,7 @@ a.row::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter
 /* ---------- Contact ---------- */
 .contact { padding-block: clamp(80px, 12vw, 170px); }
 .contact-title { font-size: clamp(2.8rem, 9vw, 8.4rem); line-height: .9; }
-.contact-title a { text-decoration: none; background: linear-gradient(var(--band-accent), var(--band-accent)) 0 100% / 0 .08em no-repeat; transition: background-size .7s var(--ease-out), color .4s; }
+.contact-title a { text-decoration: none; background: var(--grad) 0 100% / 0 .08em no-repeat; transition: background-size .7s var(--ease-out), color .4s; }
 @media (hover: hover) { .contact-title a:hover { background-size: 100% .08em; color: var(--band-accent); } }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin-top: clamp(40px, 5vw, 64px); align-items: start; }
 .contact-intro { color: var(--band-muted); max-width: 44ch; font-size: 1.08rem; }
@@ -654,9 +659,19 @@ a.row::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter
 }
 
 /* ---------- Marque ---------- */
-.lm-bg { fill: var(--ink); }
-.lm-m { stroke: var(--paper); }
-.lm-dot { fill: var(--stamp); }
-.ft .lm-bg { fill: var(--on-band); }
-.ft .lm-m { stroke: var(--band); }
-.ft .lm-dot { fill: #2433E0; }
+
+/* ---------- Dégradé du logo sur les titres ------------------------------------------------ */
+.band, .ft { --grad: var(--grad-vif); }
+h1 em, h2 em {
+  font-style: normal; color: var(--stamp);
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+h1 em::selection, h2 em::selection { -webkit-text-fill-color: var(--on-stamp); }
+@media (hover: hover) {
+  .offer a:hover h3 { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+}
+@media (forced-colors: active) {
+  h1 em, h2 em, .offer a:hover h3 { background: none; -webkit-text-fill-color: currentColor; color: CanvasText; }
+}

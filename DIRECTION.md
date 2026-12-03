@@ -30,8 +30,8 @@ mentions légales le précisent.
 
 ## 2. Couleur
 
-Une encre presque noire, un papier gris très clair, et **une seule couleur, le bleu tampon**, réservée à ce qui
-agit ou à ce qui est validé (tampons, lien actif, mot accentué d’un titre, étape en cours).
+Une encre presque noire, un papier gris très clair, le **bleu tampon** pour ce qui agit ou est validé (tampons,
+lien actif, étape en cours) et le **dégradé du logo** pour le mot clé des titres.
 
 | Rôle | Clair | Sombre |
 | --- | --- | --- |
@@ -43,6 +43,13 @@ agit ou à ce qui est validé (tampons, lien actif, mot accentué d’un titre, 
 | Filets | `#CDD1D8` | `#2A303B` |
 | Bleu tampon | `#2433E0` | `#7684FF` |
 | Bande sombre (contact, fidélité) | `#0E1116` | `#161A23` |
+
+**Logo et dégradé.** Le logo reste celui des versions précédentes : le X en dégradé `#2997ff` → `#a78bfa` →
+`#ff6ec7` → `#ffb86b` (`mtx-icone.svg`, sprite `#x-glyph` dans chaque page), suivi du nom « MTX Développement ».
+Le même dégradé colore le mot clé de chaque grand titre (`h1 em`, `h2 em`) et le titre d’une offre au survol.
+Sur fond sombre (thème sombre, bandes, pied de page) il garde ses couleurs d’origine ; sur fond clair il passe à
+une version plus dense (`#1f6fe0` → `#7357f0` → `#d93a95` → `#d8691a`) pour rester au-dessus de 3:1 sur les grands
+titres. Le bleu tampon reste la couleur des éléments d’interface.
 
 Le thème suit le réglage de l’appareil ; le bouton soleil / lune l’impose, et le choix (`mtx-theme`) est partagé avec
 les anciennes pages des réalisations.
@@ -78,8 +85,9 @@ les anciennes pages des réalisations.
 ## 6. Fichiers
 
 - `assets/css/vitrine.css` et `assets/js/vitrine.js` : la feuille et le script de tout le site, sans dépendance.
-- `film.js`, `projet.js`, `contact.js`, `site.js`, `film.css`, `projet.css`, `mtx-icone.svg` : utilisés uniquement
-  par les anciennes pages `/realisations/<app>/`, à garder tant qu’elles restent en ligne.
+- `film.js`, `projet.js`, `contact.js`, `site.js`, `film.css`, `projet.css` : utilisés uniquement par les anciennes
+  pages `/realisations/<app>/`, à garder tant qu’elles restent en ligne.
+- `assets/img/mtx-icone.svg` (favicon) et `apple-touch-icon.png` : le logo X de l’ancien site.
 
 ## 7. Ton
 

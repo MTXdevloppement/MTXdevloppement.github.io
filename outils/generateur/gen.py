@@ -44,9 +44,13 @@ SUN = ('<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentCol
        '<path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.35 5.35l1.55 1.55M17.1 17.1l1.55 1.55M5.35 18.65l1.55-1.55M17.1 6.9l1.55-1.55"/></svg>')
 MOON = ('<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'
         '<path d="M20.2 14.3A8.4 8.4 0 0 1 9.7 3.8a8.4 8.4 0 1 0 10.5 10.5Z"/></svg>')
-MARK = ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect class="lm-bg" x="1" y="1" width="38" height="38" rx="10"/>'
-        '<path class="lm-m" d="M9 28V12l6 9 6-9v16" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<circle class="lm-dot" cx="29" cy="25" r="4"/></svg>')
+# Logo : le X en dégradé de l’ancien site (versions 2 et 3), dessiné une fois dans le sprite ci-dessous.
+MARK = '<svg class="logo-x" viewBox="0 0 56 70" aria-hidden="true"><use href="#x-glyph"/></svg>'
+SPRITE = ('<svg class="sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+          '<defs><linearGradient id="g-x" x1="30" x2="70" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2997ff"/>'
+          '<stop offset=".4" stop-color="#a78bfa"/><stop offset=".75" stop-color="#ff6ec7"/><stop offset="1" stop-color="#ffb86b"/></linearGradient>'
+          '<symbol id="x-glyph" viewBox="22 15 56 70"><path d="M33 26l34 48M67 26L33 74" fill="none" stroke="url(#g-x)" stroke-width="16" stroke-linecap="round"/></symbol>'
+          '</defs></svg>\n')
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 
 # Les trois offres : nom, adresse, phrase courte (menu, pied de page).
@@ -114,7 +118,7 @@ def contact(p):
 <section class="band on-band contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <p class="eyebrow mono" style="margin-bottom:24px">Contact</p>
-    <h2 class="contact-title wipe" id="contact-title"><a href="{{{{MAIL_PROJET}}}}">Parlons de votre&nbsp;projet.</a></h2>
+    <h2 class="contact-title wipe" id="contact-title"><a href="{{{{MAIL_PROJET}}}}">Parlons de <em>votre&nbsp;projet.</em></a></h2>
     <div class="contact-grid">
       <div>
         <p class="contact-intro">Décrivez votre activité en quelques lignes, même sans vocabulaire technique. Nous revenons vers vous avec des questions précises, puis un devis gratuit à prix fixe.</p>
@@ -250,7 +254,7 @@ def head(p, ld):
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0E12" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="{base}assets/img/mtx-marque.svg" type="image/svg+xml">
+<link rel="icon" href="{base}assets/img/mtx-icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{base}site.webmanifest">
 <script>{THEME_JS}</script>
@@ -262,7 +266,7 @@ def head(p, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </head>
 <body>
-<a class="skip" href="#contenu">Aller au contenu</a>
+{SPRITE}<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 '''
 

@@ -1,4 +1,4 @@
-# MTX Développement — direction artistique (version 4, décembre 2026)
+# MTX Développement — direction artistique (version 4.1, décembre 2026)
 
 ## Historique
 
@@ -11,6 +11,8 @@
   commerces et aux professionnels : **sites internet, systèmes de fidélité, applications iPhone, iPad et Mac**. Les
   réalisations ne sont plus montrées, aucun prix n’est affiché, chaque bouton ouvre un e-mail prérempli. L’IA
   n’est plus un pôle : elle est présentée dans les applications (`/applications/#ia`).
+- **Version 4.1** (3 décembre 2026) : maquettes réalistes (iPhone 16 Pro, Safari et MacBook Pro de macOS, carte
+  Apple Wallet) aux vraies cotes, photos des exemples en rendus 3D, et un langage de mouvement commun (voir § 6).
 
 ## 1. Idée : le parcours d’un client
 
@@ -20,10 +22,10 @@ jamais avec des captures de projets :
 
 | Page | Objet du premier écran | Récit au défilement |
 | --- | --- | --- |
-| `/` | Navigateur (Maison Lenoir), carte de fidélité qui se tamponne, iPhone avec l’app | Léa, cliente imaginaire : recherche Google, commande sur le site, carte dans le Wallet, app installée |
-| `/sites-internet/` | Navigateur (Atelier Roche) et téléphone de réservation | Le site se construit en quatre étapes : structure, contenu, identité, mise en ligne |
-| `/fidelite/` | Carte de fidélité et écran verrouillé avec notification | Bande sombre épinglée : la carte se tamponne au défilement (ou au bouton) |
-| `/applications/` | Mac (« Commandes du jour ») et iPhone | — |
+| `/` | Fenêtre Safari (site de Maison Lenoir), carte Apple Wallet qui se tamponne, iPhone 16 Pro avec l’app | Léa, cliente imaginaire, sur son iPhone : Plans, commande sur le site, écran verrouillé avec notification, app ouverte depuis son icône |
+| `/sites-internet/` | Fenêtre Safari (Atelier Roche) et iPhone de réservation | Le site se construit en quatre étapes : structure, contenu, identité, mise en ligne |
+| `/fidelite/` | Carte Apple Wallet, écran verrouillé avec notification, présentoir de comptoir à QR code | Bande sombre épinglée : la carte se tamponne au défilement (ou au bouton) |
+| `/applications/` | MacBook Pro (« Commandes du jour ») et iPhone | — |
 
 Les commerces montrés (Maison Lenoir, Atelier Roche, Café des Halles) sont fictifs et marqués « exemple » ; les
 mentions légales le précisent.
@@ -72,24 +74,62 @@ les anciennes pages des réalisations.
   puis les questions fréquentes, puis la section contact commune.
 - Mobile : composition propre, l’objet du récit reste collé en haut de l’écran pendant que le texte défile dessous.
 
-## 5. Mouvement
+## 5. Appareils et images
+
+Les maquettes doivent passer pour de vraies captures : de vrais appareils, de vraies interfaces, de vraies photos.
+
+- **Appareils.** Trois balises maison dans les pages sources, développées par `outils/generateur/appareils.py` :
+  `<x-iphone time tone activity>` (iPhone 16 Pro titane naturel : île dynamique, barre d’état, indicateur d’accueil,
+  boutons latéraux), `<x-safari url>` (fenêtre Safari de macOS : feux, champ d’adresse, barre de chargement) et
+  `<x-macbook app>` (MacBook Pro : encoche, barre des menus de macOS, charnière). Le contenu de la balise est l’écran.
+- **Vraies cotes.** Chaque appareil est un conteneur CSS qui définit son unité : `--pt` = 1 point iOS (écran de
+  402 pt), `--u` = 1 pixel d’une fenêtre de 1280 px (Safari) ou d’un écran de 1512 px (Mac), `--pp` = 1 point de
+  carte Wallet (340 pt). Les interfaces sont dessinées à leurs mesures réelles (barre d’état de 58 pt, île de
+  125 × 37 pt, barre d’onglets…) et restent justes à toutes les tailles, comme une capture réduite.
+- **Interfaces.** Plans, Safari pour iPhone, écran verrouillé, app de commande, prise de rendez-vous, app Mac de
+  gestion des commandes, carte de magasin Apple Wallet. Icônes en symboles SVG, ajoutés une fois par page et
+  seulement là où ils servent. Le QR code des exemples (`assets/img/demo/qr.svg`) mène vraiment à `/fidelite/`.
+- **Images** (`assets/img/demo/`, WebP) : rendus 3D physiques (Mitsuba 3) réalisés pour le site, boulangerie et
+  salon de coiffure, et une photo du domaine public (tasse de café, Rachel Michetti / Pikolo Espresso Bar, CC0,
+  diffusée avec scikit-image). Pas de banque d’images ; crédits dans les mentions légales.
+- **Thème sombre.** Les fenêtres et le MacBook passent en gris sidéral ; les écrans gardent leurs propres couleurs.
+
+## 6. Mouvement
+
+Un seul langage : des objets qui ont un poids (ressorts, courbe d’iOS), et chaque animation raconte un geste du client
+ou du commerçant.
 
 - **Interaction-signature : le tampon.** La carte de fidélité se tamponne au défilement (bande épinglée de
-  `/fidelite/`, sur ordinateur), au bouton « Tamponner un passage » partout ailleurs, et toute seule une fois dans
-  le premier écran de l’accueil.
-- Récits collants : l’étape lue pilote l’objet dessiné (écran du téléphone, construction du navigateur).
-- Apparitions sobres (balayage de titres, filets qui se tracent), légère parallaxe des objets du premier écran,
-  survols informatifs réservés aux écrans à souris (`@media (hover: hover)`).
-- Mouvement réduit : pas d’animation ni de parallaxe ; les récits affichent leur dernière étape, la carte son état final.
+  `/fidelite/`, sur ordinateur), au bouton « Tamponner un passage » partout ailleurs, et toute seule une fois posée
+  dans le premier écran de l’accueil et de la page Fidélité. Chaque tampon s’imprime : la case enfonce, une
+  éclaboussure d’encre aux couleurs du logo, le compteur bascule.
+- **Entrée des appareils.** Quand la scène du premier écran arrive à l’écran, les objets se posent l’un après
+  l’autre en 3D ; le capot du MacBook s’ouvre et l’écran s’allume, puis les chiffres défilent, le graphique pousse
+  et l’île dynamique annonce la commande (la barre d’état s’efface, comme dans iOS).
+- **Profondeur au défilement.** Une seule variable (`--hy`, de 0 à 1) écarte les objets : la fenêtre bouge peu, la
+  carte un peu plus, l’iPhone davantage, et le reflet de l’écran glisse.
+- **Récits collants.** L’étape lue pilote l’objet dessiné. Sur l’iPhone, transitions d’iOS : la page glisse,
+  l’écran se réveille et la notification arrive, l’écran se déverrouille, l’app s’ouvre depuis son icône. Dans
+  Safari, le site se construit : grille, texte qui se tape, photo qui se dévoile, notification « Nouvelle commande ».
+- **Titres mot à mot.** Les mots des titres de section montent un à un de sous leur ligne ; le passage en dégradé
+  reste d’un seul tenant ; le titre est remis tel quel à la fin (lecteurs d’écran et copier-coller inchangés).
+- **Bandeau des métiers.** Il accélère et s’incline avec la vitesse du défilement.
+- Courbes : ressorts en CSS `linear()` (repli `cubic-bezier`), courbe d’iOS `cubic-bezier(.32, .72, 0, 1)` ;
+  uniquement `transform`, `opacity`, `filter` et `clip-path`.
+- Survols informatifs réservés aux écrans à souris (`@media (hover: hover)`).
+- Mouvement réduit : pas d’animation ni de profondeur ; les récits affichent leur dernière étape, les cartes leur
+  état, les titres leur forme finale. Sans JavaScript, tout est visible à l’état final.
 
-## 6. Fichiers
+## 7. Fichiers
 
 - `assets/css/vitrine.css` et `assets/js/vitrine.js` : la feuille et le script de tout le site, sans dépendance.
 - `film.js`, `projet.js`, `contact.js`, `site.js`, `film.css`, `projet.css` : utilisés uniquement par les anciennes
   pages `/realisations/<app>/`, à garder tant qu’elles restent en ligne.
 - `assets/img/mtx-icone.svg` (favicon) et `apple-touch-icon.png` : le logo X de l’ancien site.
+- `outils/generateur/appareils.py` : les appareils dessinés et leurs icônes ; `assets/img/demo/` : les images des
+  exemples.
 
-## 7. Ton
+## 8. Ton
 
 « Nous », « le studio » ; ne jamais nommer le fondateur (sauf mentions légales) ni affirmer une équipe. Phrases
 courtes et concrètes, pas de chiffres inventés, pas de faux avis, pas de logos clients. Les promesses du site

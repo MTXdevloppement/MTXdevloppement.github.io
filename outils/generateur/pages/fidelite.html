@@ -21,24 +21,9 @@
   </div>
   <div class="wrap">
     <div class="stage stage--fid" aria-hidden="true">
-      <div class="lcard layer" data-card="hero" data-autostamp data-parallax="0.06">
-        <div class="lcard-top"><div><div class="lcard-name">Atelier Roche</div><div class="lcard-sub">Carte fidélité · exemple</div></div><div class="lcard-chip"></div></div>
-        <div class="stamps" data-stamps="10" data-preset="5"></div>
-        <div class="lcard-foot"><span>Visites</span><span class="count"><b data-count>5</b> / 10</span></div>
-      </div>
-      <div class="phone layer" data-parallax="0.12">
-        <div class="phone-screen">
-          <div class="phone-island"></div>
-          <div class="phone-status"><span>9:41</span><i></i></div>
-          <div class="scr scr-lock">
-            <div class="scr-time">18:05</div>
-            <div class="scr-date">mardi 9 décembre</div>
-            <div class="notif"><span class="ico"></span><b>Atelier Roche</b><span>Votre 6ᵉ visite est enregistrée. Plus que 4 avant votre soin offert.</span></div>
-            <div class="scr-mini"><b>Atelier Roche</b><div class="dots10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><small>6 / 10 visites</small></div>
-              <div class="scr-lockfoot"><i></i><i></i></div>
-          </div>
-        </div>
-      </div>
+      <div class="pass pass--roche" data-card="hero" data-autostamp><div class="pass-in"><div class="pass-head"><span class="pass-logo"><svg viewBox="0 0 24 24"><use href="#st-ciseaux"/></svg>Atelier Roche</span><span class="pass-f pass-f--r"><small>Visites</small><b><span class="count" data-count>5</span>/10</b></span></div><div class="pass-strip"><img src="{{BASE}}assets/img/demo/salon-bande.webp" alt="" width="680" height="272" decoding="async"><div class="stamps" data-stamps="10" data-preset="5" data-icon="ciseaux"><span class="slot on"><span class="num">1</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot on"><span class="num">2</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot on"><span class="num">3</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot on"><span class="num">4</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot on"><span class="num">5</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot"><span class="num">6</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot"><span class="num">7</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot"><span class="num">8</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot"><span class="num">9</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-ciseaux"/></svg></span><span class="slot gift"><span class="num">10</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cadeau"/></svg></span></div></div><div class="pass-fields"><span class="pass-f"><small>Récompense</small><b>Soin offert</b></span><span class="pass-f pass-f--r"><small>Membre</small><b>Inès B.</b></span></div><div class="pass-code"><img src="{{BASE}}assets/img/demo/qr.svg" alt="" width="29" height="29"><small>Carte n° 0428 · exemple</small></div></div></div>
+      <x-iphone tone="light" time=""><div class="scr scr--lock"><div class="lk-date">mardi 9 décembre</div><div class="lk-time">18:05</div><div class="notifs"><div class="notif" style="--bg:#1d1c1b;--fg:#f3efe8"><span class="app"><svg viewBox="0 0 24 24"><use href="#st-ciseaux"/></svg></span><b>Atelier Roche</b><time>maintenant</time><p>Votre 6ᵉ visite est enregistrée. Plus que 4 avant votre soin offert.</p></div><div class="notif ghost" style="--bg:#1d1c1b;--fg:#f3efe8"><span class="app"><svg viewBox="0 0 24 24"><use href="#st-ciseaux"/></svg></span><b>Atelier Roche</b><time>lun.</time><p>Rappel&#8239;: rendez-vous demain à 17:30.</p></div></div><div class="lk-btns"><span><svg viewBox="0 0 24 24"><use href="#i-flash"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-cam"/></svg></span></div></div></x-iphone>
+      <div class="qr-stand"><div class="qr-card"><img src="{{BASE}}assets/img/demo/qr.svg" alt="" width="29" height="29"><b>Votre carte fidélité</b><small>Scannez, elle s’ajoute au Wallet.</small></div></div>
     </div>
   </div>
 </section>
@@ -55,12 +40,7 @@
         </div>
         <div class="loyal-grid">
           <div class="loyal-card">
-            <div class="lcard" data-card="main" aria-hidden="true">
-              <div class="lcard-top"><div><div class="lcard-name">Café des Halles</div><div class="lcard-sub">Carte n° 0428 · exemple</div></div><div class="lcard-chip"></div></div>
-              <div class="stamps" data-stamps="10" data-preset="0"></div>
-              <div class="lcard-foot"><span>Passages</span><span class="count"><b data-count>0</b> / 10</span></div>
-              <div class="reward"><div><strong>Café offert</strong><span>Récompense débloquée</span></div></div>
-            </div>
+            <div class="pass pass--cafe" data-card="main" aria-hidden="true"><div class="pass-in"><div class="pass-head"><span class="pass-logo"><svg viewBox="0 0 24 24"><use href="#st-cafe"/></svg>Café des Halles</span><span class="pass-f pass-f--r"><small>Passages</small><b><span class="count" data-count>0</span>/10</b></span></div><div class="pass-strip"><img src="{{BASE}}assets/img/demo/cafe-bande.webp" alt="" width="680" height="272" decoding="async"><div class="stamps" data-stamps="10" data-preset="0" data-icon="cafe"><span class="slot"><span class="num">1</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot"><span class="num">2</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot"><span class="num">3</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot"><span class="num">4</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot"><span class="num">5</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot"><span class="num">6</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot"><span class="num">7</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot"><span class="num">8</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot"><span class="num">9</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cafe"/></svg></span><span class="slot gift"><span class="num">10</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#st-cadeau"/></svg></span></div></div><div class="pass-fields"><span class="pass-f"><small>Récompense</small><b>Un café offert</b></span><span class="pass-f pass-f--r"><small>Membre</small><b>Léa M.</b></span></div><div class="pass-code"><img src="{{BASE}}assets/img/demo/qr.svg" alt="" width="29" height="29"><small>Carte n° 0428 · exemple</small></div><div class="reward"><div><strong>Café offert</strong><span>Récompense débloquée</span></div></div></div></div>
             <div class="loyal-controls">
               <button class="btn btn--sm" type="button" data-stamp-add>Tamponner un passage {{ARROW}}</button>
               <button class="btn btn--sm" type="button" data-stamp-reset>Recommencer</button>

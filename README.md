@@ -19,8 +19,8 @@ Les pages sont assemblées par un petit générateur Python, sans dépendance : 
 - `apps.py` : la page d’assistance des apps et la politique de confidentialité de chaque app (adresses déclarées dans
   App Store Connect, à ne pas changer : `/realisations/<app>/confidentialite/`) ;
 - `plan.py` : le plan du site (`sitemap.xml`) ;
-- `images.mjs` : les images de partage (`og-*.png`) et l’icône `apple-touch-icon.png`, tirées des pages elles-mêmes
-  (Playwright et le serveur local `npm run dev` nécessaires).
+- `images.mjs` : les images de partage (`og-*.png`), tirées des pages elles-mêmes (Playwright et le serveur local
+  `npm run dev` nécessaires).
 
 Après une modification :
 

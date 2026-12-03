@@ -1,4 +1,5 @@
-// Images de partage (Open Graph, 1200 × 630) et icône pour l’écran d’accueil (apple-touch-icon, 180 × 180).
+// Images de partage (Open Graph, 1200 × 630). L’icône apple-touch-icon.png reprend le logo X de l’ancien site
+// (mtx-icone.svg) et n’est pas produite ici.
 // Elles sont tirées des pages elles-mêmes : la scène dessinée du haut de chaque page est recopiée à côté du titre,
 // avec la feuille de style du site. Si une page ou la marque change, relancer ce script.
 // Prérequis : Playwright avec Chromium (npx playwright install chromium) et un serveur local sur le port 8765
@@ -28,15 +29,15 @@ const IMAGES = [
 
 const CSS_OG = `
   html, body { margin: 0 !important; overflow: hidden !important; background: var(--paper) !important; }
-  body > *:not(.og) { display: none !important; }
+  body > *:not(.og):not(.sprite) { display: none !important; }
   .og, .og * { animation: none !important; transition: none !important; }
   .og { position: fixed; inset: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--paper); color: var(--ink); z-index: 99; }
   .og-l { position: absolute; left: 64px; top: 56px; bottom: 52px; width: 560px; display: flex; flex-direction: column; z-index: 2; }
   .og-k { margin-top: 44px; font-family: var(--font-mono); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
   .og-k::before { content: ""; width: 28px; height: 1px; background: currentColor; }
   .og-t { margin: 18px 0 0; font-family: var(--font-display); font-weight: 800; line-height: .92; letter-spacing: -.045em; font-variation-settings: "opsz" 96; }
-  .og-t span { display: block; }
-  .og-t .ac { color: var(--stamp); }
+  .og-t span { display: block; width: fit-content; }
+  .og-t .ac { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .og-f { margin-top: auto; font-family: var(--font-mono); font-size: 15px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
   .og-f b { color: var(--ink); font-weight: 500; font-size: 17px; }
   .og .logo { font-size: 26px; gap: 14px; }
@@ -74,14 +75,5 @@ for (const im of IMAGES) {
   await p.screenshot({ path: path.join(IMG, im.fichier), clip: { x: 0, y: 0, width: 1200, height: 630 } });
   console.log('assets/img/' + im.fichier);
 }
-
-// Icône d’écran d’accueil : la marque du site, sans arrondi (iOS applique le sien).
-const icone = await navigateur.newPage({ viewport: { width: 180, height: 180 } });
-await icone.setContent(`<html><body style="margin:0;background:#0E1116">
-  <svg viewBox="0 -0.5 42 42" width="180" height="180" style="display:block"><rect x="-1" y="-1" width="44" height="44" fill="#0E1116"/>
-  <path d="M9 28V12l6 9 6-9v16" fill="none" stroke="#F1F2F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="29" cy="25" r="4" fill="#4A58FF"/></svg></body></html>`);
-await icone.screenshot({ path: path.join(IMG, 'apple-touch-icon.png') });
-console.log('assets/img/apple-touch-icon.png');
 
 await navigateur.close();

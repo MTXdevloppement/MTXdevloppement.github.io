@@ -9,7 +9,7 @@
   "background_color": "#F1F2F4",
   "theme_color": "#F1F2F4",
   "icons": [
-    { "src": "/assets/img/mtx-marque.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/img/mtx-icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }

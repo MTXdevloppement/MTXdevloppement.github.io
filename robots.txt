@@ -1,4 +1,4 @@
-# MTX Studio
+# MTX Développement
 User-agent: *
 Allow: /
 # Outils de fabrication des films : des pages de travail, pas des pages du site.

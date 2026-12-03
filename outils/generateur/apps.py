@@ -3,13 +3,13 @@
 # Les données décrites ici viennent du code des apps (autorisations Info.plist, frameworks, absence de réseau
 # et de SDK tiers), relu le 26 novembre 2026. Si une app change (pub, compte, serveur, statistiques), mettre
 # à jour sa fiche AVANT de publier la nouvelle version.
-# Les politiques de confidentialité vivent dans /realisations/ : elles gardent le gabarit de la version 2
-# (gen_v2.py) et ne sont réécrites qu’avec l’option --confidentialite. La page d’assistance suit le site (gen.py).
-# Usage (depuis la racine du dépôt, après gen.py) : python3 outils/generateur/apps.py . [--apercu] [--confidentialite]
+# Les politiques de confidentialité gardent leur adresse historique (/realisations/<app>/confidentialite/), déclarée
+# dans App Store Connect : ne pas la changer. Depuis la version 4 elles suivent le gabarit du site (gen.py), comme
+# la page d’assistance. Les pages vitrines des réalisations ne sont plus liées depuis le site.
+# Usage (depuis la racine du dépôt, après gen.py) : python3 outils/generateur/apps.py . [--apercu]
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
-import gen_v2
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 O = gen.O
@@ -87,15 +87,14 @@ def table_autorisations(a):
     return f'<dl>{rows}</dl>\n      <p>Chaque autorisation est demandée au moment où la fonction sert, et se retire dans les Réglages de l’appareil. Refuser n’empêche pas d’utiliser le reste de l’app.</p>'
 
 def page_confidentialite(a):
-    root = '../../../'
+    root = '{{ROOT}}'
     nom = a['nom']
-    extra = f'\n      <h2>Bon à savoir</h2>\n      <p>{a["note"]}</p>' if a.get('note') else ''
-    apple = f'\n      <h2>Services d’Apple</h2>\n      <p>{a["apple"]}</p>' if a.get('apple') else ''
-    body = f'''<div class="text-page">
-  <div class="wrap">
+    extra = f'\n\n      <h2>Bon à savoir</h2>\n      <p>{a["note"]}</p>' if a.get('note') else ''
+    apple = f'\n\n      <h2>Services d’Apple</h2>\n      <p>{a["apple"]}</p>' if a.get('apple') else ''
+    body = f'''  <div class="wrap">
     <header class="text-head">
-      <nav aria-label="Fil d’Ariane"><ol class="crumbs"><li><a href="{root}">MTX Studio</a></li><li><a href="../">{nom}</a></li><li aria-current="page">Confidentialité</li></ol></nav>
-      <h1 class="d1">Confidentialité de {nom}.</h1>
+      <nav aria-label="Fil d’Ariane"><ol class="path"><li><a href="{root}./" translate="no">mtx-developpement.fr</a></li><li><a href="{root}assistance/#{a["slug"]}">assistance</a></li><li aria-current="page">confidentialite-{a["slug"]}</li></ol></nav>
+      <h1>Confidentialité de {nom}.</h1>
       <p class="lede">{a["resume"]} Voici, autorisation par autorisation, ce que l’app utilise et où vont vos données.</p>
     </header>
 
@@ -126,15 +125,16 @@ def page_confidentialite(a):
       <p>Vous disposez des droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité prévus par le RGPD. Comme l’app ne transmet rien au studio, vos données sont entre vos mains&#8239;: écrivez-nous pour toute question. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr/" rel="noopener">cnil.fr</a>).</p>
 
       <h2>Modifications</h2>
-      <p>Si une nouvelle version de {nom} change la façon dont elle traite vos données, cette page est mise à jour avant sa publication. Mise à jour le {MAJ}.</p>
+      <p>Si une nouvelle version de {nom} change la façon dont elle traite vos données, cette page est mise à jour avant sa publication.</p>
+
+      <p class="note">Mise à jour le {MAJ}.</p>
     </div>
-  </div>
-</div>'''
-    p = dict(out=f'realisations/{a["slug"]}/confidentialite/index.html', path=f'realisations/{a["slug"]}/confidentialite/', root=root,
-             css=['mtx.css'], js=['site.js'],
-             title=f'Confidentialité de {nom} · MTX Studio',
-             desc=f'Politique de confidentialité de l’app {nom} : autorisations demandées, données conservées sur l’appareil, aucun compte ni collecte par MTX Studio.',
-             crumbs=[(nom, f'realisations/{a["slug"]}/'), ('Confidentialité', f'realisations/{a["slug"]}/confidentialite/')])
+  </div>'''
+    p = dict(out=f'realisations/{a["slug"]}/confidentialite/index.html', path=f'realisations/{a["slug"]}/confidentialite/',
+             main='text-page', contact=False,
+             title=f'Confidentialité de {nom} · MTX Développement',
+             desc=f'Politique de confidentialité de l’app {nom} : autorisations demandées, données conservées sur l’appareil, aucun compte ni collecte par le studio.',
+             crumbs=[('Assistance', 'assistance/'), (f'Confidentialité de {nom}', f'realisations/{a["slug"]}/confidentialite/')])
     return p, body
 
 def page_assistance():
@@ -145,13 +145,13 @@ def page_assistance():
       <h3 id="{a["slug"]}">{a["nom"]}</h3>
       <dl>
         <div><dt>Appareils</dt><dd>{a["appareils"]}, {a["systeme"]}</dd></div>
-        <div><dt>Liens</dt><dd><a href="{{{{BASE}}}}realisations/{a["slug"]}/">Site de l’app</a> · <a href="{{{{BASE}}}}realisations/{a["slug"]}/confidentialite/">Confidentialité</a> · <a href="{mail(a["nom"], "Assistance")}">Écrire à l’assistance</a></dd></div>
+        <div><dt>Liens</dt><dd><a href="{{{{BASE}}}}realisations/{a["slug"]}/confidentialite/">Politique de confidentialité</a> · <a href="{mail(a["nom"], "Assistance")}">Écrire à l’assistance</a></dd></div>
       </dl>''' for a in APPS)
     body = f'''  <div class="wrap">
     <header class="text-head">
       <nav aria-label="Fil d’Ariane"><ol class="path"><li><a href="{root}" translate="no">mtx-developpement.fr</a></li><li aria-current="page">assistance</li></ol></nav>
-      <h1 class="h1">Assistance des apps.</h1>
-      <p class="lede">Une question, un problème, une idée pour l’une des apps de MTX Studio&#8239;? Écrivez directement au studio qui les développe&#8239;: réponse sous 24&nbsp;h ouvrées.</p>
+      <h1>Assistance des apps.</h1>
+      <p class="lede">Une question, un problème, une idée pour l’une des apps publiées par le studio&#8239;? Écrivez directement à ceux qui les développent&#8239;: réponse sous 24&nbsp;h ouvrées.</p>
     </header>
 
     <div class="text-body">
@@ -175,30 +175,15 @@ def page_assistance():
       <h2>Signaler un problème de sécurité</h2>
       <p>Si vous pensez avoir trouvé une faille dans une app ou sur ce site, écrivez à <a href="{mail_securite}">{MAIL}</a> avec l’objet «&#8239;Signalement de sécurité&#8239;». Merci de ne pas la rendre publique avant notre réponse.</p>
 
-      <p class="note">Mise à jour le {MAJ}.</p>
+      <p class="note">Mise à jour le 3 décembre 2026.</p>
     </div>
   </div>'''
-    p = dict(out='assistance/index.html', path='assistance/', main='text-page', js=['studio.js', 'contact.js'],
-             title='Assistance des apps · MTX Studio',
-             desc='Assistance des apps de MTX Studio (GoRun, Space, MTX Viewer, Triade, Kompagnion, Mue) : contact, confidentialité, suppression des données, conditions.',
+    p = dict(out='assistance/index.html', path='assistance/', main='text-page', contact=False,
+             title='Assistance des apps · MTX Développement',
+             desc='Assistance des apps publiées par MTX Studio (GoRun, Space, MTX Viewer, Triade, Kompagnion, Mue) : contact, confidentialité, suppression des données, conditions.',
              crumbs=[('Assistance', 'assistance/')])
     return p, body
 
-def build(p, body):
-    gen = gen_v2
-    url = O + p['path']
-    graph = [gen.breadcrumbs(p), {"@type": "WebPage", "@id": url + "#page", "url": url, "name": p['title'], "inLanguage": "fr-FR",
-             "isPartOf": {"@id": O + "#site"}, "description": p['desc']}]
-    ld = {"@context": "https://schema.org", "@graph": graph}
-    out = gen.head(p, ld) + gen.navbar(p) + '\n<main id="contenu">\n' + body + '\n</main>\n\n' + gen.footer(p) + '\n' + gen.SPRITE + '</body>\n</html>\n'
-    out = gen.finish(out, p)
-    dest = os.path.join(SITE, p['out'])
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
-    print(f"{p['out']:46s} {len(out)//1024:3d} Ko")
-
 if __name__ == '__main__':
-    p, body = page_assistance()
-    gen.build(p, body)
-    if '--confidentialite' in sys.argv:
-        for a in APPS: build(*page_confidentialite(a))
+    gen.build(*page_assistance())
+    for a in APPS: gen.build(*page_confidentialite(a))

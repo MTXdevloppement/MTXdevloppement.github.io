@@ -1,15 +1,15 @@
 {
-  "name": "MTX Studio",
-  "short_name": "MTX Studio",
-  "description": "Création de sites internet, d’applications iPhone, Mac et web, et de solutions d’IA pour les entreprises.",
+  "name": "MTX Développement",
+  "short_name": "MTX",
+  "description": "Sites internet, systèmes de fidélité et applications iPhone, iPad et Mac pour les commerces et les professionnels.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#F1F2F4",
+  "theme_color": "#F1F2F4",
   "icons": [
-    { "src": "/assets/img/mtx-icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/img/mtx-marque.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }

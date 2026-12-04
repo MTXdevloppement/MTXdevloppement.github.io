@@ -119,6 +119,119 @@
     $$('.wipe, .rise, .draw').forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- Titre de l’accueil « inspecté » ----------
+     Comme dans un outil de design : un cadre de sélection passe d’un mot à l’autre, le mot change de style
+     (police, graisse, contour) et les coins affichent les valeurs réelles, relues à chaque image. Le texte du
+     titre ne change jamais (lecteurs d’écran, référencement) ; seul son style bouge. */
+  (function () {
+    var title = $('#hero-title'), words = title ? $$('.tw', title) : [];
+    if (!anim || !words.length) return;
+    var grid = title.parentNode;
+    var box = doc.createElement('div');
+    box.className = 'inspect'; box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<span class="inspect-box"></span><i class="h-tl"></i><i class="h-tr"></i><i class="h-bl"></i><i class="h-br"></i>' +
+      '<b class="l-tl"></b><b class="l-tr"></b><b class="l-bl"></b><b class="l-br"></b>';
+    grid.appendChild(box);
+    var L = { tl: $('.l-tl', box), tr: $('.l-tr', box), bl: $('.l-bl', box), br: $('.l-br', box) };
+    var px = function (v) { return Math.round(parseFloat(v)) + 'px'; };
+    var dims = function (r) { return 'W ' + Math.round(r.width) + ' × H ' + Math.round(r.height); };
+    /* chaque étape : la cible, la classe qui change son style, et ce que disent les coins */
+    var STEPS = [
+      { el: words[0], cls: 'is-serif', swap: true, tag: 'em',
+        prop: function (on) { return on ? 'font-family: serif italic' : 'font-family: Bricolage'; } },
+      { el: words[1], cls: 'is-light', tag: 'span.tw',
+        prop: function (on, cs) { return 'font-weight: ' + Math.round(cs.fontWeight); } },
+      { el: words[2], cls: 'is-fill', tag: 'span.outline',
+        prop: function (on, cs) { var w = parseFloat(cs.webkitTextStrokeWidth) || 0; return '-webkit-text-stroke: ' + w.toFixed(1) + 'px'; } },
+      { el: title, tag: 'h1#hero-title', whole: true,
+        prop: function (on, cs) { return 'line-height: ' + px(cs.lineHeight); } }
+    ];
+    var cur = null, step = -1, on = false, timer = 0, raf = 0, visible = true, hoverLock = false;
+    var pos = null, last = 0;
+    var range = doc.createRange();
+    function target(st) { return st.el.querySelector('em') || st.el; }
+    function rectOf(st) { if (st.whole) { range.selectNodeContents(st.el); return range.getBoundingClientRect(); } return target(st).getBoundingClientRect(); }
+    function measure() {
+      var g = grid.getBoundingClientRect(), r = rectOf(cur), pad = cur.whole ? Math.min(16, Math.max(6, g.left - 2)) : 6;
+      return { x: r.left - g.left - pad, y: r.top - g.top - pad * .4, w: r.width + pad * 2, h: r.height + pad * .8, r: r };
+    }
+    function paint(t) {
+      raf = 0;
+      if (!cur) return;
+      var m = measure(), dt = Math.min(64, t - (last || t)); last = t;
+      if (!pos) pos = { x: m.x, y: m.y, w: m.w, h: m.h };
+      var k = 1 - Math.pow(.82, dt / 16.7);
+      ['x', 'y', 'w', 'h'].forEach(function (q) { pos[q] += (m[q] - pos[q]) * k; });
+      box.style.transform = 'translate(' + pos.x.toFixed(1) + 'px,' + pos.y.toFixed(1) + 'px)';
+      box.style.width = pos.w.toFixed(1) + 'px'; box.style.height = pos.h.toFixed(1) + 'px';
+      box.classList.toggle('flip', pos.x + pos.w / 2 > grid.clientWidth / 2);  /* étiquette alignée à droite quand le mot est à droite (mobile) */
+      var cs = getComputedStyle(target(cur));
+      L.tl.textContent = cur.tag;
+      L.tr.textContent = cur.whole ? '' : 'font-size: ' + px(cs.fontSize);
+      L.bl.textContent = cur.whole ? 'font-size: ' + px(cs.fontSize) : dims(m.r);
+      L.br.textContent = cur.prop(on, cs);
+      if (visible) raf = requestAnimationFrame(paint);
+    }
+    function wake() { if (!raf && visible) { last = 0; raf = requestAnimationFrame(paint); } }
+    function setStyle(st, v) {
+      if (!st || !st.cls) return;
+      if (v) {
+        st.el.style.minWidth = st.el.offsetWidth + 'px';  /* le mot ne pousse jamais la ligne : pas de retour à la ligne */
+        st.el.classList.add(st.cls);
+        if (st.swap) { st.el.classList.remove('is-swap'); void st.el.offsetWidth; st.el.classList.add('is-swap'); }
+      } else {
+        st.el.classList.remove(st.cls);
+        if (st.swap) { st.el.classList.remove('is-swap'); void st.el.offsetWidth; st.el.classList.add('is-swap'); }
+        setTimeout(function () { if (!st.el.classList.contains(st.cls)) st.el.style.minWidth = ''; }, 1200);
+      }
+    }
+    function select(i) {
+      if (cur && on) setStyle(cur, false);
+      step = i; cur = STEPS[i]; on = false;
+      box.classList.toggle('whole', !!cur.whole);
+      box.classList.add('on'); wake();
+    }
+    function run() {
+      clearTimeout(timer);
+      if (!visible || hoverLock) return;
+      select((step + 1) % STEPS.length);
+      if (cur.whole) { timer = setTimeout(run, 2600); return; }
+      timer = setTimeout(function () {
+        on = true; setStyle(cur, true);
+        timer = setTimeout(function () {
+          on = false; setStyle(cur, false);
+          timer = setTimeout(run, 1400);
+        }, 2300);
+      }, 900);
+    }
+    /* survol (souris) : le cadre saute sur le mot visé et le transforme */
+    if (window.matchMedia('(hover: hover)').matches) {
+      STEPS.forEach(function (st, i) {
+        if (st.whole) return;
+        st.el.addEventListener('mouseenter', function () {
+          hoverLock = true; clearTimeout(timer);
+          if (step !== i) select(i);
+          on = true; setStyle(cur, true);
+        });
+        st.el.addEventListener('mouseleave', function () {
+          on = false; setStyle(cur, false);
+          hoverLock = false; clearTimeout(timer); timer = setTimeout(run, 1400);
+        });
+      });
+    }
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting && !doc.hidden;
+      if (visible) { wake(); if (!timer) timer = setTimeout(run, 600); }
+      else { clearTimeout(timer); timer = 0; }
+    }).observe(title);
+    doc.addEventListener('visibilitychange', function () {
+      visible = !doc.hidden; clearTimeout(timer); timer = 0;
+      if (visible) { wake(); timer = setTimeout(run, 600); }
+    });
+    window.addEventListener('resize', function () { pos = null; STEPS.forEach(function (st) { if (st.cls) { st.el.classList.remove(st.cls); st.el.style.minWidth = ''; } }); on = false; });
+    clearTimeout(timer); timer = setTimeout(run, 1700);  /* après l’entrée des lignes du titre */
+  })();
+
   /* ---------- Scènes du premier écran : les appareils se posent quand la scène arrive à l’écran ----------
      Sans animation (mouvement réduit ou navigateur ancien), tout est déjà en place et onStage() agit tout de suite. */
   function onStage(el, fn) {

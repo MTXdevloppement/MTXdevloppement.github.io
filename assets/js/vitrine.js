@@ -1,14 +1,17 @@
-/* MTX Développement — comportements du site (version 4). Aucune dépendance.
-   Tout le contenu est lisible sans ce script : il ajoute le mouvement (révélations, cartes tamponnées,
-   récits au défilement), le menu mobile, le thème et la copie de l’adresse e-mail. */
+/* MTX Développement — comportements du site (version 4.1). Aucune dépendance.
+   Tout le contenu est lisible sans ce script : il ajoute le mouvement (titres mot à mot, cartes tamponnées,
+   écrans d’iPhone qui s’enchaînent comme dans iOS, profondeur au défilement), le menu mobile, le thème
+   et la copie de l’adresse e-mail. Avec « réduire les animations », tout s’affiche directement à l’état final. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
   if (!reduce && hasIO) root.classList.add('js-anim');
+  var anim = root.classList.contains('js-anim');
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   /* ---------- Thème clair / sombre (choix partagé avec les autres pages du domaine) ---------- */
   function currentTheme() {
@@ -59,34 +62,145 @@
     });
   });
 
+  /* ---------- Titres de section : les mots montent un à un ----------
+     Le titre est découpé en mots le temps de l’animation, puis rendu tel quel. Les mots du passage en dégradé
+     (<em>) reçoivent chacun la bonne portion du dégradé, mesurée ligne par ligne. */
+  function splitTitle(h) {
+    var html = h.innerHTML, n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = doc.createDocumentFragment();
+          c.textContent.split(/( +)/).forEach(function (part) {
+            if (!part) return;
+            if (/^ +$/.test(part)) { frag.appendChild(doc.createTextNode(part)); return; }
+            var w = doc.createElement('span'), s = doc.createElement('span');
+            w.className = 'w'; s.textContent = part; s.style.setProperty('--i', n++);
+            w.appendChild(s); frag.appendChild(w);
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    })(h);
+    h.classList.add('is-words');
+    return { html: html, n: n };
+  }
+  function paintGradient(h) {
+    $$('em', h).forEach(function (em) {
+      var lines = Array.prototype.slice.call(em.getClientRects());
+      $$('.w', em).forEach(function (w) {
+        var r = w.getBoundingClientRect(), mid = (r.top + r.bottom) / 2, line = lines[0];
+        var pad = parseFloat(getComputedStyle(w).paddingLeft) || 0;
+        lines.forEach(function (l) { if (mid >= l.top - 1 && mid <= l.bottom + 1) line = l; });
+        if (!line) return;
+        var s = w.firstChild;
+        s.style.setProperty('--bx', (line.left - r.left - pad).toFixed(1) + 'px');
+        s.style.setProperty('--bw', line.width.toFixed(1) + 'px');
+      });
+    });
+  }
+
   /* ---------- Révélations au défilement ---------- */
-  if (root.classList.contains('js-anim')) {
+  if (anim) {
+    var titles = new Map();
+    $$('.sec-title.wipe').forEach(function (h) { titles.set(h, splitTitle(h)); });
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, t = titles.get(el);
+        io.unobserve(el);
+        if (t) {
+          paintGradient(el);
+          requestAnimationFrame(function () { el.classList.add('in'); });
+          setTimeout(function () { el.innerHTML = t.html; el.classList.remove('is-words'); }, t.n * 45 + 1500);
+        } else el.classList.add('in');
+      });
     }, { rootMargin: '0px 0px -10% 0px' });
     $$('.wipe, .rise, .draw').forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- Cartes de fidélité ---------- */
-  var STAMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke-width="1.4"/><path d="M8 12.5l2.6 2.6L16.5 9"/></svg>';
-  var GIFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 3 7 4 7.5 6S12 7 12 7zm0 0c2-4 5-3 4.5-1S12 7 12 7z"/></svg>';
+  /* ---------- Scènes du premier écran : les appareils se posent quand la scène arrive à l’écran ----------
+     Sans animation (mouvement réduit ou navigateur ancien), tout est déjà en place et onStage() agit tout de suite. */
+  function onStage(el, fn) {
+    var st = el.closest('.stage');
+    if (!st || !anim) { fn(); return; }
+    if (st.classList.contains('in')) fn(); else st.addEventListener('stage-in', fn, { once: true });
+  }
+  if (anim) {
+    var stio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        stio.unobserve(en.target);
+        en.target.classList.add('in');
+        en.target.dispatchEvent(new CustomEvent('stage-in'));
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    $$('.stage').forEach(function (s) { stio.observe(s); });
+  }
+
+  /* ---------- Chiffres qui défilent (tableau de bord du Mac) ---------- */
+  function countUp(el, delay) {
+    var target = parseFloat(el.textContent) || 0;
+    if (!anim || !target) return;
+    el.textContent = '0';
+    setTimeout(function () {
+      var t0 = performance.now(), dur = 1400;
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(2, -10 * k);
+        el.textContent = Math.round(target * (k === 1 ? 1 : e));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }, delay);
+  }
+  var cio = hasIO ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { cio.unobserve(en.target); countUp(en.target, 200); } });
+  }, { threshold: .4 }) : null;
+  $$('[data-countup]').forEach(function (el) {
+    if (el.closest('.stage')) onStage(el, function () { countUp(el, 2100); });
+    else if (cio) cio.observe(el);
+  });
+
+  /* ---------- Cartes de fidélité (Apple Wallet) ---------- */
+  var ICON = { pain: 'st-pain', cafe: 'st-cafe', ciseaux: 'st-ciseaux' };
+  var INK = ['#2997ff', '#a78bfa', '#ff6ec7', '#ffb86b'];
+  function use(id) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  function burst(slot) {
+    slot.classList.remove('ink'); void slot.offsetWidth; slot.classList.add('ink');
+    for (var j = 0; j < 8; j++) {
+      var p = doc.createElement('i');
+      p.className = 'p';
+      p.style.setProperty('--a', (j * 45 + Math.random() * 25).toFixed(0) + 'deg');
+      p.style.setProperty('--c', INK[j % 4]);
+      slot.appendChild(p);
+    }
+    setTimeout(function () { slot.classList.remove('ink'); $$('.p', slot).forEach(function (p) { p.remove(); }); }, 850);
+  }
   var cards = {};
   $$('[data-card]').forEach(function (card) {
     var box = $('.stamps', card);
     var n = +box.getAttribute('data-stamps') || 10;
-    box.innerHTML = '';
-    for (var i = 0; i < n; i++) {
-      var s = doc.createElement('span');
-      s.className = 'slot' + (i === n - 1 ? ' gift' : '');
-      s.innerHTML = '<span class="num">' + (i + 1) + '</span>' + (i === n - 1 ? GIFT : STAMP);
-      box.appendChild(s);
+    var icon = ICON[box.getAttribute('data-icon')] || 'st-cafe';
+    /* les cases sont déjà dans la page (générateur) ; elles ne sont recréées que si elles manquent */
+    if (box.children.length !== n) {
+      box.innerHTML = '';
+      for (var i = 0; i < n; i++) {
+        var s = doc.createElement('span');
+        s.className = 'slot' + (i === n - 1 ? ' gift' : '');
+        s.innerHTML = '<span class="num">' + (i + 1) + '</span>' + use(i === n - 1 ? 'st-cadeau' : icon);
+        box.appendChild(s);
+      }
     }
     var slots = Array.prototype.slice.call(box.children), current = -1, counter = $('[data-count]', card);
     function set(k, animate) {
-      k = Math.max(0, Math.min(n, k));
+      k = clamp(k, 0, n);
       if (k === current) return;
+      var from = current;
       slots.forEach(function (sl, j) { sl.classList.toggle('on', j < k); });
-      if (animate && k > current && current >= 0 && !reduce) { card.classList.remove('press'); void card.offsetWidth; card.classList.add('press'); }
+      if (animate && k > from && from >= 0 && !reduce) {
+        card.classList.remove('press'); void card.offsetWidth; card.classList.add('press');
+        for (var j = Math.max(from, k - 3); j < k; j++) burst(slots[j]);
+        if (counter) { counter.classList.remove('tick'); void counter.offsetWidth; counter.classList.add('tick'); }
+      }
       current = k;
       if (counter) counter.textContent = k;
       card.classList.toggle('full', k === n);
@@ -96,10 +210,10 @@
     cards[card.id || card.getAttribute('data-card')] = { el: card, set: set, get: function () { return current; }, n: n, manual: false };
   });
 
-  /* Carte du premier écran : un tampon s’ajoute peu après l’arrivée. */
+  /* Carte du premier écran : un passage s’ajoute une fois la carte posée. */
   $$('[data-autostamp]').forEach(function (el) {
     var c = cards[el.id || el.getAttribute('data-card')];
-    if (c && !reduce) setTimeout(function () { c.set(c.get() + 1, true); }, 2000);
+    if (c && !reduce) onStage(el, function () { setTimeout(function () { c.set(c.get() + 1, true); }, 2600); });
   });
 
   /* Carte principale de la page Fidélité : pilotée par le défilement, ou par les boutons. */
@@ -127,22 +241,31 @@
           filled = true;
           if (reduce) { main.set(main.n, false); return; }
           var k = main.get();
-          var id = setInterval(function () { if (main.manual || ++k > main.n) { clearInterval(id); return; } main.set(k, true); }, 260);
+          var id = setInterval(function () { if (main.manual || ++k > main.n) { clearInterval(id); return; } main.set(k, true); }, 280);
         });
       }, { threshold: .5 }).observe(main.el);
     }
     main.pinned = pinned;
   }
 
-  /* ---------- Récits au défilement : l’étape visible pilote l’objet dessiné ---------- */
+  /* ---------- Récits au défilement : l’étape visible pilote l’appareil ----------
+     Sur l’iPhone, chaque écran entre à la manière d’iOS : la page glisse, l’écran se réveille,
+     se déverrouille, puis l’app s’ouvre depuis son icône. */
   $$('[data-story]').forEach(function (story) {
     var steps = $$('.step', story);
     var target = $('[data-story-target]', story);
     var attr = target && target.hasAttribute('data-screens') ? 'data-screens' : 'data-step';
+    var screens = target && attr === 'data-screens' ? $$('.scr[data-s]', target) : [];
+    var island = target ? $('.island', target) : null, islandTimer = 0;
     var label = $('[data-story-label]', story);
     var meter = $$('.meter i', story);
     function setStep(i) {
       if (target) target.setAttribute(attr, i);
+      screens.forEach(function (s) { var k = +s.getAttribute('data-s'); s.classList.toggle('is-cur', k === i); s.classList.toggle('is-past', k < i); });
+      if (island && $('.island-act', island)) {
+        clearTimeout(islandTimer); island.classList.remove('is-live');
+        if (i === 1 && anim) islandTimer = setTimeout(function () { island.classList.add('is-live'); }, 1500);
+      }
       if (label && steps[i]) label.textContent = steps[i].getAttribute('data-label') || '';
       meter.forEach(function (m, j) { m.classList.toggle('on', j <= i); });
       steps.forEach(function (s, j) { s.classList.toggle('active', j === i); });
@@ -164,24 +287,38 @@
     if (narrow.addEventListener) narrow.addEventListener('change', watch);
   });
 
-  /* ---------- Défilement : barre de progression, en-tête, parallaxe, carte épinglée ---------- */
+  /* ---------- Défilement : progression, en-tête, profondeur du héros, carte épinglée, bandeau ---------- */
   var bar = $('#progress'), header = $('.hd');
-  var layers = reduce ? [] : $$('[data-parallax]');
-  var ticking = false;
-  function onScroll() {
-    ticking = false;
-    var y = window.scrollY, h = root.scrollHeight - window.innerHeight;
+  var stage = anim ? $('.stage') : null;
+  var mq = anim ? $('.marquee') : null, mqTrack = mq && $('.marquee-track', mq);
+  var mqAnim = mqTrack && mqTrack.getAnimations ? mqTrack.getAnimations()[0] : null;
+  var lastY = window.scrollY, vel = 0, queued = false;
+  function frame() {
+    queued = false;
+    var y = window.scrollY, vh = window.innerHeight, h = root.scrollHeight - vh;
     if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
     if (header) header.classList.toggle('is-scrolled', y > 8);
-    if (y < window.innerHeight * 1.6) layers.forEach(function (l) { l.style.setProperty('--py', (y * -(+l.getAttribute('data-parallax'))).toFixed(1) + 'px'); });
+    if (stage) {
+      var r = stage.getBoundingClientRect();
+      if (r.bottom > -200) stage.style.setProperty('--hy', clamp(y / (r.bottom + y), 0, 1).toFixed(4));
+    }
     if (main && pin && main.pinned() && !main.manual) {
-      var r = pin.getBoundingClientRect();
-      var total = r.height - window.innerHeight;
-      var p = Math.min(1, Math.max(0, -r.top / (total * 0.85)));
+      var pr = pin.getBoundingClientRect();
+      var p = clamp(-pr.top / ((pr.height - vh) * 0.85), 0, 1);
       main.set(Math.round(p * main.n), true);
+      main.el.style.setProperty('--sp', p.toFixed(3));
+    }
+    /* bandeau des métiers : il accélère et s’incline avec la vitesse de défilement */
+    vel += ((y - lastY) - vel) * 0.18; lastY = y;
+    if (mq) {
+      if (Math.abs(vel) < 0.05) vel = 0;
+      mq.style.setProperty('--sk', clamp(vel * -0.35, -9, 9).toFixed(2) + 'deg');
+      if (mqAnim) mqAnim.playbackRate = 1 + Math.min(Math.abs(vel) / 5, 6);
+      if (vel !== 0) request();
     }
   }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  function request() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  frame();
 })();

@@ -10,6 +10,7 @@
 # et npm run check.
 import json, re, html, sys, os, hashlib, base64
 from urllib.parse import quote
+from appareils import developper, SYMBOLES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -282,6 +283,7 @@ def build(p, body=None):
     p['root'], p['base'] = roots(p)
     if body is None:
         body = open(os.path.join(HERE, 'pages', p['body']), encoding='utf8').read()
+    body = developper(body)
     url = O + p['path']
     graph = []
     if p.get('accueil'): graph += [ORG, SITE_LD]
@@ -298,6 +300,9 @@ def build(p, body=None):
     out = (head(p, ld) + header(p) + f'\n<main id="contenu"{main_cls}>\n' + body + (contact(p) if p.get('contact', True) else '')
            + '</main>\n\n' + footer(p) + '</body>\n</html>\n')
     out = finish(out, p)
+    # pictogrammes des appareils (iPhone, Safari, Mac, cartes) : seulement sur les pages qui les dessinent
+    if re.search(r'href="#(?:ios|i|sf|m|st)-|data-card', out):
+        out = out.replace(SPRITE, SPRITE + '<svg class="sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' + SYMBOLES + '</svg>\n', 1)
     dest = os.path.join(SITE, 'apercu' if APERCU else '', p['out'])
     os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)

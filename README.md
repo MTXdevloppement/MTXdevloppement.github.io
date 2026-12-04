@@ -16,6 +16,9 @@ Les pages sont assemblées par un petit générateur Python, sans dépendance : 
   `{{MAIL_PROJET}}` et les autres e-mails préremplis, `{{METIER:…}}` ;
 - `gen.py` : en-tête, menu mobile, section contact, pied de page, données structurées (JSON-LD, FAQ lue dans la page),
   politique de sécurité (CSP), versions des fichiers (`?v=`), redirections des anciennes adresses ;
+- `appareils.py` : les appareils dessinés. Dans une page, `<x-iphone>`, `<x-safari url="…">` et `<x-macbook app="…">`
+  entourent un écran ; le générateur les remplace par l’appareil complet (cadre, barre d’état, île dynamique, barre
+  d’outils, barre des menus) et n’ajoute les icônes (symboles SVG) qu’aux pages qui en ont besoin ;
 - `apps.py` : la page d’assistance des apps et la politique de confidentialité de chaque app (adresses déclarées dans
   App Store Connect, à ne pas changer : `/realisations/<app>/confidentialite/`) ;
 - `plan.py` : le plan du site (`sitemap.xml`) ;
@@ -41,5 +44,12 @@ Pour un aperçu non indexé dans `/apercu/`, ajouter `--apercu` aux deux premiè
 - Les anciennes adresses (`/intelligence-artificielle/`, `/sites-internet/tarifs/`, `/sites-internet/refonte/`,
   `/realisations.html`, `/formules.html`, `/contact.html`, `/services.html`, `/studio.html`) renvoient vers la page
   qui les remplace.
+
+## Images des exemples
+
+`assets/img/demo/` : rendus 3D réalisés pour le site (boulangerie, salon de coiffure) et une photo du domaine public
+(tasse de café, Rachel Michetti / Pikolo Espresso Bar, CC0, diffusée avec scikit-image). Les crédits figurent dans
+les mentions légales ; toute nouvelle image doit être libre de droits ou produite pour le site, et hébergée ici
+(aucune requête vers un service tiers).
 
 Direction artistique : voir `DIRECTION.md`.

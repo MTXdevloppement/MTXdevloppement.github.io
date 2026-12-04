@@ -18,13 +18,13 @@ const IMG = path.join(RACINE, 'assets/img');
 // la placent à droite du titre ; taille : corps du titre en pixels.
 const IMAGES = [
   { page: '', fichier: 'og-accueil.png', k: 'Studio indépendant · Menton', titre: ['Un site.', 'Une carte.', 'Une app.'], accent: 1,
-    pied: 'Sites internet · Fidélité · Apps iPhone et Mac', largeur: 780, echelle: 0.82, decal: [-44, 78], taille: 80 },
+    pied: 'Sites internet · Fidélité · Apps iPhone et Mac', largeur: 780, echelle: 0.9, decal: [-112, 122], taille: 80 },
   { page: 'sites-internet/', fichier: 'og-sites-internet.png', k: 'Sites internet', titre: ['Des sites', 'qui font venir', 'vos clients.'], accent: 2,
-    pied: 'Création et refonte · sur devis gratuit', largeur: 820, echelle: 0.78, decal: [-28, 110], taille: 70 },
+    pied: 'Création et refonte · sur devis gratuit', largeur: 820, echelle: 0.8, decal: [-104, 150], taille: 70 },
   { page: 'fidelite/', fichier: 'og-fidelite.png', k: 'Systèmes de fidélité', titre: ['La carte de', 'fidélité qui ne', 'se perd plus.'], accent: 2,
-    pied: 'Apple Wallet · Google Wallet · tampons ou points', largeur: 1040, echelle: 0.6, decal: [-24, 150], taille: 70 },
+    pied: 'Apple Wallet · Google Wallet · tampons ou points', largeur: 1040, echelle: 0.68, decal: [-118, 118], taille: 70 },
   { page: 'applications/', fichier: 'og-applications.png', k: 'Applications Apple', titre: ['Des apps iPhone', 'et Mac, jusqu’à', 'l’App Store.'], accent: 3,
-    pied: 'Swift et SwiftUI · iPhone, iPad, Mac, Apple Watch', largeur: 800, echelle: 0.76, decal: [24, 104], taille: 62 },
+    pied: 'Swift et SwiftUI · iPhone, iPad, Mac, Apple Watch', largeur: 800, echelle: 0.8, decal: [-82, 136], taille: 62 },
 ];
 
 const CSS_OG = `

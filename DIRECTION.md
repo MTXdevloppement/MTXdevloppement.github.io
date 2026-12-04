@@ -13,7 +13,8 @@
   n’est plus un pôle : elle est présentée dans les applications (`/applications/#ia`).
 - **Version 4.1** (3 décembre 2026) : maquettes réalistes (iPhone 16 Pro, Safari et MacBook Pro de macOS, carte
   Apple Wallet) aux vraies cotes, photos des exemples en rendus 3D, et un langage de mouvement commun (voir § 6).
-  Puis (4 décembre 2026) le titre de l’accueil « inspecté » comme dans un outil de design (§ 6).
+  Puis (4 décembre 2026) le titre de l’accueil « inspecté » comme dans un outil de design, dont quelques mots
+  changent selon le métier du client (§ 6).
 
 ## 1. Idée : le parcours d’un client
 
@@ -114,6 +115,18 @@ ou du commerçant.
   Safari, le site se construit : grille, texte qui se tape, photo qui se dévoile, notification « Nouvelle commande ».
 - **Titres mot à mot.** Les mots des titres de section montent un à un de sous leur ligne ; le passage en dégradé
   reste d’un seul tenant ; le titre est remis tel quel à la fin (lecteurs d’écran et copier-coller inchangés).
+- **Bandeau des métiers.** Il accélère et s’incline avec la vitesse du défilement.
+- **Titre de l’accueil « inspecté ».** Comme dans un outil de design, et pour montrer que le studio travaille pour
+  tous les métiers : à chaque « projet » (restaurant, boulangerie, coiffure, artisan, boutique, sport, immobilier,
+  puis retour au titre d’origine), un ou deux mots seulement changent (« réserver. », « racheter. », « régale. »…),
+  chacun avec son style (italique à empattements, graisse 400, couleur de marque, dégradé du logo, contour rempli).
+  Un cadre de sélection à poignées passe sur chaque mot qui change ; les étiquettes affichent la balise et le projet
+  (`em[data-projet="restaurant"]`) et les valeurs réelles relues à chaque image (`font-size`, dimensions, propriété
+  qui change), puis le cadre englobe le titre (`line-height`). Un mot qui ne tiendrait pas sur sa ligne à la largeur
+  de l’écran n’est pas remplacé (aucun saut de ligne). Lecteurs d’écran et moteurs lisent toujours la phrase
+  d’origine (copie `sr-only`, titre animé `aria-hidden`). Au survol, le cadre saute sur le mot visé. Exception
+  assumée à la règle des propriétés : la graisse, la couleur et le contour s’animent. Sur mobile, une seule
+  étiquette (balise et projet) au-dessus du mot.
 - **Bandeau des métiers.** Il accélère et s’incline avec la vitesse du défilement.
 - **Titre de l’accueil « inspecté ».** Comme dans un outil de design : un cadre de sélection à poignées passe de
   « entrer. » à « revenir. » puis « reste. », et le mot change de style (italique à empattements, graisse 800 → 400,

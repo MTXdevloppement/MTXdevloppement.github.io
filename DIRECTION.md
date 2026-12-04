@@ -13,6 +13,7 @@
   n’est plus un pôle : elle est présentée dans les applications (`/applications/#ia`).
 - **Version 4.1** (3 décembre 2026) : maquettes réalistes (iPhone 16 Pro, Safari et MacBook Pro de macOS, carte
   Apple Wallet) aux vraies cotes, photos des exemples en rendus 3D, et un langage de mouvement commun (voir § 6).
+  Puis (4 décembre 2026) le titre de l’accueil « inspecté » comme dans un outil de design (§ 6).
 
 ## 1. Idée : le parcours d’un client
 
@@ -114,6 +115,13 @@ ou du commerçant.
 - **Titres mot à mot.** Les mots des titres de section montent un à un de sous leur ligne ; le passage en dégradé
   reste d’un seul tenant ; le titre est remis tel quel à la fin (lecteurs d’écran et copier-coller inchangés).
 - **Bandeau des métiers.** Il accélère et s’incline avec la vitesse du défilement.
+- **Titre de l’accueil « inspecté ».** Comme dans un outil de design : un cadre de sélection à poignées passe de
+  « entrer. » à « revenir. » puis « reste. », et le mot change de style (italique à empattements, graisse 800 → 400,
+  contour → plein) ; des étiquettes aux coins affichent les valeurs réelles relues à chaque image (`font-size`,
+  dimensions, `font-weight`, `-webkit-text-stroke`), puis le cadre englobe tout le titre (`line-height`). Au survol
+  (souris), le cadre saute sur le mot visé. Seul le style change, jamais le texte ; le mot garde sa largeur pour ne
+  pas faire sauter la ligne. Exception assumée à la règle des propriétés : la graisse et le contour s’animent
+  (police variable). Sur mobile, une seule étiquette, posée au-dessus du mot.
 - Courbes : ressorts en CSS `linear()` (repli `cubic-bezier`), courbe d’iOS `cubic-bezier(.32, .72, 0, 1)` ;
   uniquement `transform`, `opacity`, `filter` et `clip-path`.
 - Survols informatifs réservés aux écrans à souris (`@media (hover: hover)`).

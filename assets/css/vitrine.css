@@ -202,6 +202,38 @@ body.menu-open { overflow: hidden; }
   .js .hero-fade { animation: fade-up 1s var(--ease-out) .45s both; }
 }
 @keyframes line-in { from { transform: translateY(105%); } }
+
+/* ---------- Titre de l’accueil « inspecté » (vitrine.js) ----------
+   Un cadre de sélection d’outil de design passe de mot en mot ; le mot change de style (police, graisse,
+   contour) pendant que les étiquettes des coins affichent les vraies valeurs en px, lues dans la page. */
+.hero-grid { position: relative; }
+.tw { display: inline-block; }
+.hero-title .tw { transition: font-weight 1.1s var(--ease-io), color .9s var(--ease-io), -webkit-text-stroke-width .9s var(--ease-io); }
+.tw.is-serif em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.02em; padding-right: .08em; }
+.tw.is-light { font-weight: 400; }
+.hero-title .outline .tw.is-fill { color: var(--ink); -webkit-text-stroke-width: 0; }
+.tw.is-swap { animation: tw-swap .6s var(--ease-out); }
+@keyframes tw-swap { from { filter: blur(10px); opacity: .15; transform: translateY(.05em) scale(.98); } }
+.inspect { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .45s; font: 500 11px/1 var(--font-mono); letter-spacing: .02em; }
+.inspect.on { opacity: 1; }
+.inspect-box { position: absolute; inset: 0; border: 1px solid var(--stamp); background: color-mix(in srgb, var(--stamp) 5%, transparent); }
+.inspect i { position: absolute; width: 8px; height: 8px; background: var(--paper); border: 1.5px solid var(--stamp); }
+.inspect .h-tl { left: -4px; top: -4px; } .inspect .h-tr { right: -4px; top: -4px; }
+.inspect .h-bl { left: -4px; bottom: -4px; } .inspect .h-br { right: -4px; bottom: -4px; }
+.inspect b { position: absolute; padding: 5px 7px; border-radius: 4px; background: var(--stamp); color: var(--on-stamp); font-weight: 500; white-space: nowrap; transition: opacity .3s; }
+.inspect b:empty { opacity: 0; }
+/* les lignes du titre sont serrées : l’étiquette du nom va au-dessus du coin, les mesures à droite du cadre,
+   là où chaque mot visé finit sa ligne */
+.inspect .l-tl { left: -1px; bottom: calc(100% + 8px); }
+.inspect .l-tr { left: calc(100% + 12px); top: -1px; }
+.inspect .l-bl { left: calc(100% + 12px); top: 50%; translate: 0 -50%; background: var(--paper); color: var(--stamp); box-shadow: inset 0 0 0 1px var(--stamp); }
+.inspect .l-br { left: calc(100% + 12px); bottom: -1px; }
+.inspect.whole .l-tl { bottom: auto; top: 10px; left: 10px; }
+.inspect.whole .l-tr, .inspect.whole .l-bl, .inspect.whole .l-br { left: auto; right: 10px; }
+.inspect.whole .l-tr { top: auto; bottom: 66px; } .inspect.whole .l-bl { top: auto; bottom: 38px; translate: none; } .inspect.whole .l-br { bottom: 10px; }
+.inspect .l-br::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (max-width: 720px) { .inspect { font-size: 10px; } .inspect .l-tr, .inspect .l-bl, .inspect:not(.whole) .l-tl { display: none; } .inspect:not(.whole) .l-br { left: -1px; bottom: calc(100% + 7px); } .inspect.flip:not(.whole) .l-br { left: auto; right: -1px; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } }
 @keyframes fade-in { from { opacity: 0; } }
 

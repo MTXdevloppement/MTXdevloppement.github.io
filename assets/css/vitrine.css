@@ -204,14 +204,18 @@ body.menu-open { overflow: hidden; }
 @keyframes line-in { from { transform: translateY(105%); } }
 
 /* ---------- Titre de l’accueil « inspecté » (vitrine.js) ----------
-   Un cadre de sélection d’outil de design passe de mot en mot ; le mot change de style (police, graisse,
-   contour) pendant que les étiquettes des coins affichent les vraies valeurs en px, lues dans la page. */
+   Un cadre de sélection d’outil de design passe sur les mots qui changent selon le projet (restaurant,
+   artisan, santé…) ; le mot change de texte et de style (police, graisse, couleur, contour) pendant que les
+   étiquettes des coins affichent les vraies valeurs en px, lues dans la page. */
 .hero-grid { position: relative; }
 .tw { display: inline-block; }
 .hero-title .tw { transition: font-weight 1.1s var(--ease-io), color .9s var(--ease-io), -webkit-text-stroke-width .9s var(--ease-io); }
-.tw.is-serif em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.02em; padding-right: .08em; }
-.tw.is-light { font-weight: 400; }
+.hero-title .tw.is-serif, .hero-title .tw.is-serif em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.02em; }
+.hero-title .tw.is-serif { padding-right: .08em; }
+.hero-title .tw.is-light { font-weight: 400; }
 .hero-title .outline .tw.is-fill { color: var(--ink); -webkit-text-stroke-width: 0; }
+.hero-title .tw.is-stamp, .hero-title .tw.is-stamp em { background: none; color: var(--stamp); -webkit-text-fill-color: currentColor; -webkit-text-stroke-width: 0; }
+.hero-title .tw.is-grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke-width: 0; padding-right: .04em; }
 .tw.is-swap { animation: tw-swap .6s var(--ease-out); }
 @keyframes tw-swap { from { filter: blur(10px); opacity: .15; transform: translateY(.05em) scale(.98); } }
 .inspect { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .45s; font: 500 11px/1 var(--font-mono); letter-spacing: .02em; }
@@ -233,7 +237,7 @@ body.menu-open { overflow: hidden; }
 .inspect.whole .l-tr { top: auto; bottom: 66px; } .inspect.whole .l-bl { top: auto; bottom: 38px; translate: none; } .inspect.whole .l-br { bottom: 10px; }
 .inspect .l-br::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; animation: blink 1.2s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-@media (max-width: 720px) { .inspect { font-size: 10px; } .inspect .l-tr, .inspect .l-bl, .inspect:not(.whole) .l-tl { display: none; } .inspect:not(.whole) .l-br { left: -1px; bottom: calc(100% + 7px); } .inspect.flip:not(.whole) .l-br { left: auto; right: -1px; } }
+@media (max-width: 720px) { .inspect { font-size: 10px; } .inspect .l-tr, .inspect .l-bl, .inspect:not(.whole) .l-br { display: none; } .inspect.flip:not(.whole) .l-tl { left: auto; right: -1px; } .inspect.whole .l-br { bottom: auto; top: calc(100% + 6px); right: -1px; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } }
 @keyframes fade-in { from { opacity: 0; } }
 

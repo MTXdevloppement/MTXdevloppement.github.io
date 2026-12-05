@@ -1,7 +1,8 @@
 # MTX Développement
 
 Site de MTX Développement (nom commercial MTX Studio) : sites internet, systèmes de fidélité et applications iPhone,
-iPad et Mac pour les commerces et les professionnels. Aucun prix affiché : chaque bouton ouvre un e-mail prérempli.
+iPad et Mac pour les commerces et les professionnels. Les prix de départ sont affichés (« à partir de », hors taxes) ;
+les boutons d’action mènent au formulaire de demande, en bas de chaque page d’offre.
 
 En ligne : https://mtx-developpement.fr/
 
@@ -13,8 +14,11 @@ Les pages sont assemblées par un petit générateur Python, sans dépendance : 
 
 - `pages/*.html` : le contenu propre de chaque page (accueil, sites internet, fidélité, applications, mentions légales,
   confidentialité, 404). Jetons remplacés à la génération : `{{ROOT}}`, `{{BASE}}`, `{{EMAIL}}`, `{{ARROW}}`,
-  `{{MAIL_PROJET}}` et les autres e-mails préremplis, `{{METIER:…}}` ;
-- `gen.py` : en-tête, menu mobile, section contact, pied de page, données structurées (JSON-LD, FAQ lue dans la page),
+  `{{PRIX:…}}` (tarifs, table `PRIX` de `gen.py`), `href="{{MAIL_SITE}}"` et les autres boutons d’action (vers le
+  formulaire, besoin présélectionné), `href="{{METIER:…}}"` (formulaire, métier dans le message), `{{MAIL_QUESTION}}`
+  et `{{MAIL_DONNEES}}` (e-mails préremplis) ;
+- `gen.py` : en-tête, menu mobile, section contact et formulaire, tarifs, pied de page, données structurées (JSON-LD,
+  FAQ lue dans la page, prix de départ des offres),
   politique de sécurité (CSP), versions des fichiers (`?v=`), redirections des anciennes adresses ;
 - `appareils.py` : les appareils dessinés. Dans une page, `<x-iphone>`, `<x-safari url="…">` et `<x-macbook app="…">`
   entourent un écran ; le générateur les remplace par l’appareil complet (cadre, barre d’état, île dynamique, barre
@@ -35,6 +39,23 @@ npm run check          # liens, ancres, titres, images, plan du site
 ```
 
 Pour un aperçu non indexé dans `/apercu/`, ajouter `--apercu` aux deux premières commandes.
+
+## Formulaire de demande
+
+Le formulaire de la section contact envoie les demandes par Web3Forms (web3forms.com), qui les transmet par e-mail à
+mtxstudio@proton.me. Pour l’activer : créer la clé d’accès sur web3forms.com avec cette adresse, la coller dans
+`WEB3FORMS_KEY` (en haut de `gen.py`), puis régénérer. La clé est publique par conception (elle ne permet que
+d’écrire à cette adresse). La politique de sécurité (CSP), le texte du bouton et la page Confidentialité suivent
+d’eux-mêmes (`<!--si-formulaire-->` / `<!--sans-formulaire-->` dans `pages/confidentialite.html`).
+Sans clé, le formulaire prépare le même message dans la messagerie du visiteur : rien n’est perdu, mais rien ne
+passe par le site.
+
+## Tarifs
+
+Prix de départ hors taxes dans la table `PRIX` de `gen.py` (un seul endroit) ; `TAXE` donne la mention affichée
+(« HT », ou « TTC » / rien en franchise de TVA). Les pages les citent par `{{PRIX:site-vitrine}}`, etc. ; les données
+structurées des services (`offers`, `minPrice`) suivent la même table. Seul `llms.txt`, écrit à la main, est à mettre à jour
+séparément.
 
 ## Ce qui reste en ligne sans être lié
 

@@ -1027,25 +1027,70 @@ a.row::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter
 /* ---------- Contact ---------- */
 .contact { padding-block: clamp(80px, 12vw, 170px); }
 .contact-title { font-size: clamp(2.8rem, 9vw, 8.4rem); line-height: .9; }
-.contact-title a { text-decoration: none; background: var(--grad) 0 100% / 0 .08em no-repeat; transition: background-size .7s var(--ease-out), color .4s; }
-@media (hover: hover) { .contact-title a:hover { background-size: 100% .08em; color: var(--band-accent); } }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); margin-top: clamp(40px, 5vw, 64px); align-items: start; }
-.contact-intro { color: var(--band-muted); max-width: 44ch; font-size: 1.08rem; }
-.contact-facts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 0; border-top: 1px solid var(--band-line); }
+/* Deux colonnes : présentation et autres moyens de contact à gauche, formulaire à droite.
+   Sur mobile, dans l’ordre du code : présentation, formulaire, puis e-mail. */
+.contact-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas: "intro form" "alt form"; grid-template-rows: auto 1fr;
+  gap: 32px clamp(32px, 6vw, 88px); margin-top: clamp(40px, 5vw, 64px); align-items: start; }
+.contact-intro { grid-area: intro; color: var(--band-muted); max-width: 44ch; font-size: 1.08rem; }
+.contact-alt { grid-area: alt; }
+.contact-facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--band-line); }
 .contact-facts li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--band-line); font-size: .95rem; }
 .contact-facts li span:first-child { color: var(--band-muted); }
 .contact-facts li span:last-child { text-align: right; }
-.choices { display: flex; flex-direction: column; gap: 10px; list-style: none; padding: 0; margin: 0; }
-.choice { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; border-radius: 16px; border: 1px solid var(--band-line); background: color-mix(in srgb, var(--on-band) 4%, transparent);
-  text-decoration: none; transition: border-color .35s, transform .5s var(--ease-out), background-color .35s; }
-.choice strong { display: block; font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.1; }
-.choice span { font-size: .9rem; color: var(--band-muted); }
-.choice .go { width: 44px; height: 44px; border-color: var(--band-line); }
-@media (hover: hover) { .choice:hover { border-color: var(--band-accent); transform: translateX(6px); } .choice:hover .go { background: var(--band-accent); border-color: var(--band-accent); color: var(--band); transform: rotate(-45deg); } }
-.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
-.mailrow code { font-family: var(--font-mono); font-size: .95rem; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--on-band) 8%, transparent); -webkit-user-select: all; user-select: all; overflow-wrap: anywhere; }
+.contact-or { margin-top: 28px; color: var(--band-muted); font-size: .95rem; }
+.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.mail-addr { font-family: var(--font-mono); font-size: .95rem; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--on-band) 8%, transparent); text-decoration: none; overflow-wrap: anywhere; }
+@media (hover: hover) { .mail-addr:hover { color: var(--band-accent); } }
 .copied { font-size: .88rem; color: var(--band-accent); min-height: 1.4em; margin-top: 8px; }
-@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "form" "alt"; grid-template-rows: none; } }
+
+/* Formulaire de demande */
+.cform { grid-area: form; position: relative; display: grid; gap: 18px; padding: clamp(20px, 3vw, 32px); border-radius: 22px; border: 1px solid var(--band-line);
+  background: color-mix(in srgb, var(--on-band) 4%, transparent); scroll-margin-top: calc(var(--hd) + 16px); }
+.cform-title { color: var(--band-muted); font-weight: 500; letter-spacing: .06em; }
+.cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cf-besoin { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cf-besoin legend, .cf label { display: block; padding: 0; margin-bottom: 8px; font-size: .9rem; font-weight: 600; }
+.cf label small { font-weight: 400; color: var(--band-muted); margin-left: 4px; }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { position: relative; cursor: pointer; }
+.pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pick span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--band-line); font-size: .92rem;
+  color: var(--band-muted); transition: background-color .3s, border-color .3s, color .3s; }
+.pick input:checked + span { background: var(--on-band); border-color: var(--on-band); color: var(--band); font-weight: 600; }
+.pick input:focus-visible + span { outline: 2px solid var(--band-accent); outline-offset: 3px; }
+@media (hover: hover) { .pick:hover span { border-color: var(--band-accent); color: var(--on-band); } .pick:hover input:checked + span { color: var(--band); } }
+.cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.cf input, .cf textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--band-line);
+  background: color-mix(in srgb, var(--on-band) 6%, transparent); color: var(--on-band); font: inherit; font-size: 1rem; line-height: 1.4;
+  transition: border-color .3s, background-color .3s; -webkit-appearance: none; appearance: none; }
+.cf textarea { min-height: 132px; resize: vertical; }
+.cf input:focus, .cf textarea:focus { outline: none; border-color: var(--band-accent); background: color-mix(in srgb, var(--on-band) 9%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--band-accent) 30%, transparent); }
+.cf input:user-invalid, .cf textarea:user-invalid { border-color: #FF8A8A; }
+.cf-aide { display: block; margin-top: 8px; font-size: .86rem; color: var(--band-muted); }
+.cf-send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.cf-send .btn[disabled] { opacity: .6; cursor: progress; }
+.cf-rgpd { flex: 1 1 220px; font-size: .84rem; color: var(--band-muted); }
+.cf-rgpd a, .cf-nojs a, .cf-status a { color: var(--on-band); text-underline-offset: 3px; }
+.cf-nojs { font-size: .92rem; color: var(--band-muted); }
+.js .cf-nojs, html:not(.js) .cform[data-mode="mail"] .cf-send { display: none; }
+.cf-status { font-size: .95rem; }
+.cf-status:empty { display: none; }
+.cf-status.is-error { padding: 14px 16px; border-radius: 12px; border: 1px solid #FF8A8A; color: var(--on-band); }
+.cf-status.is-info { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--band-line); color: var(--on-band); }
+/* Après l’envoi : seul le message de confirmation reste. */
+.cform.is-sent > :not(.cf-done) { display: none; }
+.cf-done { display: grid; gap: 12px; justify-items: start; }
+.cf-done h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.cf-done p { color: var(--band-muted); }
+.cf-done:focus { outline: none; }
+@media (max-width: 560px) { .cf-grid { grid-template-columns: 1fr; } .cf-send .btn { width: 100%; } }
+
+/* ---------- Prix ---------- */
+.row-prix { margin-top: 10px; font-size: .98rem; color: var(--muted); }
+.row-prix b { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; color: var(--ink); }
+.price-line { margin-top: 20px; max-width: 44ch; color: var(--muted); }
+.price-line b { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
 
 /* ---------- Pied de page ---------- */
 .ft { background: var(--band); color: var(--on-band); border-top: 1px solid var(--band-line); padding-block: 56px calc(28px + env(safe-area-inset-bottom, 0px)); }

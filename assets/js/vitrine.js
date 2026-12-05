@@ -1,7 +1,7 @@
 /* MTX Développement — comportements du site (version 4.1). Aucune dépendance.
    Tout le contenu est lisible sans ce script : il ajoute le mouvement (titres mot à mot, cartes tamponnées,
    écrans d’iPhone qui s’enchaînent comme dans iOS, profondeur au défilement), le menu mobile, le thème
-   et la copie de l’adresse e-mail. Avec « réduire les animations », tout s’affiche directement à l’état final. */
+   la copie de l’adresse e-mail et le formulaire de demande. Avec « réduire les animations », tout s’affiche directement à l’état final. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
@@ -61,6 +61,121 @@
       try { navigator.clipboard.writeText(text).then(function () { say('Adresse copiée.'); }, fallback); } catch (e) { fallback(); }
     });
   });
+
+  /* ---------- Formulaire de demande ----------
+     Deux modes, choisis à la génération du site (data-mode) :
+     « envoi » : la demande part vers Web3Forms, qui la transmet par e-mail au studio ;
+     « mail »  : sans clé Web3Forms, le formulaire prépare le même message dans la messagerie du visiteur.
+     Les boutons d’action (data-besoin, data-metier, data-message) présélectionnent le besoin et amorcent le message.
+     En cas d’échec, rien n’est effacé : le visiteur peut réessayer ou envoyer le même texte par e-mail. */
+  /* fonction à part : ses variables (status, reset…) ne se mêlent pas à celles des autres blocs du fichier */
+  var form = $('[data-form]');
+  if (form) (function () {
+    var status = $('[data-form-status]', form);
+    var submit = $('[data-form-submit]', form);
+    var submitHTML = submit ? submit.innerHTML : '';
+    var email = form.getAttribute('data-email');
+    var field = function (n) { return form.elements[n]; };
+    var besoin = function () { var r = $('input[name="besoin"]:checked', form); return r ? r.value : ''; };
+    var say = function (html, kind) {
+      if (!status) return;
+      status.className = 'cf-status' + (kind ? ' is-' + kind : '');
+      status.innerHTML = html;
+    };
+    var sujet = function () {
+      var b = besoin(), n = field('name').value.trim();
+      return 'Demande' + (b ? ' · ' + b : '') + (n ? ' · ' + n : '');
+    };
+    var corps = function () {
+      var lignes = ['Bonjour,', '', field('message').value.trim(), ''];
+      if (besoin()) lignes.push('Besoin : ' + besoin());
+      lignes.push('Nom : ' + field('name').value.trim());
+      if (field('phone').value.trim()) lignes.push('Téléphone : ' + field('phone').value.trim());
+      return lignes.join('\n');
+    };
+    var mailto = function () {
+      return 'mailto:' + email + '?subject=' + encodeURIComponent(sujet()) + '&body=' + encodeURIComponent(corps());
+    };
+    var esc = function (t) { var d = doc.createElement('div'); d.textContent = t; return d.innerHTML; };
+
+    /* Préremplissage depuis un bouton de la page */
+    $$('a[data-besoin], a[data-metier], a[data-message]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var k = a.getAttribute('data-besoin'), metier = a.getAttribute('data-metier'), msg = a.getAttribute('data-message');
+        if (k) { var r = $('input[name="besoin"][data-k="' + k + '"]', form); if (r) r.checked = true; }
+        var t = field('message');
+        if (metier && !t.value.trim()) t.value = 'Mon activité : ' + metier + '.\nMa ville : \n\n';
+        if (msg && !t.value.trim()) t.value = msg;
+        /* le défilement vers #demande se fait normalement ; à la souris, le curseur attend dans le premier champ vide
+           (pas sur écran tactile, où le clavier couvrirait le formulaire) */
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        setTimeout(function () {
+          var vide = ['name', 'email', 'message'].map(field).filter(function (f) { return !f.value.trim(); })[0];
+          try { (vide || field('message')).focus({ preventScroll: true }); } catch (e) {}
+        }, reduce ? 0 : 450);
+      });
+    });
+
+    var reset = function () {
+      if (submit) { submit.disabled = false; submit.innerHTML = submitHTML; }
+    };
+    var reussi = function () {
+      var done = doc.createElement('div');
+      done.className = 'cf-done';
+      done.tabIndex = -1;
+      done.innerHTML = '<h3>Merci, c’est bien reçu.</h3><p>Nous vous répondons sous 24&nbsp;h ouvrées à <strong>' + esc(field('email').value.trim()) +
+        '</strong>. Pensez à regarder vos courriers indésirables si rien n’arrive.</p><button class="btn btn--sm" type="button">Envoyer une autre demande</button>';
+      form.appendChild(done);
+      form.classList.add('is-sent');
+      say('', '');
+      /* le formulaire rétrécit : on ramène la confirmation à l’écran avant d’y placer le focus */
+      form.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
+      $('button', done).addEventListener('click', function () {
+        form.reset();
+        form.classList.remove('is-sent');
+        form.removeChild(done);
+        reset();
+        field('name').focus();
+      });
+    };
+    var echec = function () {
+      reset();
+      say('L’envoi n’a pas abouti (connexion ou service indisponible). Votre texte est conservé&#8239;: réessayez, ou <a href="' + esc(mailto()) +
+        '">envoyez-le par e-mail</a> à ' + esc(email) + '.', 'error');
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (field('botcheck') && field('botcheck').checked) return;
+      if (form.checkValidity && !form.checkValidity()) { form.reportValidity(); return; }
+      if (form.getAttribute('data-mode') !== 'envoi') {
+        window.location.href = mailto();
+        say('Votre messagerie s’ouvre avec la demande déjà rédigée&#8239;: il ne reste qu’à l’envoyer. Rien ne s’ouvre&#8239;? Écrivez à <a href="' +
+          esc(mailto()) + '">' + esc(email) + '</a>.', 'info');
+        return;
+      }
+      if (!window.fetch) { form.submit(); return; }
+      var data = {};
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || el.disabled || el.name === 'botcheck') return;
+        if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+        data[el.name] = el.value;
+      });
+      data.subject = sujet() + ' (mtx-developpement.fr)';
+      data.page = location.pathname;
+      if (submit) { submit.disabled = true; submit.textContent = 'Envoi en cours…'; }
+      say('', '');
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      fetch(form.action, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (j) { if (timer) clearTimeout(timer); if (j && j.success) reussi(); else echec(); },
+              function () { if (timer) clearTimeout(timer); echec(); });
+    });
+  })();
 
   /* ---------- Titres de section : les mots montent un à un ----------
      Le titre est découpé en mots le temps de l’animation, puis rendu tel quel. Les mots du passage en dégradé

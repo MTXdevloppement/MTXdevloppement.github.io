@@ -25,20 +25,58 @@ def mailto(subject, body):
     q = lambda s: quote(s, safe='')
     return f'mailto:{EMAIL}?subject={q(subject)}&amp;body={q(body)}'
 
-# Chaque bouton ouvre un e-mail déjà préparé : un objet clair et les questions utiles au devis.
+# Liens e-mail restants : l’adresse affichée (objet préparé), les questions et l’exercice des droits RGPD.
+# Les boutons d’action mènent, eux, au formulaire de la section contact (voir plus bas).
 MAILS = {
     'MAIL_PROJET': mailto('Un projet pour MTX Développement', 'Bonjour,\n\nMon projet en quelques lignes :\n\n\nMon activité et ma ville :\n\nCe dont j’ai besoin (site internet, fidélité, application) :\n\nÉchéance souhaitée :\n\n'),
-    'MAIL_DEVIS': mailto('Demande de devis', 'Bonjour,\n\nJe souhaite recevoir un devis.\n\nMon activité et ma ville :\n\nSite internet, système de fidélité, application (ou plusieurs) :\n\nÉchéance souhaitée :\n\n'),
-    'MAIL_SITE': mailto('Projet de site internet', 'Bonjour,\n\nJe souhaite un site internet.\n\nMon activité et ma ville :\n\nCréation ou refonte (adresse du site actuel) :\n\nCe que le site doit permettre (présenter, réserver, commander, vendre…) :\n\nÉchéance souhaitée :\n\n'),
-    'MAIL_AUDIT': mailto('Audit gratuit de mon site', 'Bonjour,\n\nPouvez-vous auditer mon site actuel ?\n\nAdresse du site :\n\nCe qui me gêne aujourd’hui :\n\nMon objectif (plus d’appels, de réservations, de ventes…) :\n\n'),
-    'MAIL_FIDELITE': mailto('Projet de système de fidélité', 'Bonjour,\n\nJe souhaite mettre en place un programme de fidélité.\n\nMon activité et ma ville :\n\nNombre approximatif de clients par semaine :\n\nLa récompense que j’imagine (10e passage offert, points, remise…) :\n\nJ’ai déjà un site ou une app (adresse) :\n\n'),
-    'MAIL_APP': mailto('Projet d’application iPhone ou Mac', 'Bonjour,\n\nMon idée d’application en quelques lignes :\n\n\nPour qui (mes clients, mon équipe, moi) :\n\nAppareils visés (iPhone, iPad, Mac, Apple Watch) :\n\nCe qui existe déjà (maquettes, site, logiciel actuel) :\n\nÉchéance souhaitée :\n\n'),
-    'MAIL_ENSEMBLE': mailto('Site, fidélité et application', 'Bonjour,\n\nJe m’intéresse à plusieurs de vos offres : site internet, système de fidélité et/ou application.\n\nMon activité et ma ville :\n\nCe que j’aimerais en priorité :\n\nÉchéance souhaitée :\n\n'),
     'MAIL_QUESTION': mailto('Une question pour MTX Développement', 'Bonjour,\n\nJ’ai une question :\n\n'),
     'MAIL_DONNEES': mailto('Mes données personnelles', 'Bonjour,\n\nJe souhaite exercer mon droit d’accès, de rectification ou d’effacement sur mes données personnelles.\n\nPrécisions :\n\n'),
 }
-def mail_metier(metier):
-    return mailto(f'Projet pour mon activité : {metier}', f'Bonjour,\n\nMon activité : {metier}.\nJ’aimerais savoir ce que vous pouvez mettre en place pour moi (site, fidélité, application).\n\nMa ville :\n\nCe que j’ai déjà :\n\n')
+
+# ---------- Formulaire de demande ---------------------------------------------------------------------
+# Les boutons « Demander un devis », « Nous écrire »… mènent au formulaire (#demande) et y présélectionnent le
+# besoin : dans les pages, href="{{MAIL_SITE}}" devient href="#demande" data-besoin="site", et
+# href="{{METIER:Restauration}}" pré-remplit le message avec le métier.
+#
+# Envoi : Web3Forms (web3forms.com), qui transmet chaque demande par e-mail à EMAIL. La clé d’accès est publique
+# par conception (elle ne permet que d’envoyer vers cette adresse) ; on l’obtient en saisissant EMAIL sur
+# web3forms.com. Tant qu’elle est vide, le formulaire prépare un e-mail dans la messagerie du visiteur :
+# rien n’est perdu, mais le vrai envoi n’est actif qu’avec la clé.
+WEB3FORMS_KEY = ''
+FORM_ENDPOINT = 'https://api.web3forms.com/submit'
+FORM_ACTIF = bool(WEB3FORMS_KEY)
+
+BESOINS = [('site', 'Site internet'), ('fidelite', 'Fidélité'), ('app', 'Application'), ('plusieurs', 'Plusieurs'), ('autre', 'Autre ou question')]
+# jeton du bouton → besoin présélectionné, et éventuel début de message
+VERS_FORMULAIRE = {
+    'MAIL_DEVIS': (None, None), 'MAIL_SITE': ('site', None),
+    'MAIL_AUDIT': ('site', 'Je souhaite l’audit gratuit de mon site actuel. Adresse du site : '),
+    'MAIL_FIDELITE': ('fidelite', None), 'MAIL_APP': ('app', None), 'MAIL_ENSEMBLE': ('plusieurs', None),
+    'MAIL_AUTRE': ('autre', None),
+}
+
+# ---------- Tarifs ------------------------------------------------------------------------------------
+# Prix de départ hors taxes, affichés « à partir de » ; le devis fixe le prix exact. Positionnés juste sous les
+# prix publics relevés en décembre 2026 (freelances et petites agences de la Côte d’Azur, éditeurs de cartes de
+# fidélité Wallet, développeurs iOS indépendants). Un seul endroit à modifier : les pages utilisent {{PRIX:clé}}.
+PRIX = {
+    'site-page': 490, 'site-vitrine': 990, 'site-reservation': 1490, 'boutique': 1900,
+    'fidelite-mois': 19, 'fidelite-installation': 149, 'app': 7900,
+}
+# « HT » tant que le studio facture la TVA ou s’adresse surtout à des professionnels. En franchise de TVA
+# (micro-entreprise), mettre 'TTC' ou '' et ajouter « TVA non applicable, art. 293 B du CGI » aux mentions légales.
+TAXE = 'HT'
+def euros(n):
+    s = f'{n:,}'.replace(',', '&#8239;')
+    return f'{s}&nbsp;€' + (f'&nbsp;{TAXE}' if TAXE else '')
+def prix(texte):
+    return re.sub(r'\{\{PRIX:([a-z-]+)\}\}', lambda m: euros(PRIX[m.group(1)]), texte)
+
+def selon_formulaire(texte):
+    # Passages propres à chaque mode (page Confidentialité) : <!--si-formulaire-->…<!--fin--> et <!--sans-formulaire-->…<!--fin-->.
+    garde, retire = ('si', 'sans') if FORM_ACTIF else ('sans', 'si')
+    texte = re.sub(rf'<!--{retire}-formulaire-->.*?<!--fin-->', '', texte, flags=re.S)
+    return re.sub(rf'<!--{garde}-formulaire-->(.*?)<!--fin-->', r'\1', texte, flags=re.S)
 
 # ---------- Icônes et marque -------------------------------------------------------------------------
 SUN = ('<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/>'
@@ -71,9 +109,13 @@ def roots(p):
 
 # ---------- En-tête et menu mobile -----------------------------------------------------------------
 
-def lien_contact(p):
+def lien_contact(p, ancre='contact'):
     # Les pages sans section contact (textes légaux, assistance, 404) renvoient à celle de l’accueil.
-    return '#contact' if p.get('contact', True) else (p['root'] or './') + '#contact'
+    return f'#{ancre}' if p.get('contact', True) else (p['root'] or './') + f'#{ancre}'
+
+def lien_demande(p):
+    # Les boutons d’action mènent directement au formulaire (#demande), les liens « Contact » au haut de la section.
+    return lien_contact(p, 'demande')
 
 def header(p):
     root = p['root']
@@ -88,7 +130,7 @@ def header(p):
             f'    <nav class="nav" aria-label="Navigation principale">\n'
             f'      <div class="nav-links">{links}<a href="{ct}">Contact</a></div>\n'
             f'      <button class="icon-btn" type="button" aria-label="Changer de thème" data-theme-toggle>{SUN}{MOON}</button>\n'
-            f'      <a class="btn btn--solid btn--sm hd-cta" href="{{{{MAIL_PROJET}}}}">Nous écrire {ARROW}</a>\n'
+            f'      <a class="btn btn--solid btn--sm hd-cta" href="{lien_demande(p)}">Nous écrire {ARROW}</a>\n'
             f'      <button class="icon-btn menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span><span></span><span></span></button>\n'
             f'    </nav>\n'
             f'  </div>\n'
@@ -97,45 +139,67 @@ def header(p):
             f'  <a class="mnav-big" href="{home}"{" aria-current=\"page\"" if p.get("accueil") else ""}><span>Accueil</span><small>Les trois offres</small></a>\n'
             f'{big}'
             f'  <div class="mnav-small"><a href="{ct}">Contact</a><a href="{root}assistance/">Assistance des apps</a><a href="{root}mentions-legales.html">Mentions légales</a><button class="mnav-theme" type="button" data-theme-toggle>Changer de thème</button></div>\n'
-            f'  <a class="btn btn--solid" href="{{{{MAIL_PROJET}}}}">Écrire au studio {ARROW}</a>\n'
+            f'  <a class="btn btn--solid" href="{lien_demande(p)}">Écrire au studio {ARROW}</a>\n'
             f'  <p class="mnav-mail">{EMAIL} · réponse sous 24&nbsp;h ouvrées</p>\n'
             f'</nav>\n')
 
 # ---------- Section de contact (fin de chaque page d’offre) -----------------------------------------
 
-CHOIX = [
-    ('sites', 'MAIL_SITE', 'Un site internet', 'Création, refonte ou boutique en ligne'),
-    ('fidelite', 'MAIL_FIDELITE', 'Un système de fidélité', 'Carte digitale, tampons ou points'),
-    ('apps', 'MAIL_APP', 'Une application', 'iPhone, iPad ou Mac'),
-    ('tout', 'MAIL_ENSEMBLE', 'Plusieurs à la fois', 'Le site, la carte et l’app, pensés ensemble'),
-]
+# Besoin présélectionné selon la page : sur « Sites internet », le formulaire coche déjà « Site internet ».
+BESOIN_DE_PAGE = {'sites': 'site', 'fidelite': 'fidelite', 'apps': 'app'}
+
+def formulaire(p):
+    coche = BESOIN_DE_PAGE.get(p.get('offre'))
+    choix = ''.join(f'<label class="pick"><input type="radio" name="besoin" value="{lib}" data-k="{k}"{" checked" if k == coche else ""}><span>{lib}</span></label>'
+                    for k, lib in BESOINS)
+    mode = 'envoi' if FORM_ACTIF else 'mail'
+    action = FORM_ENDPOINT if FORM_ACTIF else '#demande'
+    cle = f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">\n        ' if FORM_ACTIF else ''
+    bouton = 'Envoyer ma demande' if FORM_ACTIF else 'Préparer mon e-mail'
+    sans_js = ('' if FORM_ACTIF else
+               f'\n        <p class="cf-nojs">Ce formulaire a besoin de JavaScript pour préparer votre e-mail. Écrivez-nous directement à <a href="{{{{MAIL_PROJET}}}}">{EMAIL}</a>.</p>')
+    return f'''<form class="cform" id="demande" action="{action}" method="post" accept-charset="utf-8" data-form data-mode="{mode}" data-email="{EMAIL}" aria-labelledby="demande-title">
+        <h3 class="cform-title mono" id="demande-title">Votre demande</h3>
+        {cle}<input type="hidden" name="subject" value="Nouvelle demande depuis mtx-developpement.fr">
+        <input type="hidden" name="from_name" value="Site {MARQUE}">
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="cf-besoin"><legend>Votre besoin</legend><div class="picks">{choix}</div></fieldset>
+        <div class="cf-grid">
+          <p class="cf"><label for="cf-nom">Nom</label><input id="cf-nom" name="name" type="text" autocomplete="name" required maxlength="120"></p>
+          <p class="cf"><label for="cf-mail">E-mail</label><input id="cf-mail" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="200"></p>
+          <p class="cf"><label for="cf-tel">Téléphone <small>facultatif</small></label><input id="cf-tel" name="phone" type="tel" autocomplete="tel" maxlength="40"></p>
+        </div>
+        <p class="cf"><label for="cf-msg">Votre projet</label><textarea id="cf-msg" name="message" rows="5" required minlength="10" maxlength="5000" aria-describedby="cf-msg-aide"></textarea>
+          <small class="cf-aide" id="cf-msg-aide">Votre activité, votre ville et ce que vous aimeriez. Quelques lignes suffisent, sans vocabulaire technique.</small></p>
+        <div class="cf-send">
+          <button class="btn btn--solid" type="submit" data-form-submit>{bouton} {ARROW}</button>
+          <p class="cf-rgpd">Vos informations servent uniquement à vous répondre. <a href="{p['root']}confidentialite.html">Confidentialité</a></p>
+        </div>{sans_js}
+        <p class="cf-status" role="status" aria-live="polite" data-form-status></p>
+      </form>'''
 
 def contact(p):
-    first = p.get('offre')
-    order = sorted(CHOIX, key=lambda c: 0 if c[0] == first else 1)
-    items = ''.join(f'          <li><a class="choice rise" style="--d:{i * .07:.2f}s" href="{{{{{m}}}}}"><div><strong>{t}</strong><span>{d}</span></div><span class="go" aria-hidden="true">→</span></a></li>\n'
-                    for i, (_, m, t, d) in enumerate(order))
     return f'''
 <section class="band on-band contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <p class="eyebrow mono" style="margin-bottom:24px">Contact</p>
-    <h2 class="contact-title wipe" id="contact-title"><a href="{{{{MAIL_PROJET}}}}">Parlons de <em>votre&nbsp;projet.</em></a></h2>
+    <h2 class="contact-title wipe" id="contact-title">Parlons de <em>votre&nbsp;projet.</em></h2>
     <div class="contact-grid">
-      <div>
-        <p class="contact-intro">Décrivez votre activité en quelques lignes, même sans vocabulaire technique. Nous revenons vers vous avec des questions précises, puis un devis gratuit à prix fixe.</p>
-        <div class="mailrow">
-          <code data-copy-source>{EMAIL}</code>
-          <button class="btn btn--sm" type="button" data-copy="{EMAIL}" aria-controls="copy-status">Copier l’adresse</button>
-        </div>
-        <p class="copied" id="copy-status" aria-live="polite"></p>
+      <p class="contact-intro">Décrivez votre activité en quelques lignes, même sans vocabulaire technique. Nous revenons vers vous avec des questions précises, puis un devis gratuit à prix fixe.</p>
+      {formulaire(p)}
+      <div class="contact-alt">
         <ul class="contact-facts">
           <li><span>Réponse</span><span>Sous 24&nbsp;h ouvrées</span></li>
           <li><span>Devis</span><span>Gratuit, à prix fixe</span></li>
           <li><span>Où</span><span>À Menton, et à distance partout en France</span></li>
         </ul>
+        <p class="contact-or">Vous préférez l’e-mail&#8239;?</p>
+        <div class="mailrow">
+          <a class="mail-addr" href="{{{{MAIL_PROJET}}}}" data-copy-source>{EMAIL}</a>
+          <button class="btn btn--sm" type="button" data-copy="{EMAIL}" aria-controls="copy-status">Copier l’adresse</button>
+        </div>
+        <p class="copied" id="copy-status" aria-live="polite"></p>
       </div>
-      <ul class="choices">
-{items}      </ul>
     </div>
   </div>
 </section>
@@ -182,9 +246,18 @@ ORG = {"@type": "Organization", "@id": O + "#studio", "name": MARQUE, "url": O, 
        "makesOffer": [{"@type": "Offer", "itemOffered": {"@id": O + h + "#service"}} for _, _, h, _ in OFFRES]}
 SITE_LD = {"@type": "WebSite", "@id": O + "#site", "url": O, "name": MARQUE, "inLanguage": "fr-FR", "publisher": {"@id": O + "#studio"}, "alternateName": ["MTX Studio", "mtx-developpement.fr"]}
 
-def service(path, name, desc, kind):
-    return {"@type": "Service", "@id": O + path + "#service", "name": name, "serviceType": kind, "description": desc,
-            "provider": {"@id": O + "#studio"}, "areaServed": ZONE, "url": O + path}
+def offre_ld(nom, cle, unite=None):
+    # Prix de départ : minPrice, et non price, puisque le devis fixe le prix exact.
+    spec = {"@type": "UnitPriceSpecification" if unite else "PriceSpecification", "minPrice": PRIX[cle], "priceCurrency": "EUR",
+            "valueAddedTaxIncluded": TAXE != 'HT'}
+    if unite: spec["unitText"] = unite
+    return {"@type": "Offer", "name": nom, "priceSpecification": spec, "seller": {"@id": O + "#studio"}}
+
+def service(path, name, desc, kind, offres=()):
+    ld = {"@type": "Service", "@id": O + path + "#service", "name": name, "serviceType": kind, "description": desc,
+          "provider": {"@id": O + "#studio"}, "areaServed": ZONE, "url": O + path}
+    if offres: ld["offers"] = [offre_ld(*o) for o in offres]
+    return ld
 
 def txt(s):
     s = re.sub(r'<[^>]+>', '', s)
@@ -216,10 +289,12 @@ def versionne(dossier, nom):
 # et le seul script intégré (le thème, posé avant l’affichage) est autorisé par son empreinte.
 THEME_JS = "(function(d){try{var t=localStorage.getItem('mtx-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}d.classList.add('js')})(document.documentElement)"
 SPEC_JS = '{"prefetch":[{"where":{"href_matches":["/sites-internet/","/fidelite/","/applications/","/"]},"eagerness":"moderate"}]}'
+# Le formulaire n’ouvre que l’adresse de Web3Forms, et seulement quand la clé est renseignée.
+FORM_ORIGINE = ' https://api.web3forms.com' if FORM_ACTIF else ''
 def sha(js): return "'sha256-" + base64.b64encode(hashlib.sha256(js.encode('utf8')).digest()).decode() + "'"
 CSP = ("default-src 'self'; script-src 'self' " + sha(THEME_JS) + " " + sha(SPEC_JS) + "; style-src 'self' 'unsafe-inline'; "
-       "img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; "
-       "base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
+       "img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'" + FORM_ORIGINE + "; frame-src 'none'; object-src 'none'; "
+       "base-uri 'self'; form-action 'self'" + FORM_ORIGINE + "; upgrade-insecure-requests")
 
 def head(p, ld):
     base = p['base']
@@ -271,9 +346,20 @@ def head(p, ld):
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 '''
 
+def vers_formulaire(p, besoin=None, message=None, metier=None):
+    attrs = f'href="{lien_demande(p)}"'
+    if besoin: attrs += f' data-besoin="{besoin}"'
+    if metier: attrs += f' data-metier="{html.escape(metier)}"'
+    if message: attrs += f' data-message="{html.escape(message)}"'
+    return attrs
+
 def finish(out, p):
+    out = prix(out)
+    # Boutons d’action (« Demander un devis », métiers…) : vers le formulaire, besoin présélectionné.
+    # Un même jeton placé ailleurs qu’en lien (rare) garde son e-mail préparé.
+    out = re.sub(r'href="\{\{(MAIL_[A-Z]+)\}\}"', lambda m: vers_formulaire(p, *VERS_FORMULAIRE[m.group(1)]) if m.group(1) in VERS_FORMULAIRE else m.group(0), out)
+    out = re.sub(r'href="\{\{METIER:([^}]+)\}\}"', lambda m: vers_formulaire(p, metier=m.group(1)), out)
     for k, v in MAILS.items(): out = out.replace('{{' + k + '}}', v)
-    out = re.sub(r'\{\{METIER:([^}]+)\}\}', lambda m: mail_metier(m.group(1)), out)
     out = out.replace('{{ROOT}}', p['root']).replace('{{BASE}}', p['base']).replace('{{EMAIL}}', EMAIL).replace('{{ARROW}}', ARROW)
     left = re.findall(r'\{\{[A-Z_:]+[^}]*\}\}', out)
     assert not left, (p['out'], left)
@@ -283,7 +369,7 @@ def build(p, body=None):
     p['root'], p['base'] = roots(p)
     if body is None:
         body = open(os.path.join(HERE, 'pages', p['body']), encoding='utf8').read()
-    body = developper(body)
+    body = selon_formulaire(prix(developper(body)))   # les prix avant la FAQ en données structurées, qui les cite
     url = O + p['path']
     graph = []
     if p.get('accueil'): graph += [ORG, SITE_LD]
@@ -292,7 +378,7 @@ def build(p, body=None):
                   "isPartOf": {"@id": O + "#site"}, "description": p['desc'],
                   "primaryImageOfPage": O + 'assets/img/' + p.get('og', 'og-accueil.png'),
                   **({"about": {"@id": p['about']}} if p.get('about') else {})})
-    if p.get('service'): graph.append(service(p['path'], *p['service']))
+    if p.get('service'): graph.append(service(p['path'], *p['service'], offres=p.get('offres', ())))
     f = faq_ld(body, url)
     if f: graph.append(f)
     ld = {"@context": "https://schema.org", "@graph": graph}
@@ -318,24 +404,27 @@ PAGES = [
          title='Création de site internet à Menton · MTX Développement',
          desc='Création et refonte de sites vitrines, de réservation et de boutiques en ligne, codés sur mesure à Menton. Devis gratuit sous 24 h, en ligne en 1 à 2 semaines.',
          crumbs=[('Sites internet', 'sites-internet/')],
-         service=('Création et refonte de sites internet', 'Sites vitrines, sites avec réservation et boutiques en ligne, conçus et codés sur mesure, rapides sur téléphone et bien référencés.', 'Création de site internet')),
+         service=('Création et refonte de sites internet', 'Sites vitrines, sites avec réservation et boutiques en ligne, conçus et codés sur mesure, rapides sur téléphone et bien référencés.', 'Création de site internet'),
+         offres=[('Site d’une page', 'site-page'), ('Site vitrine', 'site-vitrine'), ('Site avec réservation ou commande', 'site-reservation'), ('Boutique en ligne', 'boutique')]),
     dict(out='fidelite/index.html', path='fidelite/', body='fidelite.html', offre='fidelite', og='og-fidelite.png',
          title='Carte de fidélité digitale pour commerces · MTX Développement',
          desc='Carte de fidélité digitale pour votre commerce, dans Apple Wallet et Google Wallet, sans app à télécharger : tampons ou points, validation en caisse, relances.',
          crumbs=[('Fidélité', 'fidelite/')],
-         service=('Systèmes de fidélité pour commerces', 'Cartes de fidélité digitales pour Apple Wallet et Google Wallet, tampons ou points, validation en caisse et tableau de bord, intégrables au site ou à l’app.', 'Programme de fidélité')),
+         service=('Systèmes de fidélité pour commerces', 'Cartes de fidélité digitales pour Apple Wallet et Google Wallet, tampons ou points, validation en caisse et tableau de bord, intégrables au site ou à l’app.', 'Programme de fidélité'),
+         offres=[('Mise en place de la carte de fidélité', 'fidelite-installation'), ('Fonctionnement de la carte de fidélité', 'fidelite-mois', 'par mois')]),
     dict(out='applications/index.html', path='applications/', body='applications.html', offre='apps', og='og-applications.png',
          title='Développeur d’apps iPhone, iPad et Mac · MTX Développement',
          desc='Apps natives iPhone, iPad et Mac en Swift et SwiftUI, pour vos clients ou votre équipe : de la maquette interactive à la publication sur l’App Store.',
          crumbs=[('Applications', 'applications/')],
-         service=('Développement d’applications iPhone, iPad et Mac', 'Applications natives en Swift et SwiftUI pour iPhone, iPad, Mac et Apple Watch, de la maquette interactive à la publication sur l’App Store.', 'Développement d’applications mobiles')),
+         service=('Développement d’applications iPhone, iPad et Mac', 'Applications natives en Swift et SwiftUI pour iPhone, iPad, Mac et Apple Watch, de la maquette interactive à la publication sur l’App Store.', 'Développement d’applications mobiles'),
+         offres=[('Application iPhone, iPad ou Mac', 'app')]),
     dict(out='mentions-legales.html', path='mentions-legales.html', body='mentions-legales.html', main='text-page', contact=False,
          title='Mentions légales · MTX Développement',
          desc='Mentions légales du site mtx-developpement.fr : éditeur, directeur de la publication, hébergeur et propriété intellectuelle.',
          crumbs=[('Mentions légales', 'mentions-legales.html')]),
     dict(out='confidentialite.html', path='confidentialite.html', body='confidentialite.html', main='text-page', contact=False,
          title='Confidentialité · MTX Développement',
-         desc='Ce que le site mtx-developpement.fr collecte (rien), ce que deviennent vos e-mails et comment exercer vos droits sur vos données.',
+         desc='Ce que le site mtx-developpement.fr collecte, ce que deviennent vos messages et comment exercer vos droits sur vos données.',
          crumbs=[('Confidentialité', 'confidentialite.html')]),
     dict(out='404.html', path='404.html', body='404.html', main='text-page', contact=False, noindex=True, absolu=True,
          title='Page introuvable · MTX Développement',
@@ -344,7 +433,7 @@ PAGES = [
 
 # Anciennes adresses : la page reste, et renvoie au bon endroit (GitHub Pages ne fait pas de redirection serveur).
 REDIRECTIONS = [
-    ('sites-internet/tarifs/index.html', 'sites-internet/#contact', 'Les tarifs sont désormais établis sur devis gratuit'),
+    ('sites-internet/tarifs/index.html', 'sites-internet/#creations', 'Les tarifs sont présentés avec chaque type de site'),
     ('sites-internet/refonte/index.html', 'sites-internet/#refonte', 'La refonte est désormais présentée sur la page Sites internet'),
     ('intelligence-artificielle/index.html', 'applications/#ia', 'L’intelligence artificielle est désormais présentée avec les applications'),
     ('realisations.html', '', 'Cette page a rejoint l’accueil'),

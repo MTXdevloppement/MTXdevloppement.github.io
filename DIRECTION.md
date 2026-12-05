@@ -1,4 +1,4 @@
-# MTX Développement — direction artistique (version 4.1, décembre 2026)
+# MTX Développement — direction artistique (version 4.2, décembre 2026)
 
 ## Historique
 
@@ -15,6 +15,10 @@
   Apple Wallet) aux vraies cotes, photos des exemples en rendus 3D, et un langage de mouvement commun (voir § 6).
   Puis (4 décembre 2026) le titre de l’accueil « inspecté » comme dans un outil de design, dont quelques mots
   changent selon le métier du client (§ 6).
+- **Version 4.2** (5 décembre 2026) : les prix de départ sont affichés (« à partir de », hors taxes) avec chaque type
+  de site, sur la page Fidélité (section Tarif) et pour les apps ; les boutons d’action mènent à un **formulaire de
+  demande** (section contact, `#demande`) qui présélectionne le besoin. L’adresse e-mail reste affichée et copiable.
+  Les prix sont positionnés légèrement sous le marché (relevé de décembre 2026) ; ils se changent dans `gen.py`.
 
 ## 1. Idée : le parcours d’un client
 
@@ -148,4 +152,5 @@ ou du commerçant.
 
 « Nous », « le studio » ; ne jamais nommer le fondateur (sauf mentions légales) ni affirmer une équipe. Phrases
 courtes et concrètes, pas de chiffres inventés, pas de faux avis, pas de logos clients. Les promesses du site
-(réponse sous 24 h ouvrées, devis gratuit à prix fixe, délais, propriété du client) doivent rester vraies.
+(réponse sous 24 h ouvrées, devis gratuit à prix fixe, délais, propriété du client) doivent rester vraies, comme les
+prix de départ affichés : un devis ne descend jamais sous le « à partir de » de la page.

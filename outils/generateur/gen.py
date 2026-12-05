@@ -88,7 +88,7 @@ def header(p):
             f'    <nav class="nav" aria-label="Navigation principale">\n'
             f'      <div class="nav-links">{links}<a href="{ct}">Contact</a></div>\n'
             f'      <button class="icon-btn" type="button" aria-label="Changer de thème" data-theme-toggle>{SUN}{MOON}</button>\n'
-            f'      <a class="btn btn--solid btn--sm" href="{{{{MAIL_PROJET}}}}">Nous écrire {ARROW}</a>\n'
+            f'      <a class="btn btn--solid btn--sm hd-cta" href="{{{{MAIL_PROJET}}}}">Nous écrire {ARROW}</a>\n'
             f'      <button class="icon-btn menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span><span></span><span></span></button>\n'
             f'    </nav>\n'
             f'  </div>\n'
@@ -96,7 +96,7 @@ def header(p):
             f'<nav class="mnav" id="menu" aria-label="Navigation mobile">\n'
             f'  <a class="mnav-big" href="{home}"{" aria-current=\"page\"" if p.get("accueil") else ""}><span>Accueil</span><small>Les trois offres</small></a>\n'
             f'{big}'
-            f'  <div class="mnav-small"><a href="{ct}">Contact</a><a href="{root}assistance/">Assistance des apps</a><a href="{root}mentions-legales.html">Mentions légales</a></div>\n'
+            f'  <div class="mnav-small"><a href="{ct}">Contact</a><a href="{root}assistance/">Assistance des apps</a><a href="{root}mentions-legales.html">Mentions légales</a><button class="mnav-theme" type="button" data-theme-toggle>Changer de thème</button></div>\n'
             f'  <a class="btn btn--solid" href="{{{{MAIL_PROJET}}}}">Écrire au studio {ARROW}</a>\n'
             f'  <p class="mnav-mail">{EMAIL} · réponse sous 24&nbsp;h ouvrées</p>\n'
             f'</nav>\n')
@@ -312,21 +312,21 @@ def build(p, body=None):
 
 PAGES = [
     dict(out='index.html', path='', body='accueil.html', accueil=True, og='og-accueil.png',
-         title='MTX Développement · Sites internet, fidélité et apps',
-         desc='Sites internet, cartes de fidélité digitales et applications iPhone, iPad et Mac pour les commerces et les professionnels. Devis gratuit sous 24 h.'),
+         title='Création de sites internet et d’apps à Menton · MTX Développement',
+         desc='Sites internet, cartes de fidélité digitales et apps iPhone et Mac pour commerces et professionnels, à Menton et partout en France. Devis gratuit sous 24 h.'),
     dict(out='sites-internet/index.html', path='sites-internet/', body='sites.html', offre='sites', og='og-sites-internet.png',
-         title='Création de site internet · MTX Développement',
-         desc='Création et refonte de sites vitrines, de réservation et de boutiques en ligne, codés sur mesure. Devis gratuit sous 24 h, en ligne en 1 à 2 semaines.',
+         title='Création de site internet à Menton · MTX Développement',
+         desc='Création et refonte de sites vitrines, de réservation et de boutiques en ligne, codés sur mesure à Menton. Devis gratuit sous 24 h, en ligne en 1 à 2 semaines.',
          crumbs=[('Sites internet', 'sites-internet/')],
          service=('Création et refonte de sites internet', 'Sites vitrines, sites avec réservation et boutiques en ligne, conçus et codés sur mesure, rapides sur téléphone et bien référencés.', 'Création de site internet')),
     dict(out='fidelite/index.html', path='fidelite/', body='fidelite.html', offre='fidelite', og='og-fidelite.png',
-         title='Carte de fidélité digitale · MTX Développement',
-         desc='Une carte de fidélité dans Apple Wallet et Google Wallet, sans application à télécharger : tampons ou points, validation en caisse, relances.',
+         title='Carte de fidélité digitale pour commerces · MTX Développement',
+         desc='Carte de fidélité digitale pour votre commerce, dans Apple Wallet et Google Wallet, sans app à télécharger : tampons ou points, validation en caisse, relances.',
          crumbs=[('Fidélité', 'fidelite/')],
          service=('Systèmes de fidélité pour commerces', 'Cartes de fidélité digitales pour Apple Wallet et Google Wallet, tampons ou points, validation en caisse et tableau de bord, intégrables au site ou à l’app.', 'Programme de fidélité')),
     dict(out='applications/index.html', path='applications/', body='applications.html', offre='apps', og='og-applications.png',
-         title='Applications iPhone, iPad et Mac · MTX Développement',
-         desc='Apps natives pour iPhone, iPad et Mac, en Swift et SwiftUI : pour vos clients ou votre équipe, de la maquette interactive à la publication sur l’App Store.',
+         title='Développeur d’apps iPhone, iPad et Mac · MTX Développement',
+         desc='Apps natives iPhone, iPad et Mac en Swift et SwiftUI, pour vos clients ou votre équipe : de la maquette interactive à la publication sur l’App Store.',
          crumbs=[('Applications', 'applications/')],
          service=('Développement d’applications iPhone, iPad et Mac', 'Applications natives en Swift et SwiftUI pour iPhone, iPad, Mac et Apple Watch, de la maquette interactive à la publication sur l’App Store.', 'Développement d’applications mobiles')),
     dict(out='mentions-legales.html', path='mentions-legales.html', body='mentions-legales.html', main='text-page', contact=False,

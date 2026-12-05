@@ -75,6 +75,8 @@ les anciennes pages des réalisations.
 - Chaque page d’offre finit par un renvoi vers l’offre voisine (« votre site peut aussi distribuer votre carte »),
   puis les questions fréquentes, puis la section contact commune.
 - Mobile : composition propre, l’objet du récit reste collé en haut de l’écran pendant que le texte défile dessous.
+- En-tête : le bouton « Nous écrire » reste visible à toutes les tailles d’écran (c’est l’action principale du site) ;
+  sous 560 px, le bouton de thème lui cède sa place et se retrouve dans le menu et le pied de page.
 
 ## 5. Appareils et images
 
@@ -127,14 +129,6 @@ ou du commerçant.
   d’origine (copie `sr-only`, titre animé `aria-hidden`). Au survol, le cadre saute sur le mot visé. Exception
   assumée à la règle des propriétés : la graisse, la couleur et le contour s’animent. Sur mobile, une seule
   étiquette (balise et projet) au-dessus du mot.
-- **Bandeau des métiers.** Il accélère et s’incline avec la vitesse du défilement.
-- **Titre de l’accueil « inspecté ».** Comme dans un outil de design : un cadre de sélection à poignées passe de
-  « entrer. » à « revenir. » puis « reste. », et le mot change de style (italique à empattements, graisse 800 → 400,
-  contour → plein) ; des étiquettes aux coins affichent les valeurs réelles relues à chaque image (`font-size`,
-  dimensions, `font-weight`, `-webkit-text-stroke`), puis le cadre englobe tout le titre (`line-height`). Au survol
-  (souris), le cadre saute sur le mot visé. Seul le style change, jamais le texte ; le mot garde sa largeur pour ne
-  pas faire sauter la ligne. Exception assumée à la règle des propriétés : la graisse et le contour s’animent
-  (police variable). Sur mobile, une seule étiquette, posée au-dessus du mot.
 - Courbes : ressorts en CSS `linear()` (repli `cubic-bezier`), courbe d’iOS `cubic-bezier(.32, .72, 0, 1)` ;
   uniquement `transform`, `opacity`, `filter` et `clip-path`.
 - Survols informatifs réservés aux écrans à souris (`@media (hover: hover)`).

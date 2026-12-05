@@ -144,10 +144,21 @@ html:not(.js) [data-theme-toggle], html:not(.js) .menu-btn { display: none; }
 .mnav .btn { margin-top: auto; justify-content: center; }
 .mnav-mail { margin-top: 12px; color: var(--muted); font-size: .9rem; text-align: center; }
 body.menu-open { overflow: hidden; }
+.mnav-theme { padding: 8px 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; }
+html:not(.js) .mnav-theme { display: none; }
+/* Sur mobile, le bouton de contact reste dans l’en-tête : c’est l’action principale du site.
+   Sous 560 px, le bouton de thème lui laisse sa place (il reste dans le menu et le pied de page). */
 @media (max-width: 980px) {
-  .nav-links, .nav > .btn { display: none; }
+  .nav-links { display: none; }
   .menu-btn { display: inline-grid; }
+  .nav .hd-cta { margin: 0 4px 0 0; white-space: nowrap; }
+  .nav .icon-btn { flex: none; }
 }
+@media (max-width: 560px) {
+  .nav > [data-theme-toggle] { display: none; }
+  .nav .hd-cta { --h: 38px; padding: 0 14px; font-size: .86rem; }
+}
+@media (max-width: 430px) { .nav .hd-cta .arrow { display: none; } }
 @media (min-width: 981px) { .mnav { display: none; } }
 @media (max-width: 380px) { .logo small { display: none; } }
 
@@ -176,7 +187,9 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 480px) { .btn { white-space: normal; text-align: center; } }
 
 /* ---------- Héros ---------- */
-.hero { padding-block: clamp(36px, 6vw, 84px) clamp(40px, 5vw, 64px); }
+/* overflow-x: clip : les appareils du premier écran peuvent déborder à droite sur les écrans de 1000 à 1300 px
+   (profondeur au défilement) ; on coupe ce débord invisible au lieu de laisser la page défiler de côté. */
+.hero { padding-block: clamp(36px, 6vw, 84px) clamp(40px, 5vw, 64px); overflow-x: clip; }
 .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; }
 .hero-k { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; color: var(--muted); }
 .hero-k::before { content: ""; width: 28px; height: 1px; background: currentColor; }

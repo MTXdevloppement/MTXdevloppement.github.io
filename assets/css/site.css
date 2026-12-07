@@ -893,3 +893,11 @@ button.ap-it:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .doc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:36px}
 .doc-page footer{margin-top:clamp(60px,10vh,110px)}
 @media (max-width:560px){.doc-body dl div{grid-template-columns:1fr;gap:2px}}
+/* pages de texte : assistance et confidentialité des apps */
+.doc-in .eyebrow a{color:var(--link)}
+.doc-app{display:flex;align-items:center;gap:12px}
+.doc-app img{flex:none;border-radius:22.5%;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.doc-in>.doc-app{gap:10px}
+.doc-body h3{margin:34px 0 0;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--fg);scroll-margin-top:90px}
+.doc-body h3+dl{margin-top:12px}
+.doc-body .muted{display:block;margin-top:4px;font-size:14px;color:var(--gray)}

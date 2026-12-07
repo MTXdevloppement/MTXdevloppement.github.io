@@ -674,7 +674,8 @@
     const p = document.createElement('p'); p.textContent = card.querySelector('.proj-txt>p').textContent;
     const facts = card.querySelector('.proj-facts').cloneNode(true);
     const note = document.createElement('p'); note.className = 'dlg-small';
-    note.textContent = v ? 'Film tiré des vraies interfaces, avec des données de démonstration fictives. Réglez le son avec les commandes du lecteur.' : 'Captures des vraies interfaces, avec des données de démonstration fictives.';
+    note.textContent = !v ? 'Captures des vraies interfaces, avec des données de démonstration fictives.'
+      : 'Film tiré des vraies interfaces, avec des données de démonstration fictives.' + (v.hasAttribute('data-muet') ? '' : ' Réglez le son avec les commandes du lecteur.');
     const cta = document.createElement('a'); cta.href = '#contact'; cta.className = 'btn btn-blue'; cta.dataset.need = 'c-app'; cta.textContent = 'Un projet comme celui-ci ?';
     cta.addEventListener('click', () => { needPick('c-app'); dlg.close(); });
     dlgTxt.replaceChildren(id, h, p, facts, note, cta);
@@ -692,6 +693,17 @@
   $('#dlgClose').addEventListener('click', () => dlg.close());
   $$('#gallery .card-open').forEach(b => b.addEventListener('click', () => openProj(b.closest('.proj'))));
   $$('[data-open]').forEach(b => b.addEventListener('click', () => { const c = $('#p-' + b.dataset.open); if (c) openProj(c); }));
+
+  /* Lien direct vers une réalisation (/#p-gorun, anciennes pages /realisations/<app>/) : la carte s'affiche et s'ouvre */
+  function fromHash() {
+    const m = /^#p-[a-z0-9-]+$/.test(location.hash) && $(location.hash);
+    if (!m || !m.classList.contains('proj')) return;
+    $('#realisations').scrollIntoView({ block: 'start' });
+    const i = vis.indexOf(m); if (i >= 0) { gal.scrollTo({ left: m.offsetLeft - vis[0].offsetLeft }); setDot(i); }
+    setPlay(false); openProj(m);
+  }
+  fromHash();
+  addEventListener('hashchange', fromHash);
 
 
   /* comparateur pros / particuliers */

@@ -1,7 +1,7 @@
 # MTX Développement
 User-agent: *
 Allow: /
-# Outils de fabrication des films : des pages de travail, pas des pages du site.
+# Outils de fabrication du site : pas des pages du site.
 Disallow: /outils/
 
 Sitemap: https://mtx-developpement.fr/sitemap.xml

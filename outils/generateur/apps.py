@@ -4,21 +4,18 @@
 # et de SDK tiers), relu le 26 novembre 2026. Si une app change (pub, compte, serveur, statistiques), mettre
 # à jour sa fiche AVANT de publier la nouvelle version.
 # Les politiques de confidentialité gardent leur adresse historique (/realisations/<app>/confidentialite/), déclarée
-# dans App Store Connect : ne pas la changer. Depuis la version 4 elles suivent le gabarit du site (gen.py), comme
-# la page d’assistance. Les pages vitrines des réalisations ne sont plus liées depuis le site.
-# Usage (depuis la racine du dépôt, après gen.py) : python3 outils/generateur/apps.py . [--apercu]
-import os, sys, json
+# dans App Store Connect : ne pas la changer. Depuis la version 5 elles suivent le gabarit des pages de texte
+# (gabarit.py), comme la page d’assistance. Construites par construire.py.
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import gen
+from gabarit import mailto, EMAIL as MAIL, MARQUE
 
-SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
-O = gen.O
-MAJ = '26 novembre 2026'
-MAIL = 'mtxstudio@proton.me'
+MAJ = '26 novembre 2026'          # contenu des politiques (données traitées par les apps)
+MAJ_ASSISTANCE = '7 décembre 2026'
 EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 
 def mail(app, objet):
-    return gen.mailto(f'{objet} · {app}', f'Bonjour,\n\nApp : {app}\nAppareil et version du système :\n\nMa question ou le problème rencontré :\n\n')
+    return mailto(f'{objet} · {app}', f'Bonjour,\n\nApp : {app}\nAppareil et version du système :\n\nMa question ou le problème rencontré :\n\n')
 
 # Chaque app : nom, dossier du site, appareils, ce qu'elle fait, autorisations (nom affiché par le système,
 # usage, où restent les données), données stockées, services Apple concernés, suppression.
@@ -86,22 +83,24 @@ def table_autorisations(a):
     rows = ''.join(f'<div><dt>{n}</dt><dd>{u} <span class="muted">Où restent les données&#8239;: {o if o.startswith("Rien") else o[0].lower() + o[1:]}.</span></dd></div>' for n, u, o in a['autorisations'])
     return f'<dl>{rows}</dl>\n      <p>Chaque autorisation est demandée au moment où la fonction sert, et se retire dans les Réglages de l’appareil. Refuser n’empêche pas d’utiliser le reste de l’app.</p>'
 
+ICONES = {'foulee': 'gorun'}      # nom de l’icône dans assets/img/apps/ quand il diffère du dossier
+
+def icone(a, taille=40):
+    return f'<img src="{{{{ROOT}}}}assets/img/apps/icone-{ICONES.get(a["slug"], a["slug"])}.webp" alt="" width="{taille}" height="{taille}">'
+
 def page_confidentialite(a):
-    root = '{{ROOT}}'
     nom = a['nom']
     extra = f'\n\n      <h2>Bon à savoir</h2>\n      <p>{a["note"]}</p>' if a.get('note') else ''
     apple = f'\n\n      <h2>Services d’Apple</h2>\n      <p>{a["apple"]}</p>' if a.get('apple') else ''
-    body = f'''  <div class="wrap">
-    <header class="text-head">
-      <nav aria-label="Fil d’Ariane"><ol class="path"><li><a href="{root}./" translate="no">mtx-developpement.fr</a></li><li><a href="{root}assistance/#{a["slug"]}">assistance</a></li><li aria-current="page">confidentialite-{a["slug"]}</li></ol></nav>
-      <h1>Confidentialité de {nom}.</h1>
-      <p class="lede">{a["resume"]} Voici, autorisation par autorisation, ce que l’app utilise et où vont vos données.</p>
-    </header>
+    body = f"""  <div class="doc-in">
+    <p class="eyebrow doc-app">{icone(a, 28)}<a href="{{{{ROOT}}}}assistance/#{a["slug"]}">Assistance des apps</a></p>
+    <h1 class="h-l">Confidentialité de {nom}.</h1>
+    <p class="lead">{a["resume"]} Voici, autorisation par autorisation, ce que l’app utilise et où vont vos données.</p>
 
-    <div class="text-body">
+    <div class="doc-body">
       <h2>En bref</h2>
       <ul>
-        <li>{nom} ne collecte aucune donnée pour MTX Studio&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.</li>
+        <li>{nom} ne collecte aucune donnée pour {MARQUE}&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.</li>
         <li>Ce que vous enregistrez dans l’app reste sur votre appareil.</li>
         <li>Rien n’est vendu, loué ni partagé avec des tiers.</li>
       </ul>
@@ -118,43 +117,38 @@ def page_confidentialite(a):
 
       <h2>Éditeur et contact</h2>
       <dl>
-        <div><dt>Éditeur</dt><dd>MTX Studio (identité complète dans les <a href="{root}mentions-legales.html">mentions légales</a>)</dd></div>
+        <div><dt>Éditeur</dt><dd>{MARQUE} (identité complète dans les <a href="{{{{ROOT}}}}mentions-legales.html">mentions légales</a>)</dd></div>
         <div><dt>Contact</dt><dd><a href="{mail(nom, 'Confidentialité')}">{MAIL}</a>, réponse sous un mois au plus</dd></div>
-        <div><dt>Assistance</dt><dd><a href="{root}assistance/#{a["slug"]}">Page d’assistance</a></dd></div>
+        <div><dt>Assistance</dt><dd><a href="{{{{ROOT}}}}assistance/#{a["slug"]}">Page d’assistance</a></dd></div>
       </dl>
       <p>Vous disposez des droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité prévus par le RGPD. Comme l’app ne transmet rien au studio, vos données sont entre vos mains&#8239;: écrivez-nous pour toute question. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr/" rel="noopener">cnil.fr</a>).</p>
 
       <h2>Modifications</h2>
       <p>Si une nouvelle version de {nom} change la façon dont elle traite vos données, cette page est mise à jour avant sa publication.</p>
 
-      <p class="note">Mise à jour le {MAJ}.</p>
+      <p class="doc-note">Mise à jour le {MAJ}.</p>
     </div>
-  </div>'''
-    p = dict(out=f'realisations/{a["slug"]}/confidentialite/index.html', path=f'realisations/{a["slug"]}/confidentialite/',
-             main='text-page', contact=False,
-             title=f'Confidentialité de {nom} · MTX Développement',
-             desc=f'Politique de confidentialité de l’app {nom} : autorisations demandées, données conservées sur l’appareil, aucun compte ni collecte par le studio.',
-             crumbs=[('Assistance', 'assistance/'), (f'Confidentialité de {nom}', f'realisations/{a["slug"]}/confidentialite/')])
-    return p, body
+  </div>"""
+    return dict(out=f'realisations/{a["slug"]}/confidentialite/index.html',
+                title=f'Confidentialité de {nom} · {MARQUE}',
+                desc=f'Politique de confidentialité de l’app {nom} : autorisations demandées, données conservées sur l’appareil, aucun compte ni collecte par le studio.',
+                body=body)
 
 def page_assistance():
-    root = '{{ROOT}}'
-    mail_assistance = gen.mailto('Assistance', 'Bonjour,\n\nApp :\nAppareil et version du système :\n\nMa question ou le problème rencontré :\n\n')
-    mail_securite = gen.mailto('Signalement de sécurité', 'Bonjour,\n\nApp ou page concernée :\nDescription :\n\n')
-    blocs = ''.join(f'''
-      <h3 id="{a["slug"]}">{a["nom"]}</h3>
+    mail_assistance = mailto('Assistance', 'Bonjour,\n\nApp :\nAppareil et version du système :\n\nMa question ou le problème rencontré :\n\n')
+    mail_securite = mailto('Signalement de sécurité', 'Bonjour,\n\nApp ou page concernée :\nDescription :\n\n')
+    blocs = ''.join(f"""
+      <h3 class="doc-app" id="{a["slug"]}">{icone(a)}{a["nom"]}</h3>
       <dl>
         <div><dt>Appareils</dt><dd>{a["appareils"]}, {a["systeme"]}</dd></div>
-        <div><dt>Liens</dt><dd><a href="{{{{BASE}}}}realisations/{a["slug"]}/confidentialite/">Politique de confidentialité</a> · <a href="{mail(a["nom"], "Assistance")}">Écrire à l’assistance</a></dd></div>
-      </dl>''' for a in APPS)
-    body = f'''  <div class="wrap">
-    <header class="text-head">
-      <nav aria-label="Fil d’Ariane"><ol class="path"><li><a href="{root}" translate="no">mtx-developpement.fr</a></li><li aria-current="page">assistance</li></ol></nav>
-      <h1>Assistance des apps.</h1>
-      <p class="lede">Une question, un problème, une idée pour l’une des apps publiées par le studio&#8239;? Écrivez directement à ceux qui les développent&#8239;: réponse sous 24&nbsp;h ouvrées.</p>
-    </header>
+        <div><dt>Liens</dt><dd><a href="{{{{ROOT}}}}realisations/{a["slug"]}/confidentialite/">Politique de confidentialité</a> · <a href="{mail(a["nom"], "Assistance")}">Écrire à l’assistance</a></dd></div>
+      </dl>""" for a in APPS)
+    body = f"""  <div class="doc-in">
+    <p class="eyebrow">Assistance</p>
+    <h1 class="h-l">Assistance des apps.</h1>
+    <p class="lead">Une question, un problème, une idée pour l’une des apps publiées par le studio&#8239;? Écrivez directement au studio qui les développe&#8239;: réponse sous 24&nbsp;h ouvrées.</p>
 
-    <div class="text-body">
+    <div class="doc-body">
       <h2>Nous écrire</h2>
       <p>Écrivez à <a href="{mail_assistance}">{MAIL}</a> en précisant&#8239;:</p>
       <ul>
@@ -170,20 +164,18 @@ def page_assistance():
       <h2>Les apps</h2>{blocs}
 
       <h2>Conditions d’utilisation</h2>
-      <p>Les apps distribuées sur l’App Store sont soumises au <a href="{EULA}" rel="noopener">contrat de licence standard d’Apple pour les apps (EULA)</a>, sauf mention contraire sur leur fiche. Elles sont fournies par MTX Studio (<a href="{root}mentions-legales.html">mentions légales</a>).</p>
+      <p>Les apps distribuées sur l’App Store sont soumises au <a href="{EULA}" rel="noopener">contrat de licence standard d’Apple pour les apps (EULA)</a>, sauf mention contraire sur leur fiche. Elles sont fournies par {MARQUE} (<a href="{{{{ROOT}}}}mentions-legales.html">mentions légales</a>).</p>
 
       <h2>Signaler un problème de sécurité</h2>
       <p>Si vous pensez avoir trouvé une faille dans une app ou sur ce site, écrivez à <a href="{mail_securite}">{MAIL}</a> avec l’objet «&#8239;Signalement de sécurité&#8239;». Merci de ne pas la rendre publique avant notre réponse.</p>
 
-      <p class="note">Mise à jour le 3 décembre 2026.</p>
+      <p class="doc-note">Mise à jour le {MAJ_ASSISTANCE}.</p>
     </div>
-  </div>'''
-    p = dict(out='assistance/index.html', path='assistance/', main='text-page', contact=False,
-             title='Assistance des apps · MTX Développement',
-             desc='Assistance des apps publiées par MTX Studio (GoRun, Space, MTX Viewer, Triade, Kompagnion, Mue) : contact, confidentialité, suppression des données, conditions.',
-             crumbs=[('Assistance', 'assistance/')])
-    return p, body
+  </div>"""
+    return dict(out='assistance/index.html',
+                title=f'Assistance des apps · {MARQUE}',
+                desc='Assistance des apps publiées par MTX Studio (GoRun, Space, MTX Viewer, Triade, Kompagnion, Mue) : contact, confidentialité, suppression des données, conditions.',
+                body=body)
 
-if __name__ == '__main__':
-    gen.build(*page_assistance())
-    for a in APPS: gen.build(*page_confidentialite(a))
+def pages():
+    return [page_assistance()] + [page_confidentialite(a) for a in APPS]

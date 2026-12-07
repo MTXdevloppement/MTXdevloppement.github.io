@@ -1,15 +1,25 @@
 {
   "name": "MTX Développement",
   "short_name": "MTX",
-  "description": "Sites internet, systèmes de fidélité et applications iPhone, iPad et Mac pour les commerces et les professionnels.",
+  "description": "Sites web, cartes de fidélité, applications iPhone, iPad et Mac et outils IA sur mesure, pour les pros et les particuliers.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#F1F2F4",
-  "theme_color": "#F1F2F4",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
-    { "src": "/assets/img/mtx-icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

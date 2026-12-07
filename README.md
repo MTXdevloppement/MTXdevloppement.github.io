@@ -1,55 +1,57 @@
 # MTX Développement
 
-Site de MTX Développement (nom commercial MTX Studio) : sites internet, systèmes de fidélité et applications iPhone,
-iPad et Mac pour les commerces et les professionnels. Aucun prix affiché : chaque bouton ouvre un e-mail prérempli.
+Site de MTX Développement (nom commercial MTX Studio) : sites web, cartes de fidélité, applications iPhone, iPad, Mac
+et web, et outils IA sur mesure, pour les professionnels comme pour les particuliers. Aucun prix affiché : chaque
+projet a son devis gratuit.
 
 En ligne : https://mtx-developpement.fr/
 
 Contact : mtxstudio@proton.me
 
+## Structure (version 5, 7 décembre 2026)
+
+- `index.html` : l’accueil, une page unique écrite à la main (services, fidélité, réalisations, formules, méthode,
+  studio, contact). Styles dans `assets/css/site.css`, interactions dans `assets/js/site.js` (aucune dépendance).
+- `mentions-legales.html`, `confidentialite.html`, `404.html` : assemblées par `outils/generateur/pages_v5.py` à
+  partir de `outils/generateur/pages/<nom>.html`, avec l’en-tête, le menu et le pied de page de l’accueil
+  (`assets/js/doc.js` pour le menu mobile).
+- `assistance/` et `realisations/<app>/confidentialite/` : page d’assistance des apps et politique de confidentialité
+  de chaque app (adresses déclarées dans App Store Connect, à ne pas changer). Assemblées par `apps.py` avec le gabarit
+  de la version 4 (`gen.py`, `assets/css/vitrine.css`).
+- Les anciennes adresses (`/sites-internet/`, `/fidelite/`, `/applications/`, `/intelligence-artificielle/`,
+  `/sites-internet/tarifs/`, `/sites-internet/refonte/`, `/realisations.html`, `/formules.html`, `/contact.html`,
+  `/services.html`, `/studio.html`) renvoient vers la section de l’accueil qui les remplace. Elles sont écrites par
+  `gen.py` (liste `REDIRECTIONS`).
+- `/realisations/<app>/` : les anciennes pages des réalisations restent accessibles par leur adresse (liens déjà
+  partagés, fiches App Store) mais ne sont plus liées depuis le site et sont marquées `noindex`.
+
 ## Modifier le site
 
-Les pages sont assemblées par un petit générateur Python, sans dépendance : `outils/generateur/`.
+- L’accueil : éditer `index.html`, `assets/css/site.css` ou `assets/js/site.js` directement.
+- Les mentions légales, la confidentialité ou la page 404 : éditer `outils/generateur/pages/<nom>.html`, puis
+  `python3 outils/generateur/pages_v5.py .`
+- L’assistance ou une politique de confidentialité d’app : `outils/generateur/apps.py`, puis
+  `python3 outils/generateur/apps.py .`
+- Une redirection : liste `REDIRECTIONS` de `outils/generateur/gen.py`, puis `python3 outils/generateur/gen.py .`
 
-- `pages/*.html` : le contenu propre de chaque page (accueil, sites internet, fidélité, applications, mentions légales,
-  confidentialité, 404). Jetons remplacés à la génération : `{{ROOT}}`, `{{BASE}}`, `{{EMAIL}}`, `{{ARROW}}`,
-  `{{MAIL_PROJET}}` et les autres e-mails préremplis, `{{METIER:…}}` ;
-- `gen.py` : en-tête, menu mobile, section contact, pied de page, données structurées (JSON-LD, FAQ lue dans la page),
-  politique de sécurité (CSP), versions des fichiers (`?v=`), redirections des anciennes adresses ;
-- `appareils.py` : les appareils dessinés. Dans une page, `<x-iphone>`, `<x-safari url="…">` et `<x-macbook app="…">`
-  entourent un écran ; le générateur les remplace par l’appareil complet (cadre, barre d’état, île dynamique, barre
-  d’outils, barre des menus) et n’ajoute les icônes (symboles SVG) qu’aux pages qui en ont besoin ;
-- `apps.py` : la page d’assistance des apps et la politique de confidentialité de chaque app (adresses déclarées dans
-  App Store Connect, à ne pas changer : `/realisations/<app>/confidentialite/`) ;
-- `plan.py` : le plan du site (`sitemap.xml`) ;
-- `images.mjs` : les images de partage (`og-*.png`), tirées des pages elles-mêmes (Playwright et le serveur local
-  `npm run dev` nécessaires).
-
-Après une modification :
+Puis, dans tous les cas :
 
 ```sh
-python3 outils/generateur/gen.py .
-python3 outils/generateur/apps.py .
-python3 outils/generateur/plan.py .
-npm run check          # liens, ancres, titres, images, plan du site
+python3 outils/generateur/plan.py .   # plan du site (sitemap.xml)
+npm run check                         # liens, ancres, titres, images, plan du site
 ```
 
-Pour un aperçu non indexé dans `/apercu/`, ajouter `--apercu` aux deux premières commandes.
+Aperçu local : `npm run dev`, puis http://127.0.0.1:8765/
 
-## Ce qui reste en ligne sans être lié
+## Images, films et polices
 
-- `/realisations/<app>/` : les anciennes pages des réalisations restent accessibles par leur adresse (liens déjà
-  partagés, fiches App Store) mais ne sont plus liées depuis le site et sont marquées `noindex`. Leur code et leur
-  direction leur sont propres : le générateur n’y touche pas, sauf pour les politiques de confidentialité.
-- Les anciennes adresses (`/intelligence-artificielle/`, `/sites-internet/tarifs/`, `/sites-internet/refonte/`,
-  `/realisations.html`, `/formules.html`, `/contact.html`, `/services.html`, `/studio.html`) renvoient vers la page
-  qui les remplace.
-
-## Images des exemples
-
-`assets/img/demo/` : rendus 3D réalisés pour le site (boulangerie, salon de coiffure) et une photo du domaine public
-(tasse de café, Rachel Michetti / Pikolo Espresso Bar, CC0, diffusée avec scikit-image). Les crédits figurent dans
-les mentions légales ; toute nouvelle image doit être libre de droits ou produite pour le site, et hébergée ici
-(aucune requête vers un service tiers).
+- `assets/video/` et `assets/img/projets/` : films et captures des réalisations, tirés des vraies interfaces des apps
+  du studio avec des données de démonstration fictives. `assets/img/apps/` : leurs icônes.
+- `assets/img/photos/` : photos des exemples fictifs (Maison Arlette, Café Lumen, Les Aubiers), toutes libres de
+  droits (CC0) ; auteurs et liens dans les mentions légales.
+- L’accueil et les pages de texte utilisent les polices du système. Les pages d’assistance gardent Bricolage
+  Grotesque, Geist et Geist Mono, hébergées avec le site.
+- Tout est hébergé ici : aucune requête vers un service tiers (CSP `default-src 'self'`). Toute nouvelle image doit
+  être libre de droits ou produite pour le site.
 
 Direction artistique : voir `DIRECTION.md`.

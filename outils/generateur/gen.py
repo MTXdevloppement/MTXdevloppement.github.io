@@ -1,6 +1,7 @@
-# Assemble les pages du site de MTX Développement (version 4, décembre 2026) : en-tête, menu mobile,
-# section de contact, pied de page et données structurées communs ; le corps de chaque page vient de pages/*.html.
-# Écrit aussi les pages de redirection des anciennes adresses (tarifs, refonte, IA, réalisations…).
+# Version 5 (7 décembre 2026) : l’accueil (index.html) est une page unique écrite à la main, et les pages de texte
+# (mentions légales, confidentialité, 404) sont assemblées par pages_v5.py. Ce fichier garde le gabarit de la
+# version 4, utilisé par apps.py pour l’assistance et les politiques de confidentialité des apps, et écrit les pages
+# de redirection des anciennes adresses (sites internet, fidélité, applications, tarifs, refonte, IA…).
 # Les sites rangés dans /realisations/ ne sont jamais touchés.
 #
 # Usage (depuis la racine du dépôt) :
@@ -56,9 +57,9 @@ ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 
 # Les trois offres : nom, adresse, phrase courte (menu, pied de page).
 OFFRES = [
-    ('sites', 'Sites internet', 'sites-internet/', 'Création, refonte, boutique'),
-    ('fidelite', 'Fidélité', 'fidelite/', 'Carte digitale, tampons, points'),
-    ('apps', 'Applications', 'applications/', 'iPhone, iPad et Mac'),
+    ('sites', 'Sites web', '#sites-web', 'Création, refonte, boutique'),
+    ('fidelite', 'Fidélité', '#fidelite', 'Carte digitale, tampons, points'),
+    ('apps', 'Applications', '#applications', 'iPhone, iPad et Mac'),
 ]
 
 def roots(p):
@@ -94,7 +95,7 @@ def header(p):
             f'  </div>\n'
             f'</header>\n'
             f'<nav class="mnav" id="menu" aria-label="Navigation mobile">\n'
-            f'  <a class="mnav-big" href="{home}"{" aria-current=\"page\"" if p.get("accueil") else ""}><span>Accueil</span><small>Les trois offres</small></a>\n'
+            f'  <a class="mnav-big" href="{home}"{" aria-current=\"page\"" if p.get("accueil") else ""}><span>Accueil</span><small>Sites, fidélité, apps et IA</small></a>\n'
             f'{big}'
             f'  <div class="mnav-small"><a href="{ct}">Contact</a><a href="{root}assistance/">Assistance des apps</a><a href="{root}mentions-legales.html">Mentions légales</a></div>\n'
             f'  <a class="btn btn--solid" href="{{{{MAIL_PROJET}}}}">Écrire au studio {ARROW}</a>\n'
@@ -153,10 +154,10 @@ def footer(p):
     <div class="ft-grid">
       <div class="ft-id">
         <a class="logo" href="{home}" translate="no">{MARK}<span>MTX <small>Développement</small></span></a>
-        <p>Sites internet, systèmes de fidélité et applications iPhone, iPad et Mac, conçus et codés à Menton pour les commerces et les professionnels de toute la France.</p>
+        <p>Sites web, cartes de fidélité, applications iPhone, iPad et Mac et outils IA, conçus et codés à Menton pour les pros et les particuliers de toute la France.</p>
       </div>
-      <nav class="ft-col" aria-labelledby="ft-offres"><h2 id="ft-offres">Offres</h2><ul>{offres}<li><a href="{root}sites-internet/#refonte">Refonte de site</a></li></ul></nav>
-      <nav class="ft-col" aria-labelledby="ft-studio"><h2 id="ft-studio">Studio</h2><ul><li><a href="{home}#methode">Méthode</a></li><li><a href="{home}#engagements">Engagements</a></li><li><a href="{home}#questions">Questions</a></li><li><a href="{ct}">Contact</a></li></ul></nav>
+      <nav class="ft-col" aria-labelledby="ft-offres"><h2 id="ft-offres">Offres</h2><ul>{offres}<li><a href="{root}#ia">Solutions IA</a></li></ul></nav>
+      <nav class="ft-col" aria-labelledby="ft-studio"><h2 id="ft-studio">Studio</h2><ul><li><a href="{home}#realisations">Réalisations</a></li><li><a href="{home}#methode">Méthode</a></li><li><a href="{home}#studio">Le studio</a></li><li><a href="{ct}">Contact</a></li></ul></nav>
       <nav class="ft-col" aria-labelledby="ft-infos"><h2 id="ft-infos">Informations</h2><ul><li><a href="{root}assistance/">Assistance des apps</a></li><li><a href="{root}mentions-legales.html">Mentions légales</a></li><li><a href="{root}confidentialite.html">Confidentialité</a></li><li><a href="{{{{MAIL_QUESTION}}}}">{EMAIL}</a></li></ul></nav>
     </div>
     <div class="ft-bottom">
@@ -175,7 +176,7 @@ ADRESSE = {"@type": "PostalAddress", "addressLocality": "Menton", "postalCode": 
 ZONE = [{"@type": "City", "name": "Menton"}, {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}, {"@type": "Country", "name": "France"}]
 ORG = {"@type": "Organization", "@id": O + "#studio", "name": MARQUE, "url": O, "alternateName": ["MTX Studio", "MTX"],
        "logo": O + "assets/img/apple-touch-icon.png", "image": O + "assets/img/og-accueil.png", "email": EMAIL,
-       "description": "MTX Développement, studio indépendant basé à Menton, crée des sites internet, des systèmes de fidélité et des applications iPhone, iPad et Mac pour les commerces et les professionnels.",
+       "description": "MTX Développement (MTX Studio), studio indépendant basé à Menton, conçoit et code des sites web, des cartes de fidélité, des applications iPhone, iPad et Mac et des outils IA, pour les professionnels comme pour les particuliers.",
        "address": ADRESSE, "areaServed": ZONE, "knowsLanguage": "fr",
        "contactPoint": {"@type": "ContactPoint", "email": EMAIL, "contactType": "sales", "availableLanguage": ["fr"]},
        "knowsAbout": ["Création de sites internet", "Refonte de sites internet", "Référencement local", "Programmes de fidélité", "Cartes de fidélité digitales", "Apple Wallet", "Google Wallet", "Développement d’applications iOS", "Développement d’applications macOS", "Swift", "SwiftUI"],
@@ -215,7 +216,7 @@ def versionne(dossier, nom):
 # GitHub Pages n’envoie pas d’en-têtes personnalisés : la politique de sécurité (CSP) passe par une balise meta,
 # et le seul script intégré (le thème, posé avant l’affichage) est autorisé par son empreinte.
 THEME_JS = "(function(d){try{var t=localStorage.getItem('mtx-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}d.classList.add('js')})(document.documentElement)"
-SPEC_JS = '{"prefetch":[{"where":{"href_matches":["/sites-internet/","/fidelite/","/applications/","/"]},"eagerness":"moderate"}]}'
+SPEC_JS = '{"prefetch":[{"where":{"href_matches":["/"]},"eagerness":"moderate"}]}'
 def sha(js): return "'sha256-" + base64.b64encode(hashlib.sha256(js.encode('utf8')).digest()).decode() + "'"
 CSP = ("default-src 'self'; script-src 'self' " + sha(THEME_JS) + " " + sha(SPEC_JS) + "; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; "
@@ -310,48 +311,23 @@ def build(p, body=None):
 
 # ---------- Pages ------------------------------------------------------------------------------------------
 
-PAGES = [
-    dict(out='index.html', path='', body='accueil.html', accueil=True, og='og-accueil.png',
-         title='MTX Développement · Sites internet, fidélité et apps',
-         desc='Sites internet, cartes de fidélité digitales et applications iPhone, iPad et Mac pour les commerces et les professionnels. Devis gratuit sous 24 h.'),
-    dict(out='sites-internet/index.html', path='sites-internet/', body='sites.html', offre='sites', og='og-sites-internet.png',
-         title='Création de site internet · MTX Développement',
-         desc='Création et refonte de sites vitrines, de réservation et de boutiques en ligne, codés sur mesure. Devis gratuit sous 24 h, en ligne en 1 à 2 semaines.',
-         crumbs=[('Sites internet', 'sites-internet/')],
-         service=('Création et refonte de sites internet', 'Sites vitrines, sites avec réservation et boutiques en ligne, conçus et codés sur mesure, rapides sur téléphone et bien référencés.', 'Création de site internet')),
-    dict(out='fidelite/index.html', path='fidelite/', body='fidelite.html', offre='fidelite', og='og-fidelite.png',
-         title='Carte de fidélité digitale · MTX Développement',
-         desc='Une carte de fidélité dans Apple Wallet et Google Wallet, sans application à télécharger : tampons ou points, validation en caisse, relances.',
-         crumbs=[('Fidélité', 'fidelite/')],
-         service=('Systèmes de fidélité pour commerces', 'Cartes de fidélité digitales pour Apple Wallet et Google Wallet, tampons ou points, validation en caisse et tableau de bord, intégrables au site ou à l’app.', 'Programme de fidélité')),
-    dict(out='applications/index.html', path='applications/', body='applications.html', offre='apps', og='og-applications.png',
-         title='Applications iPhone, iPad et Mac · MTX Développement',
-         desc='Apps natives pour iPhone, iPad et Mac, en Swift et SwiftUI : pour vos clients ou votre équipe, de la maquette interactive à la publication sur l’App Store.',
-         crumbs=[('Applications', 'applications/')],
-         service=('Développement d’applications iPhone, iPad et Mac', 'Applications natives en Swift et SwiftUI pour iPhone, iPad, Mac et Apple Watch, de la maquette interactive à la publication sur l’App Store.', 'Développement d’applications mobiles')),
-    dict(out='mentions-legales.html', path='mentions-legales.html', body='mentions-legales.html', main='text-page', contact=False,
-         title='Mentions légales · MTX Développement',
-         desc='Mentions légales du site mtx-developpement.fr : éditeur, directeur de la publication, hébergeur et propriété intellectuelle.',
-         crumbs=[('Mentions légales', 'mentions-legales.html')]),
-    dict(out='confidentialite.html', path='confidentialite.html', body='confidentialite.html', main='text-page', contact=False,
-         title='Confidentialité · MTX Développement',
-         desc='Ce que le site mtx-developpement.fr collecte (rien), ce que deviennent vos e-mails et comment exercer vos droits sur vos données.',
-         crumbs=[('Confidentialité', 'confidentialite.html')]),
-    dict(out='404.html', path='404.html', body='404.html', main='text-page', contact=False, noindex=True, absolu=True,
-         title='Page introuvable · MTX Développement',
-         desc='Cette adresse n’existe pas ou plus sur mtx-developpement.fr. Repartez de l’accueil ou de l’une des trois offres du studio.'),
-]
+# Depuis la version 5, aucune page n’est construite ici : index.html est écrit à la main, et pages_v5.py assemble
+# les mentions légales, la confidentialité et la page 404. build() sert à apps.py.
+PAGES = []
 
 # Anciennes adresses : la page reste, et renvoie au bon endroit (GitHub Pages ne fait pas de redirection serveur).
 REDIRECTIONS = [
-    ('sites-internet/tarifs/index.html', 'sites-internet/#contact', 'Les tarifs sont désormais établis sur devis gratuit'),
-    ('sites-internet/refonte/index.html', 'sites-internet/#refonte', 'La refonte est désormais présentée sur la page Sites internet'),
-    ('intelligence-artificielle/index.html', 'applications/#ia', 'L’intelligence artificielle est désormais présentée avec les applications'),
-    ('realisations.html', '', 'Cette page a rejoint l’accueil'),
-    ('formules.html', 'sites-internet/', 'Les formules ont rejoint la page Sites internet'),
+    ('sites-internet/index.html', '#sites-web', 'La page Sites internet a rejoint l’accueil'),
+    ('fidelite/index.html', '#fidelite', 'La page Fidélité a rejoint l’accueil'),
+    ('applications/index.html', '#applications', 'La page Applications a rejoint l’accueil'),
+    ('sites-internet/tarifs/index.html', '#formules', 'Les tarifs sont désormais établis sur devis gratuit'),
+    ('sites-internet/refonte/index.html', '#sites-web', 'La refonte est désormais présentée sur l’accueil'),
+    ('intelligence-artificielle/index.html', '#ia', 'Les solutions IA sont désormais présentées sur l’accueil'),
+    ('realisations.html', '#realisations', 'Les réalisations sont désormais présentées sur l’accueil'),
+    ('formules.html', '#formules', 'Les formules sont désormais présentées sur l’accueil'),
     ('contact.html', '#contact', 'Cette page a rejoint l’accueil'),
-    ('services.html', '', 'Cette page a rejoint l’accueil'),
-    ('studio.html', '#engagements', 'Cette page a rejoint l’accueil'),
+    ('services.html', '#services', 'Cette page a rejoint l’accueil'),
+    ('studio.html', '#studio', 'Cette page a rejoint l’accueil'),
 ]
 
 def redirection(out, cible, phrase):

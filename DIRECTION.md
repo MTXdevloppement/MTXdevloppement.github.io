@@ -1,4 +1,4 @@
-# MTX Développement — direction artistique (version 4.1, décembre 2026)
+# MTX Développement — direction artistique (version 5, décembre 2026)
 
 ## Historique
 
@@ -7,7 +7,7 @@
   droits. Jugée incohérente : les bandeaux primaires faisaient penser à une enseigne de supérette.
 - **Version 3** (début décembre 2026) : l’« établi », un iPhone et une Apple Watch dessinés qui ouvrent les apps du
   studio ; trois pôles (sites, applications, IA) et les dix réalisations en vitrine.
-- **Version 4** (celle-ci, 3 décembre 2026) : le site devient une vitrine commerciale pour trois offres vendues aux
+- **Version 4** (3 décembre 2026) : le site devient une vitrine commerciale pour trois offres vendues aux
   commerces et aux professionnels : **sites internet, systèmes de fidélité, applications iPhone, iPad et Mac**. Les
   réalisations ne sont plus montrées, aucun prix n’est affiché, chaque bouton ouvre un e-mail prérempli. L’IA
   n’est plus un pôle : elle est présentée dans les applications (`/applications/#ia`).
@@ -15,6 +15,38 @@
   Apple Wallet) aux vraies cotes, photos des exemples en rendus 3D, et un langage de mouvement commun (voir § 6).
   Puis (4 décembre 2026) le titre de l’accueil « inspecté » comme dans un outil de design, dont quelques mots
   changent selon le métier du client (§ 6).
+- **Version 5** (celle-ci, 7 décembre 2026) : voir ci-dessous.
+
+## Version 5 : une page, quatre expertises, de vraies réalisations
+
+Base : la maquette `test.html` choisie par le studio. Le site redevient une page unique, en noir, dans l’esprit des
+pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
+
+- **Quatre expertises** pour les pros comme pour les particuliers : sites web, fidélité, applications, IA. Chaque
+  expertise a son exemple interactif (gîtes Les Aubiers, carte Café Lumen, agenda du Cabinet Ostra, assistant IA).
+- **Fidélité** : une section à part, avec une carte Apple Wallet qu’on ajoute, qu’on tamponne et qui se convertit en
+  points ou en paliers, plus le tableau de bord du commerçant (données d’exemple).
+- **Réalisations** : les apps et outils du studio (Kompagnion, Triade, GoRun, Space, Sténo, MTX Viewer, Mue, Volta,
+  Knowledge AI, Startup3D) montrés en films et captures tirés de leurs vraies interfaces, filtrables par support.
+- **Images** : plus de rendus générés. Les exemples utilisent des photos libres de droits (CC0), créditées dans les
+  mentions légales ; les commerces montrés restent fictifs.
+- **Couleur** : fond noir, tuiles `#161617`, texte `#f5f5f7`, gris `#86868b`, bleu d’action `#0071e3`, et un dégradé
+  bleu, violet, rose, orange réservé aux mots clés et au halo du logo.
+- **Typographie** : les polices du système (SF Pro sur les appareils Apple), titres très serrés (`letter-spacing`
+  négatif), corps en 17 px.
+- **Mouvement** : apparitions au défilement, maquettes qui réagissent au toucher, films lancés à la demande ;
+  `prefers-reduced-motion` coupe le non-essentiel.
+- **Pages de texte** (mentions légales, confidentialité, 404) : même en-tête et même pied de page que l’accueil.
+  L’assistance et les politiques de confidentialité des apps gardent pour l’instant le gabarit de la version 4.
+- Fichiers : `index.html`, `assets/css/site.css`, `assets/js/site.js`, `assets/js/doc.js`,
+  `outils/generateur/pages_v5.py`.
+
+---
+
+# Archive : direction de la version 4.1
+
+Les sections suivantes décrivent la version 4.1. Elles s’appliquent encore aux pages d’assistance et aux politiques de
+confidentialité des apps (`assets/css/vitrine.css`).
 
 ## 1. Idée : le parcours d’un client
 

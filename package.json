@@ -1,7 +1,7 @@
 {
   "name": "mtx-developpement-site",
   "private": true,
-  "description": "Site de MTX Développement (mtx-developpement.fr) : sites internet, systèmes de fidélité et applications iPhone, iPad et Mac pour les commerces et les professionnels. Site statique, sans dépendance.",
+  "description": "Site de MTX Développement (mtx-developpement.fr) : sites web, cartes de fidélité, applications iPhone, iPad et Mac et outils IA sur mesure, pour les pros et les particuliers. Site statique, sans dépendance.",
   "scripts": {
     "dev": "python3 -m http.server 8765 --bind 127.0.0.1",
     "check": "node outils/verifier.mjs",

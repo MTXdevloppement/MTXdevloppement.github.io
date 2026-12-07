@@ -8,50 +8,54 @@ En ligne : https://mtx-developpement.fr/
 
 Contact : mtxstudio@proton.me
 
-## Structure (version 5, 7 décembre 2026)
+## Structure (version 5, décembre 2026)
+
+Tout le site partage le même design : fond noir, polices du système, même en-tête et même pied de page.
 
 - `index.html` : l’accueil, une page unique écrite à la main (services, fidélité, réalisations, formules, méthode,
   studio, contact). Styles dans `assets/css/site.css`, interactions dans `assets/js/site.js` (aucune dépendance).
-- `mentions-legales.html`, `confidentialite.html`, `404.html` : assemblées par `outils/generateur/pages_v5.py` à
-  partir de `outils/generateur/pages/<nom>.html`, avec l’en-tête, le menu et le pied de page de l’accueil
-  (`assets/js/doc.js` pour le menu mobile).
+  Chaque réalisation a un lien direct qui ouvre sa fiche et son film : `/#p-<app>` (par exemple `/#p-gorun`).
+- `mentions-legales.html`, `confidentialite.html`, `404.html` : pages de texte, construites à partir de
+  `outils/generateur/pages/<nom>.html`.
 - `assistance/` et `realisations/<app>/confidentialite/` : page d’assistance des apps et politique de confidentialité
-  de chaque app (adresses déclarées dans App Store Connect, à ne pas changer). Assemblées par `apps.py` avec le gabarit
-  de la version 4 (`gen.py`, `assets/css/vitrine.css`).
-- Les anciennes adresses (`/sites-internet/`, `/fidelite/`, `/applications/`, `/intelligence-artificielle/`,
-  `/sites-internet/tarifs/`, `/sites-internet/refonte/`, `/realisations.html`, `/formules.html`, `/contact.html`,
-  `/services.html`, `/studio.html`) renvoient vers la section de l’accueil qui les remplace. Elles sont écrites par
-  `gen.py` (liste `REDIRECTIONS`).
-- `/realisations/<app>/` : les anciennes pages des réalisations restent accessibles par leur adresse (liens déjà
-  partagés, fiches App Store) mais ne sont plus liées depuis le site et sont marquées `noindex`.
+  de chaque app, construites à partir des données de `outils/generateur/apps.py`. Ces adresses sont déclarées dans
+  App Store Connect : ne pas les changer.
+- Anciennes adresses : `/sites-internet/`, `/fidelite/`, `/applications/`, `/intelligence-artificielle/`, les
+  anciennes pages de tarifs, de refonte, de contact… renvoient vers la section de l’accueil qui les remplace, et les
+  anciennes pages des réalisations (`/realisations/<app>/`) ouvrent la carte de l’app sur l’accueil.
+- `realisations/viewer/exemple/atelier-lune/` : site d’exemple fictif qui sert aux démonstrations de MTX Viewer
+  (non indexé, photos créditées dans `img/credits.txt` et dans les mentions légales).
 
 ## Modifier le site
 
 - L’accueil : éditer `index.html`, `assets/css/site.css` ou `assets/js/site.js` directement.
-- Les mentions légales, la confidentialité ou la page 404 : éditer `outils/generateur/pages/<nom>.html`, puis
-  `python3 outils/generateur/pages_v5.py .`
-- L’assistance ou une politique de confidentialité d’app : `outils/generateur/apps.py`, puis
-  `python3 outils/generateur/apps.py .`
-- Une redirection : liste `REDIRECTIONS` de `outils/generateur/gen.py`, puis `python3 outils/generateur/gen.py .`
-
-Puis, dans tous les cas :
+- Le reste : éditer `outils/generateur/pages/<nom>.html` (pages de texte), `outils/generateur/apps.py` (assistance et
+  politiques des apps) ou la liste `REDIRECTIONS` de `outils/generateur/construire.py`, puis reconstruire.
 
 ```sh
-python3 outils/generateur/plan.py .   # plan du site (sitemap.xml)
-npm run check                         # liens, ancres, titres, images, plan du site
+python3 outils/generateur/construire.py .   # pages de texte, pages des apps, redirections, plan du site
+npm run check                               # liens, ancres, titres, images, plan du site
+python3 outils/verifier.py .
 ```
 
 Aperçu local : `npm run dev`, puis http://127.0.0.1:8765/
 
-## Images, films et polices
+Fichiers du générateur : `gabarit.py` (en-tête, menu, pied de page, sécurité), `construire.py` (ce qui est
+construit), `apps.py` (données des apps), `plan.py` (`sitemap.xml`), `pages/` (corps des pages de texte).
 
-- `assets/video/` et `assets/img/projets/` : films et captures des réalisations, tirés des vraies interfaces des apps
-  du studio avec des données de démonstration fictives. `assets/img/apps/` : leurs icônes.
+## Images et films
+
+- `assets/video/<app>.mp4` et `assets/img/projets/<app>-affiche.webp` : le film de chaque réalisation et son affiche.
+  Films en 720 × 1280 (H.264, son AAC), tirés des vraies interfaces avec des données de démonstration fictives.
+  Pour en ajouter un : `ffmpeg -i source.mp4 -vf scale=720:1280 -c:v libx264 -crf 27 -maxrate 900k -bufsize 1800k
+  -c:a aac -b:a 96k -movflags +faststart assets/video/<app>.mp4`, puis une carte dans `index.html`.
+- `assets/img/apps/` : icônes des apps.
 - `assets/img/photos/` : photos des exemples fictifs (Maison Arlette, Café Lumen, Les Aubiers), toutes libres de
   droits (CC0) ; auteurs et liens dans les mentions légales.
-- L’accueil et les pages de texte utilisent les polices du système. Les pages d’assistance gardent Bricolage
-  Grotesque, Geist et Geist Mono, hébergées avec le site.
 - Tout est hébergé ici : aucune requête vers un service tiers (CSP `default-src 'self'`). Toute nouvelle image doit
   être libre de droits ou produite pour le site.
+
+Les versions précédentes (pages d’offres, anciennes pages des réalisations et leurs outils de fabrication des films)
+restent dans l’historique Git : `git show 8d8027d` (version 5 d’origine) ou `5b1b089` (version 4.1).
 
 Direction artistique : voir `DIRECTION.md`.

@@ -5,6 +5,6 @@
   "scripts": {
     "dev": "python3 -m http.server 8765 --bind 127.0.0.1",
     "check": "node outils/verifier.mjs",
-    "images": "node outils/generateur/images.mjs"
+    "build": "python3 outils/generateur/construire.py ."
   }
 }

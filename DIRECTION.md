@@ -33,7 +33,7 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
 - **Images** : plus de rendus générés. Les exemples utilisent des photos libres de droits, créditées dans les
   mentions légales ; les commerces montrés restent fictifs.
 - **Couleur** : fond noir, tuiles `#161617`, texte `#f5f5f7`, gris `#86868b`, bleu d’action `#0071e3`, et un dégradé
-  bleu, violet, rose, orange réservé aux mots clés et au halo du logo.
+  bleu, violet, rose, orange réservé aux mots clés et au logo (le X du studio, sur carré noir).
 - **Typographie** : les polices du système (SF Pro sur les appareils Apple), titres très serrés (`letter-spacing`
   négatif), corps en 17 px. Aucune police téléchargée.
 - **Mouvement** : apparitions au défilement, maquettes qui réagissent au toucher, films joués sans le son quand leur

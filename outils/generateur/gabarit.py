@@ -11,9 +11,11 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
        "media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; "
        "form-action 'self'")
 
-LOGO = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="#f5f5f7"/>'
-        '<path d="M6 16.5V8l3.5 4.6L13 8v8.5M15.5 8l3.5 8.5M19 8l-3.5 8.5" fill="none" stroke="#000" stroke-width="1.9" '
-        'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+# Logo : le X en dégradé du studio (même dessin que l’icône des apps et assets/img/favicon.svg), recopié dans index.html.
+LOGO = ('<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g-logo" x1="30" x2="70" y1="0" y2="0" gradientUnits="userSpaceOnUse">'
+        '<stop offset="0" stop-color="#2997ff"/><stop offset=".4" stop-color="#a78bfa"/><stop offset=".75" stop-color="#ff6ec7"/><stop offset="1" stop-color="#ffb86b"/></linearGradient></defs>'
+        '<rect x="1" y="1" width="98" height="98" rx="22" fill="#000" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>'
+        '<path d="M33 26l34 48M67 26L33 74" fill="none" stroke="url(#g-logo)" stroke-width="16" stroke-linecap="round"/></svg>')
 
 
 def mailto(objet, corps=''):

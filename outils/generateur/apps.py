@@ -6,12 +6,12 @@
 # Les politiques de confidentialité gardent leur adresse historique (/realisations/<app>/confidentialite/), déclarée
 # dans App Store Connect : ne pas la changer. Depuis la version 5 elles suivent le gabarit des pages de texte
 # (gabarit.py), comme la page d’assistance. Construites par construire.py.
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gabarit import mailto, EMAIL as MAIL, MARQUE
 
-MAJ = '26 novembre 2026'          # contenu des politiques (données traitées par les apps)
-MAJ_ASSISTANCE = '7 décembre 2026'
+MAJ = '26 novembre 2026'          # contenu des politiques (données traitées par les apps) ; clé maj= pour une app relue plus tard
+MAJ_ASSISTANCE = '9 décembre 2026'
 EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 
 def mail(app, objet):
@@ -49,16 +49,20 @@ APPS = [
          apple=None,
          note='Quand vous ouvrez un site, votre appareil se connecte directement à ce site, comme dans un navigateur : ce site reçoit les informations techniques habituelles (adresse IP, type d’appareil) et applique sa propre politique de confidentialité.',
          suppression='Retirez un site de la bibliothèque depuis l’app, ou supprimez l’app pour tout effacer.'),
-    dict(slug='triade', nom='Triade', appareils='iPhone et iPad', systeme='iOS 27 ou plus récent',
-         resume='Triade réunit traitement de texte, tableur et présentation, hors ligne, avec un assistant qui fonctionne sur l’appareil.',
+    # Version Mac (dépôt triade-macos, relu le 9 décembre 2026) : seules autorisations = accès aux dossiers
+    # (Info.plist de scripts/compiler.sh). Ni appareil photo, ni Touch ID, ni Photos, ni réseau, ni assistant IA.
+    dict(slug='triade', nom='Triade', appareils='iPhone, iPad et Mac', systeme='iOS 27 et macOS 27 ou plus récents',
+         maj='9 décembre 2026',
+         resume='Triade réunit traitement de texte, tableur et présentation, hors ligne, sur iPhone, iPad et Mac. Sur iPhone et iPad, un assistant de rédaction fonctionne sur l’appareil.',
          autorisations=[
-             ('Appareil photo', 'Numériser un document papier pour le transformer en texte modifiable. La reconnaissance du texte se fait sur l’appareil.', 'Sur l’appareil'),
-             ('Face ID', 'Verrouiller Triade si vous activez cette option. Votre visage est vérifié par iOS : l’app ne reçoit qu’une réponse « oui » ou « non ».', 'Géré par iOS'),
-             ('Photos (sélection)', 'Insérer une image que vous choisissez. L’app ne voit que les images sélectionnées.', 'Dans vos documents'),
+             ('Appareil photo (iPhone et iPad)', 'Numériser un document papier pour le transformer en texte modifiable. La reconnaissance du texte se fait sur l’appareil.', 'Sur l’appareil'),
+             ('Face ID (iPhone et iPad)', 'Verrouiller Triade si vous activez cette option. Votre visage est vérifié par iOS : l’app ne reçoit qu’une réponse « oui » ou « non ».', 'Géré par iOS'),
+             ('Photos (sélection, iPhone et iPad)', 'Insérer une image que vous choisissez. L’app ne voit que les images sélectionnées. Sur Mac, l’image se choisit dans la fenêtre d’ouverture de fichiers.', 'Dans vos documents'),
+             ('Dossiers (Mac)', 'Ouvrir et enregistrer les documents que vous choisissez, dans le Bureau, Documents, Téléchargements ou sur un volume externe ou réseau. Sur Mac, Triade n’utilise ni l’appareil photo, ni Touch ID, ni la photothèque.', 'Sur le Mac'),
          ],
-         stockage='Vos documents restent sur votre appareil, à l’emplacement où vous les enregistrez. L’assistant de rédaction utilise le modèle d’Apple Intelligence qui tourne sur l’appareil : vos textes ne sont envoyés à aucun serveur du studio ni à un service d’IA en ligne.',
+         stockage='Vos documents restent sur votre appareil, à l’emplacement où vous les enregistrez, tout comme vos réglages et vos signatures. Sur iPhone et iPad, l’assistant de rédaction utilise le modèle d’Apple Intelligence qui tourne sur l’appareil : vos textes ne sont envoyés à aucun serveur du studio ni à un service d’IA en ligne. La version Mac ne contient pas d’assistant et ne se connecte à rien.',
          apple=None,
-         suppression='Supprimez vos documents depuis l’app ou l’app Fichiers, ou supprimez l’app.'),
+         suppression='Supprimez vos documents depuis l’app, l’app Fichiers ou le Finder. Sur iPhone et iPad, supprimer l’app efface aussi ses réglages et ses signatures. Sur Mac, vos signatures sont rangées dans le dossier Bibliothèque › Application Support › Triade de votre compte : supprimez-le pour les effacer.'),
     dict(slug='kompagnion', nom='Kompagnion', appareils='iPhone', systeme='iOS 27 ou plus récent',
          resume='Kompagnion réunit clients, projets, demandes et documents d’une petite entreprise dans l’iPhone.',
          autorisations=[
@@ -126,7 +130,7 @@ def page_confidentialite(a):
       <h2>Modifications</h2>
       <p>Si une nouvelle version de {nom} change la façon dont elle traite vos données, cette page est mise à jour avant sa publication.</p>
 
-      <p class="doc-note">Mise à jour le {MAJ}.</p>
+      <p class="doc-note">Mise à jour le {a.get('maj', MAJ)}.</p>
     </div>
   </div>"""
     return dict(out=f'realisations/{a["slug"]}/confidentialite/index.html',
@@ -140,7 +144,7 @@ def page_assistance():
     blocs = ''.join(f"""
       <h3 class="doc-app" id="{a["slug"]}">{icone(a)}{a["nom"]}</h3>
       <dl>
-        <div><dt>Appareils</dt><dd>{a["appareils"]}, {a["systeme"]}</dd></div>
+        <div><dt>Appareils</dt><dd>{a["appareils"]}, {re.sub(r'(OS) (\d)', r'\1&nbsp;\2', a["systeme"])}</dd></div>
         <div><dt>Liens</dt><dd><a href="{{{{ROOT}}}}realisations/{a["slug"]}/confidentialite/">Politique de confidentialité</a> · <a href="{mail(a["nom"], "Assistance")}">Écrire à l’assistance</a></dd></div>
       </dl>""" for a in APPS)
     body = f"""  <div class="doc-in">

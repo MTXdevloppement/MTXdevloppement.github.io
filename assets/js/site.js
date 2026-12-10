@@ -458,12 +458,23 @@
     io.observe(log.closest('.tile'));
   })();
 
+  /* Fidélité · au-delà du tampon (v5.1) : le coupon d'exemple se consomme, les canaux se cochent */
+  (() => {
+    const cp = $('[data-coupon]'), hint = $('[data-coupon-hint]');
+    if (cp) cp.addEventListener('click', () => {
+      const used = cp.classList.toggle('used');
+      cp.setAttribute('aria-pressed', used);
+      if (hint) hint.textContent = used ? 'Offre utilisée · touchez pour la rendre' : 'Touchez l’offre';
+    });
+    $$('.fx-tg').forEach(t => t.addEventListener('click', () => t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true')));
+  })();
+
   /* Bento · design : couleur et typographie d'exemple */
   (() => {
     const aa = $('[data-aa]'), sw = $$('.sw button'); if (!aa) return;
     sw.forEach(b => b.addEventListener('click', () => {
       sw.forEach(x => x.setAttribute('aria-pressed', x === b));
-      aa.style.setProperty('--c', getComputedStyle(b).getPropertyValue('--c'));
+      aa.style.setProperty('--c', b.style.getPropertyValue('--c'));   // valeur brute : « var(--fg) » suit le thème
       aa.dataset.font = b.dataset.font;
     }));
   })();

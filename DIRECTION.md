@@ -1,4 +1,4 @@
-# MTX Développement — direction artistique (version 5, décembre 2026)
+# MTX Développement — direction artistique (version 5.1, décembre 2026)
 
 ## Historique
 
@@ -17,6 +17,8 @@
   changent selon le métier du client (§ 6).
 - **Version 5** (7 décembre 2026) : voir ci-dessous. Le même jour, tout le site passe à ce design (assistance et
   politiques de confidentialité des apps comprises) et chaque réalisation a son film.
+- **Version 5.1** (10 décembre 2026) : un thème clair s’ajoute au thème sombre, sur tout le site (voir la fin de ce
+  document).
 
 ## Version 5 : une page, quatre expertises, de vraies réalisations
 
@@ -42,5 +44,27 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
   même menu et même pied de page que l’accueil, texte sur une colonne de 760 px, informations en tuiles sombres.
 - Fichiers : `index.html`, `assets/css/site.css`, `assets/js/site.js`, `assets/js/doc.js` (menu des pages de texte),
   `outils/generateur/` (gabarit et construction des pages de texte).
+
+## Version 5.1 : thème clair et thème sombre
+
+Le thème sombre reste exactement celui de la version 5. Le thème clair n’est pas son négatif : c’est la même page
+pensée pour un fond blanc, dans l’esprit des pages produit d’Apple en clair.
+
+- **Couleur (clair)** : fond blanc, tuiles `#f5f5f7` et `#e8e8ed`, titres `#1d1d1f`, texte courant `#424245`, gris
+  `#6e6e73`, liens `#0066cc` ; le bleu d’action `#0071e3` ne change pas. Le dégradé des mots clés est plus soutenu
+  (bleu `#0066cc`, violet `#7442f0`, rose `#db2777`, orange `#c94a0e`) pour rester lisible sur blanc, et les titres
+  argentés deviennent graphite.
+- **Profondeur** : en sombre, une tuile s’éclaircit au survol ; en clair, elle devient blanche et se soulève d’une
+  ombre douce. Les ombres, presque invisibles sur noir, dessinent les volumes sur blanc.
+- **Maquettes** : Safari, les fenêtres et la plupart des écrans d’iPhone passent en clair, comme chez un visiteur en
+  mode clair. Les photos, les films, les icônes et la carte de fidélité Café Lumen gardent leurs couleurs : ce sont
+  des objets, pas l’interface.
+- **États et contraste** : vert, rouge et orange assombris (`#1d7a34`, `#d70015`, `#b25000`). Les couleurs de texte du
+  thème clair atteignent au moins 4,5:1 sur leur fond (WCAG AA), petits détails des maquettes mis à part.
+- **Bascule** : un bouton rond et discret dans la barre de navigation, avant « Démarrer un projet » (à côté du menu
+  sur mobile). Lune en sombre, soleil en clair : le disque se creuse en croissant, les rayons tournent, et le nouveau
+  thème s’étend en cercle depuis le bouton.
+- **Choix** : le thème de l’appareil par défaut, puis celui du visiteur dès qu’il touche la bascule.
+- Fichiers : `assets/js/theme.js`, sections « THÈME CLAIR » et « BASCULE DU THÈME » de `assets/css/site.css`.
 
 Le détail des directions précédentes (versions 1 à 4.1) reste dans l’historique Git : `git show 5b1b089:DIRECTION.md`.

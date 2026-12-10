@@ -8,12 +8,14 @@ En ligne : https://mtx-developpement.fr/
 
 Contact : mtxstudio@proton.me
 
-## Structure (version 5, décembre 2026)
+## Structure (version 5.1, décembre 2026)
 
-Tout le site partage le même design : fond noir, polices du système, même en-tête et même pied de page.
+Tout le site partage le même design, en thème sombre (fond noir) ou clair (fond blanc) : polices du système, même
+en-tête et même pied de page.
 
 - `index.html` : l’accueil, une page unique écrite à la main (services, fidélité, réalisations, formules, méthode,
-  studio, contact). Styles dans `assets/css/site.css`, interactions dans `assets/js/site.js` (aucune dépendance).
+  studio, contact). Styles dans `assets/css/site.css`, interactions dans `assets/js/site.js`, thème dans
+  `assets/js/theme.js` (aucune dépendance).
   Chaque réalisation a un lien direct qui ouvre sa fiche et son film : `/#p-<app>` (par exemple `/#p-gorun`).
 - `mentions-legales.html`, `confidentialite.html`, `404.html` : pages de texte, construites à partir de
   `outils/generateur/pages/<nom>.html`.
@@ -38,10 +40,36 @@ npm run check                               # liens, ancres, titres, images, pla
 python3 outils/verifier.py .
 ```
 
-Aperçu local : `npm run dev`, puis http://127.0.0.1:8765/
+Aperçu local : `npm run dev`, puis http://127.0.0.1:8765/ (si le port 8765 est déjà pris :
+`python3 -m http.server 8790 --bind 127.0.0.1`, puis http://127.0.0.1:8790/).
 
 Fichiers du générateur : `gabarit.py` (en-tête, menu, pied de page, sécurité), `construire.py` (ce qui est
 construit), `apps.py` (données des apps), `plan.py` (`sitemap.xml`), `pages/` (corps des pages de texte).
+
+## Thème clair et thème sombre
+
+Chaque page existe en thème sombre (celui de la version 5, inchangé) et en thème clair. La bascule soleil / lune de
+l’en-tête passe de l’un à l’autre sans recharger la page.
+
+- **Quel thème** : à la première visite, celui de l’appareil (`prefers-color-scheme`), et la page suit s’il change.
+  Dès que le visiteur touche la bascule, son choix est gardé dans ce navigateur (`localStorage`, clé `mtx-theme`), sur
+  toutes les pages et aux visites suivantes ; les autres onglets ouverts suivent.
+- `assets/js/theme.js` pose `data-theme="dark"` ou `"light"` sur `<html>`. Il est chargé dans le `<head>`, avant
+  `site.css` et sans `defer`, pour que le bon thème soit en place dès le premier affichage (aucun flash) ; c’est un
+  fichier à part parce que la CSP interdit les scripts écrits dans la page. Il met aussi à jour
+  `meta[name=theme-color]` et le libellé de la bascule, et anime le changement : un cercle qui s’étend depuis le
+  bouton (View Transitions), un simple fondu dans les navigateurs qui ne les connaissent pas, rien avec
+  `prefers-reduced-motion`.
+- Sans JavaScript : thème sombre, bascule masquée.
+- **Couleurs** : elles passent par les jetons du `:root` de `site.css` (`--bg`, `--tile`, `--fg`, `--gray`, `--link`,
+  `--line`, `--grad`…), dont les valeurs sont celles du thème sombre. La section « THÈME CLAIR », en fin de fichier,
+  les redéfinit (`:root[data-theme="light"]`) et ajuste les maquettes qui en ont besoin. Pour un voile qui s’inverse
+  avec le thème : `rgba(var(--on),.08)` (blanc en sombre, noir en clair). Une nouvelle règle utilise ces jetons
+  plutôt qu’une couleur écrite en dur, ou ajoute sa variante claire dans cette section.
+- Pages construites : la bascule et la balise du script viennent de `gabarit.py` (constante `TOGGLE`) ; reconstruire
+  après une modification.
+- Pour vérifier : la bascule, ou l’émulation de `prefers-color-scheme` dans les outils de développement du
+  navigateur (après `localStorage.removeItem('mtx-theme')` dans la console, pour revenir au thème de l’appareil).
 
 ## Images et films
 

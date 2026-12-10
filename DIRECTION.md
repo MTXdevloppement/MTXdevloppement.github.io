@@ -19,6 +19,11 @@
   politiques de confidentialité des apps comprises) et chaque réalisation a son film.
 - **Version 5.1** (10 décembre 2026) : un thème clair s’ajoute au thème sombre, sur tout le site (voir la fin de ce
   document).
+- **Version 5.3** (10 décembre 2026) : les réalisations sont montrées par de vraies captures d’écran, plus par des
+  affiches de motion design. Chaque carte pose les écrans de l’app tels quels sur une tuile unie (ni affiche floutée,
+  ni voile en dégradé, ni cadre de téléphone dessiné) ; la fiche les fait défiler avec leur légende, et le film n’est
+  plus qu’un complément qu’on ouvre depuis la fiche. Captures : simulateur iOS (Kompagnion), WebKit (Gestion), dossiers
+  marketing et projets des apps ; Sténo, dont il ne reste pas le code, est montré par deux écrans tirés de son film.
 
 ## Version 5 : une page, quatre expertises, de vraies réalisations
 
@@ -33,16 +38,16 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
   (parts proportionnelles aux chances), neuf vignettes (dont rappel à proximité, avis Google, kit du comptoir) et
   douze questions fréquentes, reprises à l’identique dans le JSON-LD FAQPage.
 - **Réalisations** : treize apps et outils du studio (Kompagnion, Triade, GoRun, Space, Sténo, MTX Viewer, Escale,
-  Tirelire, Mue, Volta, Knowledge AI, Startup3D, Gestion), chacun avec son film de motion design tiré de ses vraies
-  interfaces, filtrables par support. Un lien direct par réalisation (`/#p-<app>`) ouvre sa fiche.
+  Tirelire, Mue, Volta, Knowledge AI, Startup3D, Gestion), chacun montré par ses vraies captures d’écran (version 5.3),
+  avec son film en complément, filtrables par support. Un lien direct par réalisation (`/#p-<app>`) ouvre sa fiche.
 - **Images** : plus de rendus générés. Les exemples utilisent des photos libres de droits, créditées dans les
   mentions légales ; les commerces montrés restent fictifs.
 - **Couleur** : fond noir, tuiles `#161617`, texte `#f5f5f7`, gris `#86868b`, bleu d’action `#0071e3`, et un dégradé
   bleu, violet, rose, orange réservé aux mots clés et au logo (le X du studio, sur carré noir).
 - **Typographie** : les polices du système (SF Pro sur les appareils Apple), titres très serrés (`letter-spacing`
   négatif), corps en 17 px. Aucune police téléchargée.
-- **Mouvement** : apparitions au défilement, maquettes qui réagissent au toucher, films joués sans le son quand leur
-  carte est à l’écran, avec le son dans la fiche ; `prefers-reduced-motion` coupe le non-essentiel.
+- **Mouvement** : apparitions au défilement, maquettes qui réagissent au toucher, films des réalisations ouverts à la
+  demande depuis leur fiche, avec le son ; `prefers-reduced-motion` coupe le non-essentiel.
 - **Pages de texte** (mentions légales, confidentialité, 404, assistance et confidentialité des apps) : même en-tête,
   même menu et même pied de page que l’accueil, texte sur une colonne de 760 px, informations en tuiles sombres.
 - Fichiers : `index.html`, `assets/css/site.css`, `assets/js/site.js`, `assets/js/doc.js` (menu des pages de texte),

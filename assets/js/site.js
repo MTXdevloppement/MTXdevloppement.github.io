@@ -669,8 +669,8 @@
   })();
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     RÉALISATIONS — filtres, carrousel, films joués quand ils sont visibles,
-     fenêtre de détail avec le son
+     RÉALISATIONS — filtres, carrousel, fenêtre de détail avec toutes les captures
+     d'écran et le film de présentation sur demande
      ═══════════════════════════════════════════════════════════════════════════ */
   const gal = $('#gallery'), allCards = $$('#gallery .proj'), dotsEl = $('#dots'), playBtn = $('#play'), playIc = $('#playIc');
   let vis = allCards.slice(), cur = 0, playing = !reduce, t = 0, last = 0, dots = [], hover = false, dlgOpen = false;
@@ -719,43 +719,57 @@
     gal.scrollTo({ left: 0 }); t = 0; buildDots();
   }));
 
-  /* Films : chargés et joués seulement quand la carte est à l'écran (sans le son) */
-  const vids = $$('#gallery video');
-  const vio = new IntersectionObserver(es => es.forEach(en => {
-    const v = en.target;
-    if (en.isIntersecting && !reduce && !dlgOpen) {
-      if (!v.getAttribute('src')) v.src = v.dataset.src;
-      const p = v.play(); if (p) p.catch(() => {});
-    } else v.pause();
-  }), { threshold: .6 });
-  vids.forEach(v => vio.observe(v));
-
-  /* Fenêtre de détail */
+  /* Fenêtre de détail : toutes les captures de l'app, et son film sur demande */
   const dlg = $('#dlg'), dlgMedia = $('#dlgMedia'), dlgTxt = $('#dlgTxt');
   let lastFocus = null;
+  function stripOf(card) {
+    const box = card.querySelector('.shots'), key = card.dataset.key, name = card.querySelector('.proj-id b').textContent;
+    const strip = document.createElement('div'); strip.className = 'dlg-strip';
+    strip.setAttribute('aria-label', `Captures d’écran de ${name}`); strip.tabIndex = 0;
+    box.dataset.shots.split(';').forEach((it, i) => {
+      const [k, alt] = it.split('|');
+      const fig = document.createElement('figure');
+      const im = document.createElement('img');
+      Object.assign(im, { src: `assets/img/ecrans/${key}-${i + 1}.webp`, alt: `${name} : ${alt}`, decoding: 'async' });
+      im.className = 'shot shot-' + k;
+      const cap = document.createElement('figcaption'); cap.textContent = alt;
+      fig.append(im, cap); strip.appendChild(fig);
+    });
+    return strip;
+  }
+  function showFilm(card, btn) {
+    const box = card.querySelector('.shots');
+    const v = document.createElement('video');
+    Object.assign(v, { src: box.dataset.film, controls: true, playsInline: true, preload: 'auto' });
+    v.setAttribute('aria-label', 'Film de présentation');
+    dlgMedia.replaceChildren(v);
+    const pl = v.play(); if (pl) pl.catch(() => { v.muted = true; v.play().catch(() => {}); });
+    btn.textContent = 'Revoir les captures d’écran';
+    btn.onclick = () => { v.pause(); dlgMedia.replaceChildren(stripOf(card)); filmBtn(card, btn); };
+  }
+  function filmBtn(card, btn) {
+    const dur = card.querySelector('.shots').dataset.filmDur;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg>Voir le film de présentation (${dur})`;
+    btn.onclick = () => showFilm(card, btn);
+  }
   function openProj(card) {
     lastFocus = document.activeElement;
-    vids.forEach(v => v.pause());
-    const v = card.querySelector('.proj-media video');
-    dlgMedia.replaceChildren();
-    const nv = document.createElement('video');
-    Object.assign(nv, { src: v.dataset.src, poster: v.getAttribute('poster'), controls: true, playsInline: true, preload: 'auto' });
-    dlgMedia.appendChild(nv);
-    // Avec le son quand le navigateur l'accepte (après un clic) ; sinon (lien direct), sans le son : le lecteur permet de l'activer.
-    const pl = nv.play(); if (pl) pl.catch(() => { nv.muted = true; nv.play().catch(() => {}); });
+    dlgMedia.replaceChildren(stripOf(card));
     const id = card.querySelector('.proj-id').cloneNode(true);
     const h = document.createElement('h3'); h.id = 'dlgTitle'; h.textContent = card.querySelector('h3').textContent;
     const p = document.createElement('p'); p.textContent = card.querySelector('.proj-txt>p').textContent;
     const facts = card.querySelector('.proj-facts').cloneNode(true);
     const note = document.createElement('p'); note.className = 'dlg-small';
-    note.textContent = 'Film tiré des vraies interfaces, avec des données de démonstration fictives. Réglez le son avec les commandes du lecteur.';
+    note.textContent = 'Captures d’écran de l’app, avec des données de démonstration fictives. Faites défiler pour voir les autres écrans.';
+    const film = document.createElement('button'); film.type = 'button'; film.className = 'dlg-film'; filmBtn(card, film);
     const need = card.dataset.need || 'c-app';   // le besoin coché dans le formulaire : IA pour les outils d’IA
     const cta = document.createElement('a'); cta.href = '#contact'; cta.className = 'btn btn-blue'; cta.dataset.need = need; cta.textContent = 'Un projet comme celui-ci ?';
     cta.addEventListener('click', () => { needPick(need); dlg.close(); });
-    dlgTxt.replaceChildren(id, h, p, facts, note, cta);
+    dlgTxt.replaceChildren(id, h, p, facts, note, film, cta);
     dlgOpen = true; document.body.classList.add('dlg-open');
     dlg.showModal();
-    $('#dlgClose').focus({ preventScroll: true });   // le focus va au bouton Fermer, pas au lecteur
+    dlg.querySelector('.dlg-in').scrollTop = 0;
+    $('#dlgClose').focus({ preventScroll: true });
   }
   dlg.addEventListener('close', () => {
     dlgOpen = false; document.body.classList.remove('dlg-open');

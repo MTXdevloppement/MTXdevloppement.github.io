@@ -469,6 +469,94 @@
     $$('.fx-tg').forEach(t => t.addEventListener('click', () => t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true')));
   })();
 
+  /* Fidélité · une carte pour chaque commerce (v5.2) : le passe Wallet change de métier.
+     ▸ Modifier les exemples : tableau METIERS (enseignes fictives). pc, pf, pl : fond, texte et libellés du passe ;
+       art : dégradé de la bande ; ic : icône du sprite (#ic-…) ; mode : 'stamps' | 'points' | 'tiers'. */
+  (() => {
+    const pass = $('#mxPass'), chips = $$('#mxChips button'); if (!pass) return;
+    const card = pass.parentElement, vis = $('#mxVis'), art = pass.querySelector('.mx-art'), use = art.querySelector('use');
+    const stamps = pass.querySelector('.o-stamps'), bar = pass.querySelector('.o-points .bar i'), tiers = [...pass.querySelectorAll('.o-tiers span')];
+    const METIERS = {
+      boulangerie: { nom: 'Fournil Aurore', l: 'F', pc: '#3b2412', pf: '#fbe9cf', pl: '#d9a86c', art: 'linear-gradient(135deg,#e7a95e,#9a5420)', g: 'rgba(231,169,94,.3)', ic: 'pain',
+        mode: 'stamps', n: 7, lbl: 'Baguettes', val: '7/10', rec: 'La 11<sup>e</sup> baguette offerte.', rec2: 'La 11e baguette offerte',
+        meca: 'Tampons : un par passage, au rythme du pain quotidien.', moment: 'Un petit mot après 7 jours sans passage.' },
+      coiffeur: { nom: 'Atelier Sillage', l: 'S', pc: '#1f2433', pf: '#e9ecf5', pl: '#9aa6c7', art: 'linear-gradient(135deg,#7b8bc4,#262c45)', g: 'rgba(123,139,196,.32)', ic: 'ciseaux',
+        mode: 'tiers', tier: 1, tiers: [['Membre', 'dès 1 visite'], ['Habitué', '4 visites'], ['Fidèle', '8 visites']], lbl: 'Palier', val: 'Habitué',
+        rec: 'Un soin offert au palier Fidèle.', rec2: 'Un soin offert',
+        meca: 'Paliers : les visites sont espacées, chaque palier ouvre un avantage.', moment: 'Une invitation six semaines après la dernière coupe.' },
+      pizzeria: { nom: 'Pizzeria Brace', l: 'B', pc: '#3a0f0c', pf: '#fde8d8', pl: '#f08a5d', art: 'linear-gradient(135deg,#e2552d,#7a1a10)', g: 'rgba(226,85,45,.28)', ic: 'pizza',
+        mode: 'points', pts: 80, max: 100, lbl: 'Points', val: '80', rec: 'Une pizza offerte à 100 points.', rec2: 'Une pizza à 100 pts',
+        meca: 'Points : un par euro, les grandes tablées comptent davantage.', moment: 'Le vendredi, juste avant le service du soir.' },
+      fleuriste: { nom: 'Atelier Pétale', l: 'P', pc: '#1d3326', pf: '#eaf5ec', pl: '#8cc79f', art: 'linear-gradient(135deg,#f29bb8,#3f7a52)', g: 'rgba(242,155,184,.28)', ic: 'fleur',
+        mode: 'points', pts: 120, max: 150, lbl: 'Points', val: '120', rec: 'Un bouquet offert à 150 points.', rec2: 'Un bouquet à 150 pts',
+        meca: 'Points : du brin de muguet au bouquet de mariage, chaque euro compte.', moment: 'Quelques jours avant la fête des mères.' },
+      epicerie: { nom: 'Maison Zeste', l: 'Z', pc: '#2e2a0e', pf: '#fff6c9', pl: '#e3c84a', art: 'linear-gradient(135deg,#ffd84d,#c48a00)', g: 'rgba(255,216,77,.28)', ic: 'citron',
+        mode: 'stamps', n: 4, lbl: 'Passages', val: '4/10', rec: 'Un pot de confiture offert.', rec2: 'Une confiture offerte',
+        meca: 'Tampons : un dès 15 € d’achat, pour les paniers gourmands.', moment: 'À l’arrivée des agrumes de saison.' },
+      sport: { nom: 'Club Élan', l: 'É', pc: '#0c2233', pf: '#e3f2fb', pl: '#5fb4e5', art: 'linear-gradient(135deg,#2fa3e6,#0b3d63)', g: 'rgba(47,163,230,.28)', ic: 'halteres',
+        mode: 'tiers', tier: 1, tiers: [['Débutant', '1 séance'], ['Régulier', '12 séances'], ['Assidu', '30 séances']], lbl: 'Palier', val: 'Régulier',
+        rec: 'Une séance de coaching au palier Assidu.', rec2: 'Un coaching offert',
+        meca: 'Paliers : la régularité récompensée, séance après séance.', moment: 'Un encouragement après 10 jours sans séance.' }
+    };
+    const put = (k, v, html) => $$(`[data-mx="${k}"]`).forEach(e => { if (html) e.innerHTML = v; else e.textContent = v; });
+    function show(key, anim) {
+      const m = METIERS[key]; if (!m) return;
+      ['pc', 'pf', 'pl'].forEach(k => pass.style.setProperty('--' + k, m[k]));
+      pass.dataset.mode = m.mode;
+      art.style.setProperty('--art', m.art); use.setAttribute('href', '#ic-' + m.ic);
+      vis.style.setProperty('--g', m.g);
+      ['l', 'nom', 'lbl', 'val', 'rec2', 'meca', 'moment'].forEach(k => put(k, m[k]));
+      put('rec', m.rec, true);   // texte du tableau ci-dessus uniquement (exposant « e »)
+      if (m.mode === 'stamps') renderStamps(stamps, m.n);
+      if (m.mode === 'points') {
+        put('pts', m.pts); bar.style.setProperty('--w', Math.round(m.pts / m.max * 100) + '%');
+        put('next', `Encore ${m.max - m.pts} pts avant la récompense`);
+      }
+      if (m.mode === 'tiers') tiers.forEach((t, i) => { t.innerHTML = `${m.tiers[i][0]}<small>${m.tiers[i][1]}</small>`; t.classList.toggle('on', i <= m.tier); });
+      if (anim && !reduce) { card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); }
+    }
+    chips.forEach(b => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      chips.forEach(x => x.setAttribute('aria-pressed', x === b));
+      show(b.dataset.metier, true);
+    }));
+    show('boulangerie', false);
+  })();
+
+  /* Fidélité · jeu de bienvenue (v5.2) : roue d'exemple du Café Lumen.
+     Les parts du SVG sont proportionnelles aux chances : un angle tiré au hasard désigne donc chaque lot avec sa
+     vraie probabilité. Sur une vraie carte, le tirage se fait sur le serveur, une partie par carte.
+     ▸ PARTS : mêmes parts, dans le même ordre que le SVG (degrés depuis le haut, sens horaire). */
+  (() => {
+    const disc = $('#jxDisc'), btn = $('#jxSpin'), res = $('#jxRes'), prize = $('#jxPrize'); if (!disc) return;
+    const ptr = $('.jx-ptr'), lotEl = prize.querySelector('[data-jx-lot]');
+    const PARTS = [
+      { de: 0, a: 72, lot: 'Café offert' }, { de: 72, a: 144, lot: null },
+      { de: 144, a: 198, lot: '−10 % sur le comptoir' }, { de: 198, a: 252, lot: 'Cookie offert' },
+      { de: 252, a: 324, lot: null }, { de: 324, a: 360, lot: 'Dessert offert' }
+    ];
+    const DUREE = 5000;   // ms, comme la transition de .jx-disc
+    let rot = 0, busy = false;
+    btn.addEventListener('click', () => {
+      if (busy) return;
+      busy = true; btn.setAttribute('aria-disabled', 'true');
+      prize.classList.remove('on');
+      const tirage = Math.random() * 360, part = PARTS.find(p => tirage >= p.de && tirage < p.a) || PARTS[0];
+      const w = part.a - part.de, phi = part.de + w * (.12 + .76 * ((tirage - part.de) / w));   // jamais pile sur une frontière
+      rot += 360 * 5 + ((360 - ((rot + phi) % 360)) % 360);
+      res.textContent = 'La roue tourne…';
+      disc.style.transform = `rotate(${rot}deg)`;
+      setTimeout(() => {
+        busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Rejouer';
+        if (!reduce) { ptr.classList.remove('hit'); void ptr.getBoundingClientRect(); ptr.classList.add('hit'); }
+        if (part.lot) {
+          lotEl.textContent = part.lot; prize.classList.add('on');
+          res.textContent = `Gagné : ${part.lot.toLowerCase()}. Le lot s’ajoute à la carte et se remet en caisse.`;
+        } else res.textContent = 'Perdu cette fois. Sur une vraie carte, c’est une partie par client ; ici, rejouez à volonté.';
+      }, reduce ? 300 : DUREE);
+    });
+  })();
+
   /* Bento · design : couleur et typographie d'exemple */
   (() => {
     const aa = $('[data-aa]'), sw = $$('.sw button'); if (!aa) return;

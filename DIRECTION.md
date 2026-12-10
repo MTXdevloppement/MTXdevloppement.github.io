@@ -28,7 +28,10 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
 - **Quatre expertises** pour les pros comme pour les particuliers : sites web, fidélité, applications, IA. Chaque
   expertise a son exemple interactif (gîtes Les Aubiers, carte Café Lumen, agenda du Cabinet Ostra, assistant IA).
 - **Fidélité** : une section à part, avec une carte Apple Wallet qu’on ajoute, qu’on tamponne et qui se convertit en
-  points ou en paliers, plus le tableau de bord du commerçant (données d’exemple).
+  points ou en paliers, plus le tableau de bord du commerçant (données d’exemple). Puis (v5.2) une carte qui change
+  de métier (six enseignes fictives : mécanique, récompense, bon moment pour écrire), une roue de bienvenue jouable
+  (parts proportionnelles aux chances), neuf vignettes (dont rappel à proximité, avis Google, kit du comptoir) et
+  douze questions fréquentes, reprises à l’identique dans le JSON-LD FAQPage.
 - **Réalisations** : douze apps et outils du studio (Kompagnion, Triade, GoRun, Space, Sténo, MTX Viewer, Escale,
   Mue, Volta, Knowledge AI, Startup3D, Gestion), chacun avec son film de motion design tiré de ses vraies
   interfaces, filtrables par support. Un lien direct par réalisation (`/#p-<app>`) ouvre sa fiche.

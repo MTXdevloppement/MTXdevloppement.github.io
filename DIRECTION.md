@@ -32,8 +32,8 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
   de métier (six enseignes fictives : mécanique, récompense, bon moment pour écrire), une roue de bienvenue jouable
   (parts proportionnelles aux chances), neuf vignettes (dont rappel à proximité, avis Google, kit du comptoir) et
   douze questions fréquentes, reprises à l’identique dans le JSON-LD FAQPage.
-- **Réalisations** : douze apps et outils du studio (Kompagnion, Triade, GoRun, Space, Sténo, MTX Viewer, Escale,
-  Mue, Volta, Knowledge AI, Startup3D, Gestion), chacun avec son film de motion design tiré de ses vraies
+- **Réalisations** : treize apps et outils du studio (Kompagnion, Triade, GoRun, Space, Sténo, MTX Viewer, Escale,
+  Tirelire, Mue, Volta, Knowledge AI, Startup3D, Gestion), chacun avec son film de motion design tiré de ses vraies
   interfaces, filtrables par support. Un lien direct par réalisation (`/#p-<app>`) ouvre sa fiche.
 - **Images** : plus de rendus générés. Les exemples utilisent des photos libres de droits, créditées dans les
   mentions légales ; les commerces montrés restent fictifs.

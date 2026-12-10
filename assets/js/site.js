@@ -761,7 +761,11 @@
     const facts = card.querySelector('.proj-facts').cloneNode(true);
     const note = document.createElement('p'); note.className = 'dlg-small';
     note.textContent = 'Captures d’écran de l’app, avec des données de démonstration fictives. Faites défiler pour voir les autres écrans.';
-    const film = document.createElement('button'); film.type = 'button'; film.className = 'dlg-film'; filmBtn(card, film);
+    // Le film n'est proposé que si la carte en a un (data-film).
+    let film = '';
+    if (card.querySelector('.shots').dataset.film) {
+      film = document.createElement('button'); film.type = 'button'; film.className = 'dlg-film'; filmBtn(card, film);
+    }
     const need = card.dataset.need || 'c-app';   // le besoin coché dans le formulaire : IA pour les outils d’IA
     const cta = document.createElement('a'); cta.href = '#contact'; cta.className = 'btn btn-blue'; cta.dataset.need = need; cta.textContent = 'Un projet comme celui-ci ?';
     cta.addEventListener('click', () => { needPick(need); dlg.close(); });

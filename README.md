@@ -79,10 +79,13 @@ l’en-tête passe de l’un à l’autre sans recharger la page.
   la fiche les montre toutes, dans l’ordre de l’attribut `data-shots` de la carte (`type|légende;…`, type `p` téléphone
   ou `m` fenêtre). Pour en ajouter une : `cwebp -q 80 -m 6 -sharp_yuv capture.png -o assets/img/ecrans/<app>-<n>.webp`,
   puis une entrée dans `data-shots`.
+  Les photos visibles dans les captures (souvenirs d’Escale, photo et fond d’écran de Mue) sont de vraies photos de
+  Wikimedia Commons, créditées dans les mentions légales (`outils/generateur/pages/mentions-legales.html`).
 - `assets/video/<app>.mp4` : le film de chaque réalisation, ouvert seulement depuis sa fiche (« Voir le film de
   présentation »). Films en 720 × 1280 (H.264, son AAC), tirés des vraies interfaces avec des données de démonstration fictives.
   Pour en ajouter un : `ffmpeg -i source.mp4 -vf scale=720:1280 -c:v libx264 -crf 27 -maxrate 900k -bufsize 1800k
   -c:a aac -b:a 96k -movflags +faststart assets/video/<app>.mp4`, puis `data-film` sur la carte dans `index.html`.
+  Sans `data-film`, la fiche ne propose pas de film (cas d’Escale et de Mue, dont les films sont à refaire).
 - `assets/img/apps/` : icônes des apps.
 - `assets/img/photos/` : photos des exemples fictifs (Maison Arlette, Café Lumen, Les Aubiers), toutes libres de
   droits (CC0) ; auteurs et liens dans les mentions légales.

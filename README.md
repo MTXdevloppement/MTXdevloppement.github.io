@@ -85,7 +85,7 @@ l’en-tête passe de l’un à l’autre sans recharger la page.
   présentation »). Films en 720 × 1280 (H.264, son AAC), tirés des vraies interfaces avec des données de démonstration fictives.
   Pour en ajouter un : `ffmpeg -i source.mp4 -vf scale=720:1280 -c:v libx264 -crf 27 -maxrate 900k -bufsize 1800k
   -c:a aac -b:a 96k -movflags +faststart assets/video/<app>.mp4`, puis `data-film` sur la carte dans `index.html`.
-  Sans `data-film`, la fiche ne propose pas de film (cas d’Escale et de Mue, dont les films sont à refaire).
+  Sans `data-film`, la fiche ne propose pas de film.
 - `assets/img/apps/` : icônes des apps.
 - `assets/img/photos/` : photos des exemples fictifs (Maison Arlette, Café Lumen, Les Aubiers), toutes libres de
   droits (CC0) ; auteurs et liens dans les mentions légales.

@@ -28,8 +28,8 @@
   des paysages dessinés par le code (couvertures de voyage, photo d’exemple, fond du bureau) : leurs captures sont
   refaites avec de vraies photos de Wikimedia Commons (domaine public, CC0 ou CC BY-SA, créditées dans les mentions
   légales). Escale : simulateur iOS, photos ajoutées aux souvenirs des voyages d’exemple. Mue : rendu hors écran de
-  l’app avec une vraie photo et un vrai fond d’écran. Leurs films, faits avec les anciennes illustrations, sont retirés
-  en attendant d’être refaits.
+  l’app avec une vraie photo et un vrai fond d’écran. Leurs films sont refaits avec ces seules captures (et
+  l’affiche et la carte du voyage d’Escale), sur leur musique d’origine : aucune illustration.
 
 ## Version 5 : une page, quatre expertises, de vraies réalisations
 
@@ -45,7 +45,7 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
   douze questions fréquentes, reprises à l’identique dans le JSON-LD FAQPage.
 - **Réalisations** : treize apps et outils du studio (Kompagnion, Triade, GoRun, Space, Sténo, MTX Viewer, Escale,
   Tirelire, Mue, Volta, Knowledge AI, Startup3D, Gestion), chacun montré par ses vraies captures d’écran (version 5.3),
-  avec son film en complément (sauf Escale et Mue, à refaire), filtrables par support. Un lien direct par réalisation (`/#p-<app>`) ouvre sa fiche.
+  avec son film en complément, filtrables par support. Un lien direct par réalisation (`/#p-<app>`) ouvre sa fiche.
 - **Images** : plus de rendus générés. Les exemples utilisent des photos libres de droits, créditées dans les
   mentions légales ; les commerces montrés restent fictifs.
 - **Couleur** : fond noir, tuiles `#161617`, texte `#f5f5f7`, gris `#86868b`, bleu d’action `#0071e3`, et un dégradé

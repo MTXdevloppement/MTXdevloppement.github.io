@@ -738,27 +738,30 @@
     });
     return strip;
   }
-  /* La fiche s'ouvre sur le film, lancé sans le son (seule lecture automatique que les navigateurs acceptent toujours) ;
-     « Avec le son » le reprend au début avec sa musique. En mouvement réduit, rien ne se lance tout seul. */
+  /* La fiche s'ouvre sur le film, lancé sans le son ; « Avec le son » le reprend au début avec sa musique.
+     Sur iPhone, Safari ne lance une vidéo d'elle-même que si elle est muette (attribut muted) et lue dans la page
+     (playsinline) ; play() est appelé pendant le toucher qui ouvre la fiche, ce que Safari accepte même en mode
+     économie d'énergie. Le film se lance aussi en mouvement réduit : c'est le contenu que l'on vient d'ouvrir, et
+     ses commandes permettent de l'arrêter. */
   const NOTE_FILM = 'Film de présentation tiré de l’app, avec des données de démonstration fictives.';
   const NOTE_SHOTS = 'Captures d’écran de l’app, avec des données de démonstration fictives. Faites défiler pour voir les autres écrans.';
   function showFilm(card, btn, note) {
     const box = card.querySelector('.shots'), name = card.querySelector('.proj-id b').textContent;
     const v = document.createElement('video');
     v.muted = v.defaultMuted = true;
-    Object.assign(v, { src: box.dataset.film + (reduce ? '#t=0.1' : ''), controls: true, playsInline: true, preload: 'auto' });
-    v.setAttribute('playsinline', '');
+    Object.assign(v, { src: box.dataset.film, controls: true, playsInline: true, autoplay: true, preload: 'auto' });
+    v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     v.setAttribute('aria-label', `Film de présentation ${de(name)}`);
     const son = document.createElement('button'); son.type = 'button'; son.className = 'dlg-son';
     son.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg>Avec le son';
     son.addEventListener('click', () => { v.currentTime = 0; v.muted = false; v.play().catch(() => {}); son.hidden = true; });
     v.addEventListener('volumechange', () => { if (!v.muted) son.hidden = true; });
-    dlgMedia.replaceChildren(v, son);
-    if (!reduce) v.play().catch(() => {});
+    dlgMedia.replaceChildren(v, son); dlgMedia.classList.add('is-film');
+    v.play().catch(() => {});   // refus (lien direct sans toucher, en économie d'énergie) : la vidéo attend, avec ses commandes
     note.textContent = NOTE_FILM;
     const n = box.dataset.shots.split(';').length;
     btn.textContent = `Voir les captures d’écran (${n})`;
-    btn.onclick = () => { v.pause(); dlgMedia.replaceChildren(stripOf(card)); note.textContent = NOTE_SHOTS; filmBtn(card, btn, note); };
+    btn.onclick = () => { v.pause(); dlgMedia.classList.remove('is-film'); dlgMedia.replaceChildren(stripOf(card)); note.textContent = NOTE_SHOTS; filmBtn(card, btn, note); };
   }
   function filmBtn(card, btn, note) {
     const dur = card.querySelector('.shots').dataset.filmDur;
@@ -777,7 +780,7 @@
     if (card.querySelector('.shots').dataset.film) {
       film = document.createElement('button'); film.type = 'button'; film.className = 'dlg-film';
     } else {
-      dlgMedia.replaceChildren(stripOf(card)); note.textContent = NOTE_SHOTS;
+      dlgMedia.classList.remove('is-film'); dlgMedia.replaceChildren(stripOf(card)); note.textContent = NOTE_SHOTS;
     }
     const need = card.dataset.need || 'c-app';   // le besoin coché dans le formulaire : IA pour les outils d’IA
     const cta = document.createElement('a'); cta.href = '#contact'; cta.className = 'btn btn-blue'; cta.dataset.need = need; cta.textContent = 'Un projet comme celui-ci ?';
@@ -792,7 +795,7 @@
   dlg.addEventListener('close', () => {
     dlgOpen = false; document.body.classList.remove('dlg-open');
     const v = dlgMedia.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
-    dlgMedia.replaceChildren();
+    dlgMedia.replaceChildren(); dlgMedia.classList.remove('is-film');
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });

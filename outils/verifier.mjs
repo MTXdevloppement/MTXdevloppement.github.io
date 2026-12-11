@@ -3,6 +3,7 @@
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGINE = 'https://mtx-developpement.fr';
@@ -29,6 +30,11 @@ const fichier = (page, url) => {
   if (existsSync(cible) && statSync(cible).isDirectory()) cible = join(cible, 'index.html');
   return cible;
 };
+// Feuilles de style et scripts versionnés (?v= = 8 premiers caractères du SHA-1 du fichier, posés par npm run build) :
+// sans version à jour, Safari et les autres navigateurs peuvent garder l’ancien fichier en cache.
+const VERSIONNES = ['assets/css/site.css', 'assets/js/site.js', 'assets/js/theme.js', 'assets/js/doc.js'];
+const empreinte = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
+
 const externe = (u) => /^(https?:|mailto:|tel:|data:|#)/.test(u) || u.startsWith('//');
 const attr = (balise, nom) => (balise.match(new RegExp(`\\s${nom}="([^"]*)"`)) || [])[1];
 
@@ -46,6 +52,10 @@ for (const page of pages) {
     const cible = fichier(page, u);
     if (!cible) continue;
     ok(existsSync(cible), `${nom} : fichier introuvable « ${u} »`);
+    if (existsSync(cible) && VERSIONNES.includes(relative(racine, cible))) {
+      const v = empreinte(cible);
+      ok((u.match(/\?v=([0-9a-f]+)/) || [])[1] === v, `${nom} : « ${u} » n’a pas la version à jour (?v=${v}) : lancez npm run build`);
+    }
     if (existsSync(cible)) {
       if (extname(cible) === '.css') poids.css += statSync(cible).size;
       if (extname(cible) === '.js') poids.js += statSync(cible).size;

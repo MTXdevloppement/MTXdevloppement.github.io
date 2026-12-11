@@ -32,7 +32,9 @@
   l’affiche et la carte du voyage d’Escale), sur leur musique d’origine : aucune illustration.
 - **Version 5.5** (11 décembre 2026) : chaque fiche de réalisation s’ouvre sur son film, lancé sans le son ;
   « Avec le son » le reprend au début avec sa musique, et les captures d’écran sont à un clic. Les cartes disent
-  « Voir le film ». En mouvement réduit, le film attend qu’on le lance.
+  « Voir le film ». Le film se lance aussi sur iPhone (muet, lu dans la page) et en mouvement réduit ; sur téléphone,
+  « Avec le son » et Fermer passent au-dessus du film. Les feuilles de style et scripts portent un `?v=` tiré de leur
+  contenu : une page rechargée ne peut plus se servir d’un ancien script gardé en cache.
 
 ## Version 5 : une page, quatre expertises, de vraies réalisations
 

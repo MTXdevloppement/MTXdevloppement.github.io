@@ -1,6 +1,6 @@
 # Gabarit commun des pages de texte (version 5, décembre 2026) : même en-tête, même menu et même pied de page que
 # l’accueil (index.html, écrit à la main), même feuille de style (assets/css/site.css). Sert à construire.py.
-import os
+import hashlib, os, re
 from urllib.parse import quote
 
 O = 'https://mtx-developpement.fr/'
@@ -19,6 +19,24 @@ LOGO = ('<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id=
         '<stop offset="0" stop-color="#2997ff"/><stop offset=".4" stop-color="#a78bfa"/><stop offset=".75" stop-color="#ff6ec7"/><stop offset="1" stop-color="#ffb86b"/></linearGradient></defs>'
         '<rect x="1" y="1" width="98" height="98" rx="22" fill="#000" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>'
         '<path d="M33 26l34 48M67 26L33 74" fill="none" stroke="url(#g-logo)" stroke-width="16" stroke-linecap="round"/></svg>')
+
+
+# Version des feuilles de style et des scripts : les 8 premiers caractères du SHA-1 de leur contenu, ajoutés en ?v=
+# à chaque lien. Un fichier modifié change donc d’adresse, et les navigateurs (Safari sur iPhone compris) chargent
+# la nouvelle version au lieu de garder l’ancienne en cache. npm run check vérifie que les ?v= sont à jour.
+RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+VERSIONNES = ('assets/css/site.css', 'assets/js/site.js', 'assets/js/theme.js', 'assets/js/doc.js')
+
+
+def version(rel):
+    return hashlib.sha1(open(os.path.join(RACINE, rel), 'rb').read()).hexdigest()[:8]
+
+
+def versionner(html):
+    """Met à jour les ?v= des fichiers de VERSIONNES dans une page écrite à la main (index.html)."""
+    for rel in VERSIONNES:
+        html = re.sub(re.escape(rel) + r'(\?v=[0-9a-f]*)?"', f'{rel}?v={version(rel)}"', html)
+    return html
 
 
 def mailto(objet, corps=''):
@@ -64,9 +82,9 @@ def page(out, title, desc, body, noindex=False, absolu=False):
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{r}site.webmanifest">
-<script src="{r}assets/js/theme.js"></script>
-<link rel="stylesheet" href="{r}assets/css/site.css">
-<script src="{r}assets/js/doc.js" defer></script>
+<script src="{r}assets/js/theme.js?v={version('assets/js/theme.js')}"></script>
+<link rel="stylesheet" href="{r}assets/css/site.css?v={version('assets/css/site.css')}">
+<script src="{r}assets/js/doc.js?v={version('assets/js/doc.js')}" defer></script>
 </head>
 <body class="doc-page">
 <header class="nav" id="nav">

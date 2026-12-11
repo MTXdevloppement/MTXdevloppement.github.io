@@ -30,12 +30,17 @@ en-tête et même pied de page.
 
 ## Modifier le site
 
-- L’accueil : éditer `index.html`, `assets/css/site.css` ou `assets/js/site.js` directement.
+- L’accueil : éditer `index.html`, `assets/css/site.css` ou `assets/js/site.js` directement, puis reconstruire : le
+  générateur met à jour le `?v=` de chaque feuille de style et script dans toutes les pages (8 premiers caractères du
+  SHA-1 du fichier). Un fichier modifié change ainsi d’adresse : dès que la page est rechargée, le navigateur (Safari sur iPhone
+  compris) prend le nouveau au lieu de l’ancien gardé en cache. La page elle-même reste en cache 10 minutes au plus
+  (GitHub Pages).
+  `npm run check` signale tout `?v=` périmé.
 - Le reste : éditer `outils/generateur/pages/<nom>.html` (pages de texte), `outils/generateur/apps.py` (assistance et
   politiques des apps) ou la liste `REDIRECTIONS` de `outils/generateur/construire.py`, puis reconstruire.
 
 ```sh
-python3 outils/generateur/construire.py .   # pages de texte, pages des apps, redirections, plan du site
+python3 outils/generateur/construire.py .   # pages de texte, pages des apps, redirections, plan du site, ?v= (npm run build)
 npm run check                               # liens, ancres, titres, images, plan du site
 python3 outils/verifier.py .
 ```
@@ -82,8 +87,10 @@ l’en-tête passe de l’un à l’autre sans recharger la page.
   Les photos visibles dans les captures (souvenirs d’Escale, photo et fond d’écran de Mue) sont de vraies photos de
   Wikimedia Commons, créditées dans les mentions légales (`outils/generateur/pages/mentions-legales.html`).
 - `assets/video/<app>.mp4` : le film de chaque réalisation. Sa fiche s’ouvre dessus : il se lance sans le son,
-  « Avec le son » le reprend au début avec sa musique, et « Voir les captures d’écran » passe aux captures. En
-  mouvement réduit (`prefers-reduced-motion`), il ne se lance pas tout seul. Films en 720 × 1280 (H.264, son AAC), tirés des vraies interfaces avec des données de démonstration fictives.
+  « Avec le son » le reprend au début avec sa musique, et « Voir les captures d’écran » passe aux captures. Sur
+  iPhone, il se lance grâce aux attributs `muted` et `playsinline` et à `play()` appelé pendant le toucher qui ouvre
+  la fiche ; sur téléphone, « Avec le son » et Fermer sont dans une bande au-dessus du film pour ne pas couvrir ses
+  commandes. Il se lance aussi en mouvement réduit (c’est le contenu demandé, et ses commandes l’arrêtent). Films en 720 × 1280 (H.264, son AAC), tirés des vraies interfaces avec des données de démonstration fictives.
   Pour en ajouter un : `ffmpeg -i source.mp4 -vf scale=720:1280 -c:v libx264 -crf 27 -maxrate 900k -bufsize 1800k
   -c:a aac -b:a 96k -movflags +faststart assets/video/<app>.mp4`, puis `data-film` sur la carte dans `index.html`.
   Sans `data-film`, la fiche s’ouvre sur les captures seules. Les treize réalisations ont chacune leur film.

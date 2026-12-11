@@ -2,14 +2,15 @@
 # - mentions légales, confidentialité et page 404, dont le corps vient de pages/<nom>.html ;
 # - la page d’assistance et la politique de confidentialité de chaque app (données dans apps.py) ;
 # - les pages de redirection des anciennes adresses ;
-# puis le plan du site (plan.py). L’accueil (index.html) est écrit à la main.
+# puis le plan du site (plan.py). L’accueil (index.html) est écrit à la main : seuls les ?v= de ses feuilles de style
+# et scripts sont mis à jour ici (voir version() dans gabarit.py).
 #
 # Usage (depuis la racine du dépôt) : python3 outils/generateur/construire.py .
 # Puis : npm run check
 import os, sys, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from gabarit import page, redirection, ecrire
+from gabarit import page, redirection, ecrire, versionner
 import apps
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(HERE))
@@ -56,4 +57,9 @@ if __name__ == '__main__':
         ecrire(SITE, a['out'], page(a['out'], a['title'], a['desc'], a['body']))
     for out, cible, phrase in REDIRECTIONS:
         ecrire(SITE, out, redirection(out, cible, phrase))
+    accueil = os.path.join(SITE, 'index.html')
+    html = open(accueil, encoding='utf8').read()
+    if versionner(html) != html:
+        open(accueil, 'w', encoding='utf8').write(versionner(html))
+        print('index.html                                       ?v= mis à jour')
     subprocess.run([sys.executable, os.path.join(HERE, 'plan.py'), SITE], check=True)

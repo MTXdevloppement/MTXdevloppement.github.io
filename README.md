@@ -90,7 +90,13 @@ l’en-tête passe de l’un à l’autre sans recharger la page.
   « Avec le son » le reprend au début avec sa musique, et « Voir les captures d’écran » passe aux captures. Sur
   iPhone, il se lance grâce aux attributs `muted` et `playsinline` et à `play()` appelé pendant le toucher qui ouvre
   la fiche ; sur téléphone, « Avec le son » et Fermer sont dans une bande au-dessus du film pour ne pas couvrir ses
-  commandes. Il se lance aussi en mouvement réduit (c’est le contenu demandé, et ses commandes l’arrêtent). Films en 720 × 1280 (H.264, son AAC), tirés des vraies interfaces avec des données de démonstration fictives.
+  commandes. Il se lance aussi en mouvement réduit (c’est le contenu demandé, et ses commandes l’arrêtent).
+  Dans le carrousel, la carte affichée joue aussi son film, muet, à la place de ses captures (fondu dès qu’il
+  tourne), et le carrousel passe à la carte suivante à la fin du film, la pastille se remplissant avec lui. Seul le
+  film de la carte affichée se charge, quand la section est à l’écran ; il s’arrête quand la fiche est ouverte, la
+  section hors de l’écran ou sur Pause. Les captures restent, avec un défilement toutes les 8 s, en mouvement
+  réduit (tant qu’on n’appuie pas sur Lire), en économie de données (`saveData`), si le navigateur refuse la lecture
+  automatique (iPhone en mode économie d’énergie) ou si le film ne se charge pas. Films en 720 × 1280 (H.264, son AAC), tirés des vraies interfaces avec des données de démonstration fictives.
   Pour en ajouter un : `ffmpeg -i source.mp4 -vf scale=720:1280 -c:v libx264 -crf 27 -maxrate 900k -bufsize 1800k
   -c:a aac -b:a 96k -movflags +faststart assets/video/<app>.mp4`, puis `data-film` sur la carte dans `index.html`.
   Sans `data-film`, la fiche s’ouvre sur les captures seules. Les treize réalisations ont chacune leur film.

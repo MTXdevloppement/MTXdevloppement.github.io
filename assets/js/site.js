@@ -669,8 +669,8 @@
   })();
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     RÉALISATIONS — filtres, carrousel, fenêtre de détail ouverte sur le film de
-     présentation, avec toutes les captures d'écran à un clic
+     RÉALISATIONS — filtres, carrousel dont la carte affichée joue son film, fenêtre
+     de détail ouverte sur le film de présentation, avec toutes les captures à un clic
      ═══════════════════════════════════════════════════════════════════════════ */
   const gal = $('#gallery'), allCards = $$('#gallery .proj'), dotsEl = $('#dots'), playBtn = $('#play'), playIc = $('#playIc');
   let vis = allCards.slice(), cur = 0, playing = !reduce, t = 0, last = 0, dots = [], hover = false, dlgOpen = false;
@@ -697,14 +697,60 @@
   };
   setPlay(playing);
   playBtn.addEventListener('click', () => setPlay(!playing));
-  gal.addEventListener('pointerdown', () => setPlay(false));
+  gal.addEventListener('pointerdown', () => { if (!filmOk) setPlay(false); });   // avec les films, on fait défiler sans tout arrêter
   gal.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
   gal.addEventListener('pointerleave', () => { hover = false; });
   let galVisible = false;
   new IntersectionObserver(es => { galVisible = es[0].isIntersecting; }, { threshold: .4 }).observe(gal);
+  /* Film dans la carte : la carte affichée joue son film, sans le son, à la place de ses captures, et le carrousel passe
+     à la suivante à la fin du film (la pastille se remplit avec lui). Seul le film de la carte affichée est chargé, et
+     seulement quand la section est à l'écran. Sur iPhone, Safari lance de lui-même une vidéo muette (muted) lue dans
+     la page (playsinline). Les captures restent, et le carrousel avance toutes les 8 s, en économie de données, si le
+     navigateur refuse la lecture automatique (iPhone en mode économie d'énergie) ou si le film ne se charge pas. En
+     mouvement réduit, rien ne bouge tant qu'on n'appuie pas sur Lire. Pause arrête le film et le défilement. La vidéo
+     est décorative (aria-hidden) : le bouton de la carte ouvre la fiche, avec le film, ses commandes et le son. */
+  let filmOk = !(navigator.connection && navigator.connection.saveData), filmCard = null;
+  const films = new Map();
+  function filmOf(card, make) {
+    if (films.has(card) || !make) return films.get(card) || null;
+    const box = card.querySelector('.shots');
+    let v = null;
+    if (box.dataset.film) {
+      v = document.createElement('video');
+      v.muted = v.defaultMuted = true;
+      Object.assign(v, { playsInline: true, preload: 'auto', disablePictureInPicture: true, disableRemotePlayback: true, tabIndex: -1, className: 'shot-film' });
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.addEventListener('playing', () => box.classList.add('film-on'));
+      v.addEventListener('ended', () => { if (!hover && vis.length > 1) go((cur + 1) % vis.length); });   // sinon il reprend au début
+      v.addEventListener('error', () => { v.broken = true; box.classList.remove('film-on'); });
+      v.src = box.dataset.film;
+      box.appendChild(v);
+    }
+    films.set(card, v); return v;
+  }
+  function syncFilm() {
+    const card = vis[cur];
+    if (filmCard && filmCard !== card) {   // la carte quittée reprend ses captures, son film repartira du début
+      const o = films.get(filmCard); o.pause(); if (o.readyState) o.currentTime = 0;
+      filmCard.querySelector('.shots').classList.remove('film-on'); filmCard = null;
+    }
+    if (!card || !filmOk) return;
+    const want = playing && galVisible && !dlgOpen && !document.hidden;
+    const v = filmOf(card, want);
+    if (!v || v.broken) return;
+    filmCard = card;
+    if (want && v.paused) v.play().catch(e => {
+      if (e.name !== 'NotAllowedError') return;   // lecture automatique refusée : captures et défilement toutes les 8 s
+      filmOk = false; card.querySelector('.shots').classList.remove('film-on');
+    });
+    else if (!want && !v.paused) v.pause();
+  }
   (function tick(now) {
     const dt = last ? now - last : 0; last = now;
-    if (playing && galVisible && !hover && !dlgOpen && !document.hidden) { t += dt / 8000; if (t >= 1) { t = 0; go((cur + 1) % vis.length); } }
+    syncFilm();
+    const v = filmOk && filmCard && films.get(filmCard);
+    if (v && !v.broken) t = v.duration ? v.currentTime / v.duration : 0;
+    else if (playing && galVisible && !hover && !dlgOpen && !document.hidden) { t += dt / 8000; if (t >= 1) { t = 0; go((cur + 1) % vis.length); } }
     if (dots[cur]) dots[cur].style.setProperty('--p', t);
     requestAnimationFrame(tick);
   })(0);

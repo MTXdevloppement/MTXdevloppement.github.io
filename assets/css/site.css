@@ -751,6 +751,12 @@ button.u-reset,.u-reset{appearance:none;border:0;background:none;padding:0;margi
 .shots-p .shot+.shot{margin-top:8%}
 .shots-m{justify-content:flex-start;margin-right:calc(-1*clamp(24px,3.4vw,48px))}   /* la fenêtre déborde à droite de la tuile, à une taille lisible */
 .shots-m .shot{width:150%;max-width:none;height:auto;background:none;border-radius:12px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+/* film de la carte affichée : posé sur les captures, il les remplace en fondu dès qu'il tourne */
+.shot-film{position:absolute;inset:0;margin:auto;width:auto;height:100%;max-width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:clamp(14px,2.2vw,30px);box-shadow:0 0 0 1px rgba(var(--on),.14);opacity:0;transition:opacity .45s;pointer-events:none}
+.shots-m .shot-film{right:clamp(24px,3.4vw,48px)}   /* centré dans la colonne, pas dans le débord des fenêtres Mac */
+.shots .shot{transition:opacity .45s}
+.shots.film-on .shot{opacity:0}
+.shots.film-on .shot-film{opacity:1}
 .card-open{position:absolute;inset:0;z-index:2;width:100%;border:0;background:none;cursor:pointer;border-radius:inherit}
 .card-open:focus-visible{outline:2px solid var(--link);outline-offset:-4px}
 .real-note{max-width:760px;margin:22px auto 0;text-align:center;color:var(--dim);font-size:13px;padding-inline:var(--g)}
@@ -994,6 +1000,7 @@ button.ap-it:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 /* réalisations : les captures gardent leurs couleurs, ce sont des objets */
 [data-theme="light"] .shots-p .shot,[data-theme="light"] .dlg-strip .shot-p{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 18px 40px -20px rgba(0,0,0,.35)}
 [data-theme="light"] .shots-m .shot{filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
+[data-theme="light"] .shot-film{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 18px 40px -20px rgba(0,0,0,.35)}
 [data-theme="light"] .dlg{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 50px 120px -20px rgba(0,0,0,.35)}
 [data-theme="light"] .dlg::backdrop{background:rgba(245,245,247,.6)}
 

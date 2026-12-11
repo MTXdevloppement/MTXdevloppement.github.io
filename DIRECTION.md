@@ -30,6 +30,9 @@
   légales). Escale : simulateur iOS, photos ajoutées aux souvenirs des voyages d’exemple. Mue : rendu hors écran de
   l’app avec une vraie photo et un vrai fond d’écran. Leurs films sont refaits avec ces seules captures (et
   l’affiche et la carte du voyage d’Escale), sur leur musique d’origine : aucune illustration.
+- **Version 5.5** (11 décembre 2026) : chaque fiche de réalisation s’ouvre sur son film, lancé sans le son ;
+  « Avec le son » le reprend au début avec sa musique, et les captures d’écran sont à un clic. Les cartes disent
+  « Voir le film ». En mouvement réduit, le film attend qu’on le lance.
 
 ## Version 5 : une page, quatre expertises, de vraies réalisations
 
@@ -45,15 +48,16 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
   douze questions fréquentes, reprises à l’identique dans le JSON-LD FAQPage.
 - **Réalisations** : treize apps et outils du studio (Kompagnion, Triade, GoRun, Space, Sténo, MTX Viewer, Escale,
   Tirelire, Mue, Volta, Knowledge AI, Startup3D, Gestion), chacun montré par ses vraies captures d’écran (version 5.3),
-  avec son film en complément, filtrables par support. Un lien direct par réalisation (`/#p-<app>`) ouvre sa fiche.
+  et par son film, sur lequel s’ouvre sa fiche (version 5.5), filtrables par support. Un lien direct par
+  réalisation (`/#p-<app>`) ouvre sa fiche.
 - **Images** : plus de rendus générés. Les exemples utilisent des photos libres de droits, créditées dans les
   mentions légales ; les commerces montrés restent fictifs.
 - **Couleur** : fond noir, tuiles `#161617`, texte `#f5f5f7`, gris `#86868b`, bleu d’action `#0071e3`, et un dégradé
   bleu, violet, rose, orange réservé aux mots clés et au logo (le X du studio, sur carré noir).
 - **Typographie** : les polices du système (SF Pro sur les appareils Apple), titres très serrés (`letter-spacing`
   négatif), corps en 17 px. Aucune police téléchargée.
-- **Mouvement** : apparitions au défilement, maquettes qui réagissent au toucher, films des réalisations ouverts à la
-  demande depuis leur fiche, avec le son ; `prefers-reduced-motion` coupe le non-essentiel.
+- **Mouvement** : apparitions au défilement, maquettes qui réagissent au toucher, films des réalisations lancés sans
+  le son à l’ouverture de leur fiche (« Avec le son » pour la musique) ; `prefers-reduced-motion` coupe le non-essentiel.
 - **Pages de texte** (mentions légales, confidentialité, 404, assistance et confidentialité des apps) : même en-tête,
   même menu et même pied de page que l’accueil, texte sur une colonne de 760 px, informations en tuiles sombres.
 - Fichiers : `index.html`, `assets/css/site.css`, `assets/js/site.js`, `assets/js/doc.js` (menu des pages de texte),

@@ -669,8 +669,8 @@
   })();
 
   /* ═══════════════════════════════════════════════════════════════════════════
-     RÉALISATIONS — filtres, carrousel, fenêtre de détail avec toutes les captures
-     d'écran et le film de présentation sur demande
+     RÉALISATIONS — filtres, carrousel, fenêtre de détail ouverte sur le film de
+     présentation, avec toutes les captures d'écran à un clic
      ═══════════════════════════════════════════════════════════════════════════ */
   const gal = $('#gallery'), allCards = $$('#gallery .proj'), dotsEl = $('#dots'), playBtn = $('#play'), playIc = $('#playIc');
   let vis = allCards.slice(), cur = 0, playing = !reduce, t = 0, last = 0, dots = [], hover = false, dlgOpen = false;
@@ -719,13 +719,14 @@
     gal.scrollTo({ left: 0 }); t = 0; buildDots();
   }));
 
-  /* Fenêtre de détail : toutes les captures de l'app, et son film sur demande */
+  /* Fenêtre de détail : le film de l'app d'abord, puis toutes ses captures à un clic */
   const dlg = $('#dlg'), dlgMedia = $('#dlgMedia'), dlgTxt = $('#dlgTxt');
   let lastFocus = null;
+  const de = n => (/^[aeiouyhéèêàâîôû]/i.test(n) ? 'd’' : 'de ') + n;   // « d’Escale », « de GoRun »
   function stripOf(card) {
     const box = card.querySelector('.shots'), key = card.dataset.key, name = card.querySelector('.proj-id b').textContent;
     const strip = document.createElement('div'); strip.className = 'dlg-strip';
-    strip.setAttribute('aria-label', `Captures d’écran de ${name}`); strip.tabIndex = 0;
+    strip.setAttribute('aria-label', `Captures d’écran ${de(name)}`); strip.tabIndex = 0;
     box.dataset.shots.split(';').forEach((it, i) => {
       const [k, alt] = it.split('|');
       const fig = document.createElement('figure');
@@ -737,34 +738,46 @@
     });
     return strip;
   }
-  function showFilm(card, btn) {
-    const box = card.querySelector('.shots');
+  /* La fiche s'ouvre sur le film, lancé sans le son (seule lecture automatique que les navigateurs acceptent toujours) ;
+     « Avec le son » le reprend au début avec sa musique. En mouvement réduit, rien ne se lance tout seul. */
+  const NOTE_FILM = 'Film de présentation tiré de l’app, avec des données de démonstration fictives.';
+  const NOTE_SHOTS = 'Captures d’écran de l’app, avec des données de démonstration fictives. Faites défiler pour voir les autres écrans.';
+  function showFilm(card, btn, note) {
+    const box = card.querySelector('.shots'), name = card.querySelector('.proj-id b').textContent;
     const v = document.createElement('video');
-    Object.assign(v, { src: box.dataset.film, controls: true, playsInline: true, preload: 'auto' });
-    v.setAttribute('aria-label', 'Film de présentation');
-    dlgMedia.replaceChildren(v);
-    const pl = v.play(); if (pl) pl.catch(() => { v.muted = true; v.play().catch(() => {}); });
-    btn.textContent = 'Revoir les captures d’écran';
-    btn.onclick = () => { v.pause(); dlgMedia.replaceChildren(stripOf(card)); filmBtn(card, btn); };
+    v.muted = v.defaultMuted = true;
+    Object.assign(v, { src: box.dataset.film + (reduce ? '#t=0.1' : ''), controls: true, playsInline: true, preload: 'auto' });
+    v.setAttribute('playsinline', '');
+    v.setAttribute('aria-label', `Film de présentation ${de(name)}`);
+    const son = document.createElement('button'); son.type = 'button'; son.className = 'dlg-son';
+    son.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg>Avec le son';
+    son.addEventListener('click', () => { v.currentTime = 0; v.muted = false; v.play().catch(() => {}); son.hidden = true; });
+    v.addEventListener('volumechange', () => { if (!v.muted) son.hidden = true; });
+    dlgMedia.replaceChildren(v, son);
+    if (!reduce) v.play().catch(() => {});
+    note.textContent = NOTE_FILM;
+    const n = box.dataset.shots.split(';').length;
+    btn.textContent = `Voir les captures d’écran (${n})`;
+    btn.onclick = () => { v.pause(); dlgMedia.replaceChildren(stripOf(card)); note.textContent = NOTE_SHOTS; filmBtn(card, btn, note); };
   }
-  function filmBtn(card, btn) {
+  function filmBtn(card, btn, note) {
     const dur = card.querySelector('.shots').dataset.filmDur;
-    btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg>Voir le film de présentation (${dur})`;
-    btn.onclick = () => showFilm(card, btn);
+    btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg>Revoir le film de présentation (${dur})`;
+    btn.onclick = () => showFilm(card, btn, note);
   }
   function openProj(card) {
     lastFocus = document.activeElement;
-    dlgMedia.replaceChildren(stripOf(card));
     const id = card.querySelector('.proj-id').cloneNode(true);
     const h = document.createElement('h3'); h.id = 'dlgTitle'; h.textContent = card.querySelector('h3').textContent;
     const p = document.createElement('p'); p.textContent = card.querySelector('.proj-txt>p').textContent;
     const facts = card.querySelector('.proj-facts').cloneNode(true);
     const note = document.createElement('p'); note.className = 'dlg-small';
-    note.textContent = 'Captures d’écran de l’app, avec des données de démonstration fictives. Faites défiler pour voir les autres écrans.';
-    // Le film n'est proposé que si la carte en a un (data-film).
+    // Avec un film (data-film), la fiche s'ouvre dessus et les captures sont à un clic ; sinon, les captures seules.
     let film = '';
     if (card.querySelector('.shots').dataset.film) {
-      film = document.createElement('button'); film.type = 'button'; film.className = 'dlg-film'; filmBtn(card, film);
+      film = document.createElement('button'); film.type = 'button'; film.className = 'dlg-film';
+    } else {
+      dlgMedia.replaceChildren(stripOf(card)); note.textContent = NOTE_SHOTS;
     }
     const need = card.dataset.need || 'c-app';   // le besoin coché dans le formulaire : IA pour les outils d’IA
     const cta = document.createElement('a'); cta.href = '#contact'; cta.className = 'btn btn-blue'; cta.dataset.need = need; cta.textContent = 'Un projet comme celui-ci ?';
@@ -772,6 +785,7 @@
     dlgTxt.replaceChildren(id, h, p, facts, note, film, cta);
     dlgOpen = true; document.body.classList.add('dlg-open');
     dlg.showModal();
+    if (film) showFilm(card, film, note);
     dlg.querySelector('.dlg-in').scrollTop = 0;
     $('#dlgClose').focus({ preventScroll: true });
   }

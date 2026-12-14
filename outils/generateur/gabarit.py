@@ -6,6 +6,7 @@ from urllib.parse import quote
 O = 'https://mtx-developpement.fr/'
 EMAIL = 'mtxstudio@proton.me'
 MARQUE = 'MTX Studio'
+INSTAGRAM = 'https://www.instagram.com/mtxsutdiodev/'   # identifiant réel du compte (« sutdio », tel qu’il existe sur Instagram)
 
 # Bascule du thème clair / sombre (v5.1) : même bouton que dans index.html, piloté par assets/js/theme.js.
 TOGGLE = ('<button class="theme-tg" type="button" data-theme-toggle aria-label="Passer au thème clair" title="Passer au thème clair"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="tg-m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="tg-cut" cx="15.5" cy="8.5" r="7" fill="#000"/></mask><g mask="url(#tg-m)"><circle class="tg-core" cx="12" cy="12" r="5" fill="currentColor"/></g><path class="tg-rays" d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42M5.28 18.72l1.42-1.42M17.3 6.7l1.42-1.42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>')
@@ -129,7 +130,7 @@ def page(out, title, desc, body, noindex=False, absolu=False, head=''):
       <div><h2>Services</h2><a href="{r}sites-internet/">Sites web</a><a href="{r}fidelite/">Fidélité</a><a href="{r}applications/">Applications</a><a href="{r}intelligence-artificielle/">Solutions IA</a></div>
       <div><h2>Studio</h2><a href="{h}#realisations">Réalisations</a><a href="{h}#methode">Méthode</a><a href="{h}#studio">Le studio</a><a href="{r}assistance/">Assistance des apps</a></div>
       <div><h2>Pour vous</h2><a href="{h}#formules">Professionnels</a><a href="{h}#formules">Particuliers</a></div>
-      <div><h2>Contact</h2><a href="{h}#contact">Démarrer un projet</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+      <div><h2>Contact</h2><a href="{h}#contact">Démarrer un projet</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{INSTAGRAM}" rel="me noopener">Instagram</a></div>
     </div>
     <div class="fbot"><span>© 2026 {MARQUE} · mtx-developpement.fr</span><span><a href="{r}mentions-legales.html">Mentions légales</a> · <a href="{r}confidentialite.html">Confidentialité</a></span></div>
   </div>

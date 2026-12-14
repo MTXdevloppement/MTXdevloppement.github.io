@@ -1,0 +1,7 @@
+# Anciennes adresses du site (sans barre finale) vers les nouvelles (Netlify / Cloudflare Pages)
+/mentions-legales       /mentions-legales/       301
+/mentions-legales.html  /mentions-legales/       301
+/cgv                    /cgv/                    301
+/cgv.html               /cgv/                    301
+/confidentialite        /confidentialite/        301
+/confidentialite.html   /confidentialite/        301

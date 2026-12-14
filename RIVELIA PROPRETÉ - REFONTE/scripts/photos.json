@@ -1,0 +1,151 @@
+{
+  "_note": "Photos Unsplash (licence Unsplash : usage commercial gratuit, sans attribution obligatoire). id = identifiant de l'image sur images.unsplash.com/photo-<id>. crop = [gauche, haut, droite, bas] en fractions.",
+  "photos": [
+    {
+      "name": "geste",
+      "id": "1603712725038-e9334ae8f39f",
+      "widths": [
+        640,
+        1024,
+        1600,
+        2200
+      ],
+      "grade": 0.6,
+      "alt": "Silhouette d'un agent d'entretien passant la serpillière devant une grande baie vitrée, à contre-jour",
+      "focus": "52% 60%"
+    },
+    {
+      "name": "nice-reflet",
+      "id": "1491166617655-0723a0999cfc",
+      "widths": [
+        640,
+        1024,
+        1600,
+        2200
+      ],
+      "alt": "Nice : façades colorées et palmiers se reflétant dans le miroir d'eau de la Promenade du Paillon",
+      "focus": "50% 55%"
+    },
+    {
+      "name": "bureaux",
+      "id": "1462826303086-329426d1aef5",
+      "widths": [
+        640,
+        1024,
+        1600,
+        2200
+      ],
+      "alt": "Grande salle de réunion lumineuse bordée de baies vitrées, sol et mobilier impeccables",
+      "focus": "55% 50%"
+    },
+    {
+      "name": "bureaux-verre",
+      "id": "1497366754035-f200968a6e72",
+      "alt": "Couloir de bureaux aux cloisons vitrées et au sol clair",
+      "focus": "50% 50%"
+    },
+    {
+      "name": "copro",
+      "id": "1606744837616-56c9a5c6a6eb",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "alt": "Hall d'entrée minimaliste aux murs clairs, escalier de pierre et lumière naturelle",
+      "focus": "50% 60%"
+    },
+    {
+      "name": "circulations",
+      "id": "1580256081112-e49377338b7f",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "alt": "Long couloir d'immeuble avec chariot de nettoyage et aspirateur prêts à intervenir",
+      "focus": "50% 55%"
+    },
+    {
+      "name": "location",
+      "id": "1600566753151-384129cf4e3e",
+      "widths": [
+        640,
+        1024,
+        1600,
+        2200
+      ],
+      "alt": "Séjour d'une location de vacances ouvert sur une terrasse et une piscine, coussins remis en place",
+      "focus": "60% 55%"
+    },
+    {
+      "name": "salle-de-bain",
+      "id": "1600607688066-890987f18a86",
+      "alt": "Salle de bain en marbre clair, vasque et miroir étincelants",
+      "focus": "50% 50%"
+    },
+    {
+      "name": "commerce",
+      "id": "1528698827591-e19ccd7bc23d",
+      "widths": [
+        640,
+        1024,
+        1600,
+        2200
+      ],
+      "alt": "Devanture de boutique aux grandes vitrines et luminaires colorés, sur un trottoir pavé",
+      "focus": "50% 45%"
+    },
+    {
+      "name": "remise",
+      "id": "1513694203232-719a280e022f",
+      "alt": "Pièce claire et dépouillée, sol et murs nets, prête pour une nouvelle occupation",
+      "focus": "50% 50%"
+    },
+    {
+      "name": "vitres",
+      "id": "1600573472550-8090b5e0745e",
+      "widths": [
+        640,
+        1024,
+        1600,
+        2200
+      ],
+      "alt": "Séjour aux grandes surfaces vitrées donnant sur une piscine, escalier de verre et lumière du jour",
+      "focus": "50% 50%"
+    },
+    {
+      "name": "detail",
+      "id": "1585421514284-efb74c2b69ba",
+      "crop": [
+        0.0,
+        0.2,
+        0.42,
+        1.0
+      ],
+      "widths": [
+        640,
+        1024
+      ],
+      "alt": "Main gantée essuyant une surface claire avec un chiffon",
+      "focus": "45% 55%"
+    },
+    {
+      "name": "lumiere",
+      "id": "1618221195710-dd6b41faaea6",
+      "alt": "Intérieur chaleureux baigné de lumière par un long bandeau de fenêtres",
+      "focus": "50% 50%"
+    },
+    {
+      "name": "architecture",
+      "id": "1523217582562-09d0def993a6",
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "alt": "Architecture méditerranéenne blanche sous un ciel bleu",
+      "focus": "50% 50%"
+    }
+  ]
+}

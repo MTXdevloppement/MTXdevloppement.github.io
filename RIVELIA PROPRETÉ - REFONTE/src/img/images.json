@@ -1,0 +1,161 @@
+{
+  "geste": {
+    "w": 2600,
+    "h": 1733,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2200
+    ],
+    "alt": "Silhouette d'un agent d'entretien passant la serpillière devant une grande baie vitrée, à contre-jour",
+    "focus": "52% 60%"
+  },
+  "nice-reflet": {
+    "w": 2600,
+    "h": 1733,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2200
+    ],
+    "alt": "Nice : façades colorées et palmiers se reflétant dans le miroir d'eau de la Promenade du Paillon",
+    "focus": "50% 55%"
+  },
+  "bureaux": {
+    "w": 2600,
+    "h": 1733,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2200
+    ],
+    "alt": "Grande salle de réunion lumineuse bordée de baies vitrées, sol et mobilier impeccables",
+    "focus": "55% 50%"
+  },
+  "bureaux-verre": {
+    "w": 2600,
+    "h": 1736,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "alt": "Couloir de bureaux aux cloisons vitrées et au sol clair",
+    "focus": "50% 50%"
+  },
+  "copro": {
+    "w": 2600,
+    "h": 3467,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "alt": "Hall d'entrée minimaliste aux murs clairs, escalier de pierre et lumière naturelle",
+    "focus": "50% 60%"
+  },
+  "circulations": {
+    "w": 2600,
+    "h": 3900,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "alt": "Long couloir d'immeuble avec chariot de nettoyage et aspirateur prêts à intervenir",
+    "focus": "50% 55%"
+  },
+  "location": {
+    "w": 2600,
+    "h": 1733,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2200
+    ],
+    "alt": "Séjour d'une location de vacances ouvert sur une terrasse et une piscine, coussins remis en place",
+    "focus": "60% 55%"
+  },
+  "salle-de-bain": {
+    "w": 2600,
+    "h": 1733,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "alt": "Salle de bain en marbre clair, vasque et miroir étincelants",
+    "focus": "50% 50%"
+  },
+  "commerce": {
+    "w": 2600,
+    "h": 1722,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2200
+    ],
+    "alt": "Devanture de boutique aux grandes vitrines et luminaires colorés, sur un trottoir pavé",
+    "focus": "50% 45%"
+  },
+  "remise": {
+    "w": 2600,
+    "h": 1736,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "alt": "Pièce claire et dépouillée, sol et murs nets, prête pour une nouvelle occupation",
+    "focus": "50% 50%"
+  },
+  "vitres": {
+    "w": 2600,
+    "h": 1733,
+    "widths": [
+      640,
+      1024,
+      1600,
+      2200
+    ],
+    "alt": "Séjour aux grandes surfaces vitrées donnant sur une piscine, escalier de verre et lumière du jour",
+    "focus": "50% 50%"
+  },
+  "detail": {
+    "w": 1092,
+    "h": 1387,
+    "widths": [
+      640,
+      1024
+    ],
+    "alt": "Main gantée essuyant une surface claire avec un chiffon",
+    "focus": "45% 55%"
+  },
+  "lumiere": {
+    "w": 2600,
+    "h": 1371,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "alt": "Intérieur chaleureux baigné de lumière par un long bandeau de fenêtres",
+    "focus": "50% 50%"
+  },
+  "architecture": {
+    "w": 2600,
+    "h": 2600,
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "alt": "Architecture méditerranéenne blanche sous un ciel bleu",
+    "focus": "50% 50%"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "RIVELIA PROPRETÉ",
+  "short_name": "Rivelia",
+  "description": "Nettoyage et entretien à Nice, Menton et Beausoleil.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F3EFE7",
+  "theme_color": "#15362B",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }, { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }]
+}

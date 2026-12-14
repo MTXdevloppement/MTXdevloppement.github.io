@@ -308,6 +308,11 @@ function heroIntro() {
 
 /** Apparitions génériques au défilement. */
 function reveals() {
+  // Mot mis en valeur : le trait laiton se trace (transition CSS) quand le titre entre à l'écran.
+  ScrollTrigger.batch(':is(.display, .h2, .h3, .manifesto__text, .ftr__slogan) em', {
+    start: 'top 86%', once: true,
+    onEnter: (els) => els.forEach((el, i) => setTimeout(() => el.classList.add('is-drawn'), i * 120)),
+  });
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 88%',
     once: true,
@@ -527,31 +532,44 @@ function method() {
 /** Carte : le trait de côte se dessine, puis les liaisons depuis Saint-André-de-la-Roche. */
 function maps() {
   $$('[data-map]').forEach((map) => {
-    const coast = $('.map__coast', map);
+    const frame = $('.map__frame', map);
     const rays = $$('.map__ray', map);
-    const places = $$('.map__place', map);
-    gsap.set([coast, ...rays], { strokeDasharray: 1, strokeDashoffset: 1 });
-    gsap.set(places, { opacity: 0, scale: 0.4, transformOrigin: 'center', transformBox: 'fill-box' });
-    gsap.timeline({ scrollTrigger: { trigger: map, start: 'top 78%', once: true } })
-      .to(coast, { strokeDashoffset: 0, duration: 2.4, ease: 'power2.inOut' })
-      .to(places, { opacity: 1, scale: 1, duration: 0.9, stagger: 0.12, ease: 'back.out(2)' }, 0.9)
-      .to(rays, { strokeDashoffset: 0, duration: 1.2, stagger: 0.12, ease: 'power2.inOut', onComplete() { gsap.set(this.targets(), { strokeDasharray: '.006 .01', strokeDashoffset: 0 }); } }, 1.4);
+    const fills = $$('.map__commune--served, .map__commune--base, .map__monaco', map);
+    const dots = $$('.map__pin circle:not(.map__pulse)', map);
+    const labels = $$('.map__lbl', map);
+    rays.forEach((r) => { const l = r.getTotalLength(); gsap.set(r, { strokeDasharray: `${l} ${l}`, strokeDashoffset: l }); });
+    gsap.timeline({ scrollTrigger: { trigger: map, start: 'top 80%', once: true } })
+      // « Le geste » : la carte se découvre comme une vitre qu'on essuie, de gauche à droite.
+      .fromTo(frame, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: GESTE, clearProps: 'clipPath' })
+      .from(fills, { opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power2.out' }, 0.9)
+      .to(rays, { strokeDashoffset: 0, duration: 1.1, stagger: 0.1, ease: 'power2.inOut', onComplete() { gsap.set(this.targets(), { clearProps: 'strokeDasharray,strokeDashoffset' }); } }, 1.2)
+      .from(dots, { scale: 0, transformOrigin: 'center', transformBox: 'fill-box', duration: 0.8, stagger: 0.05, ease: 'back.out(2.2)' }, 1.3)
+      .from(labels, { opacity: 0, duration: 0.8, stagger: 0.03, ease: 'power2.out' }, 1.5);
   });
 }
 
-/** Bandeau défilant : vitesse liée à la vitesse de défilement, en pause hors écran. */
-function marquees() {
-  $$('[data-marquee]').forEach((m) => {
-    const track = $('.marquee__track', m);
-    const tween = gsap.to(track, { xPercent: -50, duration: 46, ease: 'none', repeat: -1 });
-    ScrollTrigger.create({
-      trigger: m, start: 'top bottom', end: 'bottom top',
-      onToggle: (self) => (self.isActive ? tween.play() : tween.pause()),
-      onUpdate: (self) => {
-        const v = Math.min(Math.abs(self.getVelocity()) / 260, 5);
-        gsap.to(tween, { timeScale: 1 + v, duration: 0.25, overwrite: true, onComplete: () => gsap.to(tween, { timeScale: 1, duration: 1.4, ease: 'power2.out' }) });
-      },
-    });
+/** Survol d'une zone (liste ou carte) : la commune, son arc et son repère s'allument ensemble. */
+function mapLinks() {
+  const maps = $$('[data-map]');
+  if (!maps.length) return;
+  let current = '';
+  const light = (key) => {
+    if (key === current) return;
+    current = key;
+    $$('[data-zone].is-on').forEach((el) => el.classList.remove('is-on'));
+    maps.forEach((m) => m.classList.toggle('is-hl', !!key));
+    if (key) $$(`[data-zone="${key}"]`).forEach((el) => el.classList.add('is-on'));
+  };
+  const keyOf = (e) => (e.target.closest && e.target.closest('[data-zone]')?.dataset.zone) || '';
+  $$('[data-zone]').filter((el) => !el.closest('[data-map]')).forEach((el) => {
+    el.addEventListener('pointerenter', () => light(el.dataset.zone));
+    el.addEventListener('pointerleave', () => light(''));
+    el.addEventListener('focusin', () => light(el.dataset.zone));
+    el.addEventListener('focusout', () => light(''));
+  });
+  maps.forEach((m) => {
+    m.addEventListener('pointerover', (e) => light(keyOf(e)));
+    m.addEventListener('pointerleave', () => light(''));
   });
 }
 
@@ -625,6 +643,7 @@ function start() {
   faq();
   forms();
   mobileBar();
+  mapLinks();
   if (!gsap || !ScrollTrigger) { root.classList.add('motion-fallback'); return; }
   gsap.registerPlugin(ScrollTrigger, ...(SplitText ? [SplitText] : []));
   root.classList.add('motion-ready');
@@ -642,7 +661,6 @@ function start() {
   glass();
   method();
   maps();
-  marquees();
   footerWord();
   ctaGlow();
   cursor();

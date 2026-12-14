@@ -18,8 +18,8 @@ Elles sont copiées depuis `node_modules/` dans `dist/assets/vendor/` lors de la
 
 | Police | Licence | Source | Fichiers servis |
 | --- | --- | --- | --- |
-| [Instrument Serif](https://github.com/Instrument/instrument-serif) (romain et italique) | SIL Open Font License 1.1 | Paquet `@fontsource/instrument-serif` 5.3.1 | 2 fichiers WOFF2, sous-ensemble latin |
-| [Inter Tight](https://github.com/rsms/inter) (variable) | SIL Open Font License 1.1 | Paquet `@fontsource-variable/inter-tight` 5.3.1 | 1 fichier WOFF2 variable, sous-ensemble latin |
+| [Funnel Display](https://github.com/Dicotype/Funnel) (variable, 300–800) | SIL Open Font License 1.1 | Paquet `@fontsource-variable/funnel-display` 5.3.1 | 1 fichier WOFF2 variable, sous-ensemble latin |
+| [Funnel Sans](https://github.com/Dicotype/Funnel) (variable, 300–800) | SIL Open Font License 1.1 | Paquet `@fontsource-variable/funnel-sans` 5.3.1 | 1 fichier WOFF2 variable, sous-ensemble latin |
 
 La licence OFL autorise l'usage commercial et l'intégration dans un site ; elle interdit seulement la
 revente des polices seules. Textes complets : `node_modules/@fontsource*/*/LICENSE`.
@@ -67,13 +67,27 @@ Repris tels quels : coordonnées, zones, descriptions des six services, les troi
 méthode, mentions légales, CGV et politique de confidentialité. Les textes nouveaux reformulent ces
 informations sans rien ajouter de factuel (aucun avis, chiffre, ancienneté, certification, garantie ou prix).
 
-## Carte de la côte
+## Carte des zones
 
-Dessinée pour ce projet en SVG : le trait de côte et les communes sont placés à partir de leurs
-coordonnées géographiques réelles (latitude/longitude) par une projection simple. Elle est indiquée
-comme « représentation schématique » : ce n'est pas une carte de précision.
+Fond de carte construit pour ce projet à partir des données **OpenStreetMap**, distribuées par
+l'**Overture Maps Foundation** (version `2026-11-18.0`, thèmes *divisions* et *base* : limites de
+communes, bathymétrie, cours d'eau). Licence : [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/),
+qui autorise l'usage commercial **à condition de créditer la source** : la mention « © contributeurs
+OpenStreetMap, via Overture Maps Foundation » figure sous chaque carte et ne doit pas être retirée.
+
+Fabrication (hors site, à relancer seulement pour modifier l'emprise) :
+
+1. `python3 scripts/map_fetch.py` télécharge les données publiques d'Overture (Amazon S3, accès
+   anonyme) dans `assets-src/map/` (ignoré par git). Prérequis : `pip install pyarrow shapely`.
+2. `python3 scripts/map_build.py` projette, simplifie (~20 m) et écrit `src/pages/map-data.mjs`
+   (chemins SVG, ~50 Ko non compressés). Le site lui-même n'embarque aucune bibliothèque de carte
+   et ne contacte aucun serveur de tuiles.
+
+Seules Nice, Menton et Beausoleil sont teintées comme zones d'intervention, Saint-André-de-la-Roche
+comme base, Monaco hachuré « sur confirmation préalable » : les « alentours » de Nice ne sont pas
+délimités, faute d'information fournie.
 
 ## Outils de développement (non livrés avec le site)
 
-Node.js (construction), Python 3 + Pillow (encodage des images), Playwright / Chromium (tests,
-captures, image de partage), ffmpeg (vidéo de démonstration).
+Node.js (construction), Python 3 + Pillow (encodage des images), Python 3 + pyarrow + shapely
+(données de la carte), Playwright / Chromium (tests, captures, image de partage), ffmpeg (vidéo de démonstration).

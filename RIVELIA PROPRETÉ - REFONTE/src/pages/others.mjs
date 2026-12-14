@@ -1,6 +1,6 @@
 import { site, services, commonFaq } from '../site.mjs';
 import { page, picture, wipe, btn, arrow, arrowUp, ctaBand, esc, em, breadcrumb, breadcrumbLd, quoteForm, businessLd, imageUrl } from '../layout.mjs';
-import { coastMap, methodCompact, faq, clarity, marquee } from './parts.mjs';
+import { coastMap, zoneKey, methodCompact, faq, clarity } from './parts.mjs';
 
 const simpleHero = ({ crumbs, label, lines, lead }) => `
 <section class="phero" data-page-hero>
@@ -50,7 +50,7 @@ export function zonesPage() {
     Monaco: 'Une intervention à Monaco est possible sous réserve de confirmation préalable : parlez-nous de votre adresse et de votre besoin, nous vous répondons sur sa faisabilité.',
   };
   const zones = site.zones.map((z, i) => `
-  <article class="zone" data-reveal>
+  <article class="zone" data-reveal data-zone="${zoneKey(z)}">
     <p class="zone__n">0${i + 1}</p>
     <h2 class="zone__name">${z.name}${z.star ? '<sup>*</sup>' : ''}</h2>
     ${z.note ? `<p class="zone__note label">${z.note}</p>` : ''}
@@ -143,7 +143,7 @@ export function mentionsPage() {
 <h2>Photographies</h2>
 <p>Les photographies du site sont des visuels d’illustration issus de la banque d’images Unsplash, utilisés selon la licence Unsplash. Elles ne représentent pas des interventions réalisées par ${site.name}.</p>
 <h2>Polices et bibliothèques</h2>
-<p>Polices Instrument Serif et Inter Tight (licence SIL Open Font License), hébergées sur ce site. Animations réalisées avec GSAP (licence standard sans frais de GreenSock) et Lenis (licence MIT).</p>`,
+<p>Polices Funnel Display et Funnel Sans (licence SIL Open Font License), hébergées sur ce site. Animations réalisées avec GSAP (licence standard sans frais de GreenSock) et Lenis (licence MIT). Fond de carte des zones d’intervention : © contributeurs <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> (licence ODbL), via Overture Maps Foundation.</p>`,
   });
 }
 

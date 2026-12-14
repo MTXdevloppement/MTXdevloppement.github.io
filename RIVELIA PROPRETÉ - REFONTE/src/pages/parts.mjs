@@ -1,55 +1,92 @@
 // Sections réutilisées par plusieurs pages (avec des mises en page différentes selon la page).
 import { site, services } from '../site.mjs';
 import { esc, em, picture, wipe, arrow, btn } from '../layout.mjs';
+import { MAP } from './map-data.mjs';
 
-// ---------- Carte schématique de la côte (projection équirectangulaire de vraies coordonnées) ----------
-const LON0 = 7.18, LAT0 = 43.80, K = 3846, COS = Math.cos((43.72 * Math.PI) / 180);
-const pt = (lon, lat) => [Math.round((lon - LON0) * K * COS * 10) / 10, Math.round((LAT0 - lat) * K * 10) / 10];
-// Trait de côte simplifié, de l'embouchure du Var à la frontière italienne.
-const COAST = [
-  [7.196, 43.652], [7.215, 43.668], [7.238, 43.684], [7.262, 43.694], [7.281, 43.695], [7.293, 43.690],
-  [7.303, 43.693], [7.309, 43.703], [7.318, 43.696], [7.322, 43.684], [7.331, 43.674], [7.341, 43.683],
-  [7.336, 43.697], [7.333, 43.706], [7.347, 43.711], [7.362, 43.718], [7.381, 43.722], [7.398, 43.721],
-  [7.414, 43.727], [7.423, 43.734], [7.433, 43.741], [7.445, 43.748], [7.462, 43.757], [7.477, 43.754],
-  [7.487, 43.750], [7.491, 43.762], [7.501, 43.774], [7.515, 43.782], [7.531, 43.787],
-];
-function smoothPath(points) {
-  const p = points.map(([lo, la]) => pt(lo, la));
-  let d = `M${p[0][0]} ${p[0][1]}`;
-  for (let i = 1; i < p.length - 1; i++) {
-    const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2;
-    d += ` Q${p[i][0]} ${p[i][1]} ${mx.toFixed(1)} ${my.toFixed(1)}`;
-  }
-  const last = p[p.length - 1];
-  return `${d} L${last[0]} ${last[1]}`;
-}
-const PLACES = [
-  { name: 'Saint-André-de-la-Roche', lon: 7.2889, lat: 43.7333, base: true, dx: -10, dy: -22, anchor: 'end' },
-  { name: 'Nice', lon: 7.262, lat: 43.703, dx: -14, dy: 6, anchor: 'end' },
-  { name: 'Beausoleil', lon: 7.4231, lat: 43.7429, dx: -6, dy: -20, anchor: 'end' },
-  { name: 'Monaco*', lon: 7.4246, lat: 43.7384, dx: 10, dy: 26, anchor: 'start', star: true },
-  { name: 'Menton', lon: 7.4975, lat: 43.7747, dx: 14, dy: -12, anchor: 'start' },
-];
+// ---------- Carte des zones : vraie géographie (OpenStreetMap via Overture Maps), générée par scripts/map_build.py ----------
+// Le SVG porte la géographie ; les textes sont en HTML superposé (positions en %), pour garder une taille
+// de lecture constante quelle que soit la largeur de la carte.
+const pct = (x, y) => `left:${((x / MAP.w) * 100).toFixed(2)}%;top:${((y / MAP.h) * 100).toFixed(2)}%`;
+const ZONE_KEYS = { Nice: 'nice', Menton: 'menton', Beausoleil: 'beausoleil', Monaco: 'monaco' };
+export const zoneKey = (z) => ZONE_KEYS[z.short] || '';
+let mapCount = 0;
 export function coastMap({ cls = '' } = {}) {
-  const base = pt(7.2889, 43.7333);
-  const coast = smoothPath(COAST);
-  const sea = `${coast} L${pt(7.531, 43.787)[0]} 600 L0 600 L0 ${pt(7.196, 43.652)[1]} Z`;
-  const places = PLACES.map((p) => {
-    const [x, y] = pt(p.lon, p.lat);
-    const ray = p.base ? '' : `<path class="map__ray" d="M${base[0]} ${base[1]} Q${((base[0] + x) / 2).toFixed(1)} ${(Math.min(base[1], y) - 40).toFixed(1)} ${x} ${y}" pathLength="1"/>`;
-    return `${ray}<g class="map__place${p.base ? ' map__place--base' : ''}${p.star ? ' map__place--star' : ''}" transform="translate(${x} ${y})">${p.base ? '<circle class="map__pulse" r="9"/>' : ''}<circle class="map__dot" r="${p.base ? 6 : 4.5}"/><text x="${p.dx}" y="${p.dy}" text-anchor="${p.anchor}">${p.name}</text></g>`;
-  }).join('');
+  const id = `m${++mapCount}`;
+  const P = MAP.points;
+  const [bx, by] = P.base;
+  // Arcs de déplacement depuis la base vers chaque zone (courbe tendue vers le haut).
+  const arc = (key, lift) => {
+    const [x, y] = P[key];
+    const cx = (bx + x) / 2, cy = Math.min(by, y) - lift;
+    return `<path class="map__ray${key === 'monaco' ? ' map__ray--soft' : ''}" data-zone="${key}" d="M${bx} ${by}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x} ${y}"/>`;
+  };
+  const communes = MAP.communes.map((c) => `<path class="map__commune map__commune--${c.role}"${c.key ? ` data-zone="${c.key}"` : ''} d="${c.d}"><title>${esc(c.name)}</title></path>`).join('');
+  const pin = (key, mod = '') => { const [x, y] = P[key]; return `<g class="map__pin${mod}" data-zone="${key}" transform="translate(${x} ${y})">${key === 'base' ? '<circle class="map__pulse" r="10"/>' : ''}<circle class="map__halo" r="${key === 'base' ? 12 : 9}"/><circle class="map__dot" r="${key === 'base' ? 6 : 4.6}"/></g>`; };
+  const lbl = (key, html, mod, x, y) => `<span class="map__lbl ${mod}"${key ? ` data-zone="${key}"` : ''} style="${pct(x, y)}">${html}</span>`;
+  const L = MAP.labels;
+  // Échelle : 5 km, en tronçons de 1 km.
+  const sx = 800, sy = 628, k = MAP.km;
+  const scale = [0, 1, 2, 3, 4].map((i) => `<rect x="${(sx + i * k).toFixed(1)}" y="${sy}" width="${k.toFixed(1)}" height="5" class="${i % 2 ? 'map__sc-b' : 'map__sc-a'}"/>`).join('');
+  const ticks = MAP.ticksX.map((t) => `<path class="map__tick" d="M${t.x} 0v10M${t.x} ${MAP.h}v-10"/>`).join('') + MAP.ticksY.map((t) => `<path class="map__tick" d="M0 ${t.y}h10M${MAP.w} ${t.y}h-10"/>`).join('');
   return `<figure class="map ${cls}" data-map>
-  <svg viewBox="0 0 1000 600" role="img" aria-labelledby="map-t map-d">
-    <title id="map-t">Zones d’intervention de RIVELIA PROPRETÉ</title>
-    <desc id="map-d">Représentation schématique du littoral entre Nice et Menton : base à Saint-André-de-la-Roche, interventions à Nice et alentours, Menton, Beausoleil, et Monaco sur confirmation préalable.</desc>
-    <defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><line x1="0" y1="0" x2="0" y2="9" class="map__hatch"/></pattern></defs>
-    <path class="map__sea" d="${sea}"/>
-    <path class="map__coast" d="${coast}" pathLength="1"/>
-    ${places}
-    <text class="map__sea-label" x="${pt(7.33, 43.66)[0]}" y="${pt(7.33, 43.66)[1] + 40}">Mer Méditerranée</text>
+  <div class="map__frame">
+  <div class="map__stage">
+  <svg viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-labelledby="${id}-t ${id}-d" preserveAspectRatio="xMidYMid meet">
+    <title id="${id}-t">Carte des zones d’intervention de RIVELIA PROPRETÉ</title>
+    <desc id="${id}-d">Littoral des Alpes-Maritimes, de l’embouchure du Var à la frontière italienne. Base à Saint-André-de-la-Roche ; interventions à Nice et alentours, Menton et Beausoleil ; Monaco sur confirmation préalable.</desc>
+    <defs>
+      <pattern id="${id}-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="7" class="map__hatch"/></pattern>
+      <pattern id="${id}-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" class="map__dotfill"/></pattern>
+      <clipPath id="${id}-clip"><rect width="${MAP.w}" height="${MAP.h}"/></clipPath>
+    </defs>
+    <g clip-path="url(#${id}-clip)">
+      <rect class="map__sea" width="${MAP.w}" height="${MAP.h}"/>
+      <g class="map__water">${MAP.water.map((d, i) => `<path d="${d}" style="--o:${(0.55 - i * 0.09).toFixed(2)}"/>`).join('')}</g>
+      <g class="map__bathy">${MAP.bathy.map((b) => `<path d="${b.d}"/>`).join('')}</g>
+      <path class="map__land" d="${MAP.land}"/>
+      <path class="map__italy" d="${MAP.italy}" fill="url(#${id}-dots)"/>
+      <g class="map__communes">${communes}</g>
+      <path class="map__monaco" data-zone="monaco" d="${MAP.monaco}" fill="url(#${id}-hatch)"><title>Monaco</title></path>
+      <path class="map__river-a" d="${MAP.riverAreas}"/>
+      <path class="map__river" d="${MAP.rivers}"/>
+      <path class="map__coast" d="${MAP.coast}"/>
+      <path class="map__border" d="${MAP.border}"/>
+      <g class="map__rays">${arc('nice', 26)}${arc('beausoleil', 70)}${arc('monaco', 40)}${arc('menton', 120)}</g>
+      ${pin('nice')}${pin('beausoleil')}${pin('menton')}${pin('monaco', ' map__pin--soft')}${pin('base', ' map__pin--base')}
+      <g class="map__ticks">${ticks}</g>
+      <g class="map__scale">${scale}<path d="M${sx} ${sy - 4}v13M${(sx + 5 * k).toFixed(1)} ${sy - 4}v13"/></g>
+      <g class="map__north" transform="translate(1112 560)"><path d="M0 -26L7 8L0 2L-7 8Z"/></g>
+    </g>
   </svg>
-  <figcaption class="map__cap">Représentation schématique · * ${esc(site.monacoNote)}</figcaption>
+  <div class="map__labels" aria-hidden="true">
+    ${lbl('nice', 'Nice', 'map__lbl--zone map__lbl--l map__lbl--mr', ...P.nice)}
+    ${lbl('beausoleil', 'Beausoleil', 'map__lbl--zone map__lbl--l', ...P.beausoleil)}
+    ${lbl('menton', 'Menton', 'map__lbl--zone map__lbl--l', ...P.menton)}
+    ${lbl('monaco', 'Monaco<sup>*</sup><small>sur demande</small>', 'map__lbl--zone map__lbl--soft map__lbl--r', ...P.monaco)}
+    ${lbl('base', 'Saint-André-de-la-Roche<small>Notre base</small>', 'map__lbl--base map__lbl--l map__lbl--mr', ...P.base)}
+    ${lbl('', 'Villefranche-sur-Mer', 'map__lbl--ctx map__lbl--end', 492, 452)}
+    ${lbl('', 'Saint-Jean-<br>Cap-Ferrat', 'map__lbl--ctx map__lbl--sea-ctx map__lbl--minor map__lbl--start', 584, 548)}
+    ${lbl('', 'Èze', 'map__lbl--ctx', ...L.eze)}
+    ${lbl('', 'Cap-d’Ail', 'map__lbl--ctx map__lbl--sea-ctx map__lbl--minor map__lbl--start', 752, 432)}
+    ${lbl('', 'Roquebrune-<br>Cap-Martin', 'map__lbl--ctx map__lbl--end', 958, 206)}
+    ${lbl('', 'Italie', 'map__lbl--country', 1166, 58)}
+    ${lbl('', 'Mer Méditerranée', 'map__lbl--sea', 780, 590)}
+    ${lbl('', '0', 'map__lbl--scale', sx, sy + 20)}
+    ${lbl('', '5&nbsp;km', 'map__lbl--scale', sx + 5 * k, sy + 20)}
+    ${lbl('', 'N', 'map__lbl--north', 1112, 524)}
+    ${MAP.ticksX.map((t) => lbl('', t.t, 'map__lbl--tick map__lbl--tx', t.x, 0)).join('')}
+    ${MAP.ticksY.map((t) => lbl('', t.t, 'map__lbl--tick map__lbl--ty', 0, t.y)).join('')}
+  </div>
+  </div>
+  </div>
+  <div class="map__foot">
+    <ul class="map__legend">
+      <li><i class="map__key map__key--zone"></i>Zone d’intervention</li>
+      <li><i class="map__key map__key--base"></i>Notre base</li>
+      <li><i class="map__key map__key--soft"></i>Sur confirmation préalable</li>
+    </ul>
+    <figcaption class="map__cap">* ${esc(site.monacoNote)} Fond de carte : © contributeurs <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, via Overture Maps Foundation.</figcaption>
+  </div>
 </figure>`;
 }
 
@@ -131,9 +168,5 @@ export function servicesIndex({ exclude = '', headingLevel = 3 } = {}) {
 </div>`;
 }
 
-export const marquee = (items, cls = '') => {
-  const row = items.map((t) => `<span class="marquee__item">${t}</span><span class="marquee__sep" aria-hidden="true">✦</span>`).join('');
-  return `<div class="marquee ${cls}" data-marquee aria-hidden="true"><div class="marquee__track"><div class="marquee__row">${row}</div><div class="marquee__row">${row}</div></div></div>`;
-};
 
 export { btn, wipe, picture, em, esc };

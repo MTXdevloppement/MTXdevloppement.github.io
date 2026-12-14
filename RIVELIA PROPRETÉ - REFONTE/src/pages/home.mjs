@@ -1,9 +1,8 @@
 import { site, services } from '../site.mjs';
 import { page, picture, wipe, btn, arrow, arrowUp, quoteForm, businessLd, esc } from '../layout.mjs';
-import { coastMap, methodPinned, clarity, servicesIndex, marquee } from './parts.mjs';
+import { coastMap, zoneKey, methodPinned, clarity, servicesIndex } from './parts.mjs';
 
 export default function home() {
-  const zonesMarquee = marquee(['Nice & alentours', 'Menton', 'Beausoleil', 'Monaco <sup>*</sup> sur demande', 'Saint-André-de-la-Roche']);
 
   const body = `
 <section class="hero" data-hero aria-labelledby="hero-title">
@@ -38,7 +37,6 @@ export default function home() {
   </div>
 </section>
 
-${zonesMarquee}
 
 <section class="manifesto" id="approche" aria-labelledby="manifesto-title">
   <div class="wrap">
@@ -92,7 +90,7 @@ ${clarity()}
       <p class="label" data-reveal>04 — Proche de vous</p>
       <h2 class="h2" id="zones-title" data-split><span class="line">La Côte d’Azur,</span> <span class="line"><em>notre terrain.</em></span></h2>
       <p data-reveal>RIVELIA PROPRETÉ est basée à Saint-André-de-la-Roche. Parlez-nous de votre adresse et de vos besoins pour vérifier les possibilités d’intervention.</p>
-      <ol class="zlist">${site.zones.map((z, i) => `<li data-reveal><span class="zlist__n">0${i + 1}</span><span class="zlist__name">${z.name}${z.star ? '<sup>*</sup>' : ''}</span>${z.note ? `<span class="zlist__note">${z.note}</span>` : ''}</li>`).join('')}</ol>
+      <ol class="zlist">${site.zones.map((z, i) => `<li data-reveal data-zone="${zoneKey(z)}"><span class="zlist__n">0${i + 1}</span><span class="zlist__name">${z.name}${z.star ? '<sup>*</sup>' : ''}</span>${z.note ? `<span class="zlist__note">${z.note}</span>` : ''}</li>`).join('')}</ol>
       <a class="link" href="/zones-intervention/" data-reveal>Nos zones d’intervention ${arrow}</a>
     </div>
     ${coastMap({ cls: 'zones__map' })}

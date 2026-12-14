@@ -58,6 +58,7 @@ tâches, FAQ), étapes de la méthode. Après chaque modification : `npm run bui
 | `npm run images` | Re-télécharge et ré-encode les photos (AVIF + WebP, 4 largeurs) depuis `scripts/photos.json`. Python 3 + Pillow (avec AVIF) requis |
 | `npm run captures` | Régénère les captures et la vidéo (`captures/`). Serveur lancé + Playwright requis ; ffmpeg pour le .mp4 |
 | `node scripts/og.mjs` | Régénère l'image de partage (1200 × 630) et l'icône Apple. Serveur lancé + Playwright requis |
+| `python3 scripts/map_fetch.py` puis `python3 scripts/map_build.py` | Re-télécharge les données OpenStreetMap (via Overture Maps) et régénère la carte des zones `src/pages/map-data.mjs`. Python 3 + `pyarrow` + `shapely` requis ; inutile tant que l'emprise ne change pas |
 
 ## 4. Mettre en ligne
 

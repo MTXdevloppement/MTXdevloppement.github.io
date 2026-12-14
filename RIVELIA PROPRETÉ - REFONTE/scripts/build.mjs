@@ -37,9 +37,8 @@ const vendor = [
   ['lenis/dist/lenis.min.js', 'lenis.min.js'],
 ];
 const fonts = [
-  '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2',
-  '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2',
-  '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2',
+  '@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2',
+  '@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2',
 ];
 if (!existsSync(NM)) {
   console.error('node_modules absent : lancez d’abord « npm install ».');

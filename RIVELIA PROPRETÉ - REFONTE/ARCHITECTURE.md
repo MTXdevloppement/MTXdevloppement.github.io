@@ -52,7 +52,7 @@ Chaque page a une fonction différente ; leur structure varie en conséquence.
 | Accueil | Impression, puis orientation | Titre « Le soin, jusqu'au reflet. », vitre embuée à essuyer, méthode épinglée |
 | Services (hub) | Exploration | Lignes alternées image / texte, chaque image révélée par un balayage |
 | 6 × Service | Conviction sur un besoin précis | Titre en trois lignes, périmètre, fiche « en bref », FAQ dédiée, service suivant |
-| Zones | Réassurance géographique | Carte de la côte tracée à partir des vraies coordonnées |
+| Zones | Réassurance géographique | Carte réelle du littoral (contours OpenStreetMap), reliée à la liste des zones |
 | Contact | Conversion | Formulaire mis en avant dès le premier écran, coordonnées directes |
 | Mentions, CGV, confidentialité | Conformité | Textes repris à l'identique du site actuel |
 
@@ -64,8 +64,11 @@ Chaque page a une fonction différente ; leur structure varie en conséquence.
 - **Couleurs** (variables CSS en tête de `main.css`) : papier chaud `#F3EFE7`, encre `#1A1D1B`,
   vert forêt `#15362B` (marque, sections immersives), laiton `#BC955A` (filets, repères), sauge.
   Pas de dégradé décoratif : seuls des voiles sombres servent la lisibilité du texte sur photo.
-- **Typographie** : Instrument Serif (titres, italiques expressives) et Inter Tight (texte, interface).
-  Polices de secours ajustées (`size-adjust`) pour éviter tout saut de mise en page au chargement.
+- **Typographie** : Funnel Display (titres, graisse variable réglée à 380, approches serrées) et
+  Funnel Sans (texte, interface). Pas d'italique : le mot mis en valeur passe en vert forêt, un
+  peu plus gras, et reçoit un filet laiton qui se trace à l'apparition, comme un coup de raclette
+  (classe `is-drawn` posée par `reveals`). Polices de secours ajustées (`size-adjust`) pour éviter
+  tout saut de mise en page au chargement.
 - **Grille** : 12 colonnes à partir de 900 px, compositions asymétriques, marges généreuses.
 - **Points de rupture** : mobile d'abord, puis 700, 900 et 1100 px. Les effets complexes (épinglage,
   image flottante au survol, curseur) sont réservés aux grands écrans ou aux souris.
@@ -89,8 +92,8 @@ Fonctions de `src/js/main.js` (une par effet, chacune autonome) :
 | `manifesto` | Mots du manifeste qui s'éclairent au fil du défilement (SplitText) |
 | `glass` | Vitre embuée en `<canvas>` : le pointeur (ou le doigt) essuie la buée ; deux passages automatiques à l'arrivée |
 | `method` | Section épinglée (bureau) : la même photo devient nette étape après étape ; version simple sur mobile |
-| `maps` | Tracé du littoral puis des liaisons depuis Saint-André-de-la-Roche |
-| `marquees` | Bandeau des zones dont la vitesse suit celle du défilement, en pause hors écran |
+| `maps` | La carte se découvre de gauche à droite (« le geste »), puis les zones se teintent, les liaisons depuis Saint-André-de-la-Roche se tracent et les repères se posent |
+| `mapLinks` | Survol ou focus d'une zone (liste, article ou carte) : la commune, sa liaison et son repère s'allument ensemble. Actif même sans animation |
 | `servicesHover`, `cursor`, `magnetic`, `ctaGlow` | Raffinements réservés aux souris : aperçu flottant, curseur à libellé, boutons aimantés, halo |
 | `smoothScroll` | Défilement doux Lenis, synchronisé sur l'horloge GSAP (une seule boucle d'animation) |
 

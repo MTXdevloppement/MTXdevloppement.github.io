@@ -67,7 +67,7 @@ async function desktop(browser) {
   await shoot(p, 'bureau-05-methode-epinglee');
   await scrollTo(p, '.clarity', { offset: -60 });
   await shoot(p, 'bureau-06-engagements-ecrits');
-  await scrollTo(p, '#zones', { offset: -20, settle: 2600 });
+  await scrollTo(p, '#zones', { offset: -20, settle: 3800 });
   await shoot(p, 'bureau-07-zones-carte');
   await scrollTo(p, '#contact', { offset: -10 });
   await shoot(p, 'bureau-08-contact');
@@ -106,7 +106,7 @@ async function tablet(browser) {
   await warm(p);
   await scrollTo(p, '#services', { offset: -10 });
   await shoot(p, 'tablette-02-services');
-  await scrollTo(p, '#zones', { offset: -20, settle: 2600 });
+  await scrollTo(p, '#zones', { offset: -20, settle: 3800 });
   await shoot(p, 'tablette-03-zones');
   await ctx.close();
 }
@@ -126,7 +126,7 @@ async function mobile(browser) {
   await shoot(p, 'mobile-04-vitre');
   await scrollTo(p, '#methode', { offset: -10 });
   await shoot(p, 'mobile-05-methode');
-  await scrollTo(p, '#zones', { offset: 260, settle: 2600 });
+  await scrollTo(p, '.zones__map', { offset: -160, settle: 3800 });
   await shoot(p, 'mobile-06-zones-carte');
   await scrollTo(p, '#contact', { offset: -10 });
   await shoot(p, 'mobile-07-contact');

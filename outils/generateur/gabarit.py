@@ -6,7 +6,7 @@ from urllib.parse import quote
 O = 'https://mtx-developpement.fr/'
 EMAIL = 'mtxstudio@proton.me'
 MARQUE = 'MTX Studio'
-INSTAGRAM = 'https://www.instagram.com/mtxsutdiodev/'   # identifiant réel du compte (« sutdio », tel qu’il existe sur Instagram)
+INSTAGRAM = 'https://www.instagram.com/mtxstudiodev/'
 
 # Bascule du thème clair / sombre (v5.1) : même bouton que dans index.html, piloté par assets/js/theme.js.
 TOGGLE = ('<button class="theme-tg" type="button" data-theme-toggle aria-label="Passer au thème clair" title="Passer au thème clair"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="tg-m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="tg-cut" cx="15.5" cy="8.5" r="7" fill="#000"/></mask><g mask="url(#tg-m)"><circle class="tg-core" cx="12" cy="12" r="5" fill="currentColor"/></g><path class="tg-rays" d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42M5.28 18.72l1.42-1.42M17.3 6.7l1.42-1.42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>')

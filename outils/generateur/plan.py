@@ -4,7 +4,8 @@
 import os, re, sys, subprocess, datetime
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 O = 'https://mtx-developpement.fr/'
-PRIORITE = ['index.html', 'assistance/index.html']
+PRIORITE = ['index.html', 'sites-internet/index.html', 'fidelite/index.html', 'applications/index.html',
+            'intelligence-artificielle/index.html']
 today = datetime.date.today().isoformat()
 
 def lastmod(rel):

@@ -56,12 +56,14 @@ def url(out):
     return O + (out[:-len('index.html')] if out.endswith('index.html') else out)
 
 
-def page(out, title, desc, body, noindex=False, absolu=False):
+def page(out, title, desc, body, noindex=False, absolu=False, head=''):
     """Page complète : tête (CSP, référencement), menu, contenu, pied de page. Jetons du corps : {{ROOT}}, {{HOME}},
-    {{EMAIL}}."""
+    {{EMAIL}}. `head` : balises ajoutées à la fin du <head> (données structurées JSON-LD des pages de service)."""
     r, h = racines(out, absolu)
     robots = 'noindex' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1'
     canon = '' if noindex else f'<link rel="canonical" href="{url(out)}">\n'
+    og_url = '' if noindex else f'<meta property="og:url" content="{url(out)}">\n'
+    head = head.replace('{{ROOT}}', r).replace('{{HOME}}', h)
     body = body.replace('{{ROOT}}', r).replace('{{HOME}}', h).replace('{{EMAIL}}', EMAIL)
     return f'''<!doctype html>
 <html lang="fr">
@@ -77,7 +79,10 @@ def page(out, title, desc, body, noindex=False, absolu=False):
 <meta property="og:site_name" content="{MARQUE}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{O}assets/img/og-accueil.png">
+{og_url}<meta property="og:image" content="{O}assets/img/og-accueil.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
@@ -85,7 +90,7 @@ def page(out, title, desc, body, noindex=False, absolu=False):
 <script src="{r}assets/js/theme.js?v={version('assets/js/theme.js')}"></script>
 <link rel="stylesheet" href="{r}assets/css/site.css?v={version('assets/css/site.css')}">
 <script src="{r}assets/js/doc.js?v={version('assets/js/doc.js')}" defer></script>
-</head>
+{head}</head>
 <body class="doc-page">
 <header class="nav" id="nav">
   <div class="wide nav-in">
@@ -121,7 +126,7 @@ def page(out, title, desc, body, noindex=False, absolu=False):
 <footer>
   <div class="wide">
     <div class="fcols">
-      <div><h2>Services</h2><a href="{h}#sites-web">Sites web</a><a href="{h}#fidelite">Fidélité</a><a href="{h}#applications">Applications</a><a href="{h}#ia">Solutions IA</a></div>
+      <div><h2>Services</h2><a href="{r}sites-internet/">Sites web</a><a href="{r}fidelite/">Fidélité</a><a href="{r}applications/">Applications</a><a href="{r}intelligence-artificielle/">Solutions IA</a></div>
       <div><h2>Studio</h2><a href="{h}#realisations">Réalisations</a><a href="{h}#methode">Méthode</a><a href="{h}#studio">Le studio</a><a href="{r}assistance/">Assistance des apps</a></div>
       <div><h2>Pour vous</h2><a href="{h}#formules">Professionnels</a><a href="{h}#formules">Particuliers</a></div>
       <div><h2>Contact</h2><a href="{h}#contact">Démarrer un projet</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
@@ -152,6 +157,20 @@ def redirection(out, cible, phrase):
 </body>
 </html>
 '''
+
+
+def jsonld(*noeuds):
+    """Bloc <script type="application/ld+json"> (un @graph). La CSP ne le bloque pas : ce n’est pas un script exécuté."""
+    import json
+    return ('<script type="application/ld+json">'
+            + json.dumps({'@context': 'https://schema.org', '@graph': list(noeuds)}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+            + '</script>\n')
+
+
+def fil(*etapes):
+    """Fil d’Ariane (BreadcrumbList) : (nom, adresse absolue) du plus général au plus précis."""
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(etapes)]}
 
 
 def ecrire(site, out, contenu):

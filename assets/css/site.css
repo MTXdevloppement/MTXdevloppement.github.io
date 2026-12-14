@@ -924,6 +924,44 @@ button.ap-it:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .doc-body h3+dl{margin-top:12px}
 .doc-body .muted{display:block;margin-top:4px;font-size:14px;color:var(--gray)}
 
+/* v5.6 — PAGES DE SERVICE ET DE RÉALISATION (outils/generateur/services.py et realisations.py) : gabarit des pages de
+   texte, plus des tuiles, des étapes numérotées, les questions fréquentes de l’accueil et une galerie de captures. */
+.svc .lead{max-width:46ch}
+.svc h1.doc-app{gap:.3em}
+.svc h1.doc-app img{width:.92em;height:.92em}
+.doc-body a.btn{color:#fff;text-decoration:none}
+.doc-body a.more{text-decoration:none}
+.doc-body a.more:hover{text-decoration:underline}
+.doc-body .doc-actions{margin-top:22px}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 0}
+.svc-card{padding:22px 24px;border-radius:20px;background:var(--tile)}
+.doc-body .svc-card h3{margin:0 0 8px}
+.doc-body .svc-card p{margin:0;font-size:15px;line-height:1.5}
+.doc-body .svc-steps{counter-reset:etape;list-style:none;margin:22px 0 0;padding:0;border-bottom:1px solid var(--line)}
+.doc-body .svc-steps li{counter-increment:etape;position:relative;margin:0;padding:18px 0 18px 54px;border-top:1px solid var(--line)}
+.svc-steps li::before{content:counter(etape);position:absolute;left:0;top:17px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tile);color:var(--fg);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.svc-steps b{display:block;color:var(--fg);font-weight:600}
+.doc-body .faq-list{margin-top:18px}
+.doc-body .faq-it p{margin:0;padding:0 40px 24px 0}
+.doc-body .svc-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.doc-body .svc-links li{margin:0}
+.doc-body .svc-links a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:980px;background:var(--tile);color:var(--fg);font-size:15px;text-decoration:none;transition:background .3s var(--ease)}
+.doc-body .svc-links a:hover{background:var(--tile-hover);box-shadow:var(--lift)}
+.svc-shots{display:grid;gap:22px 14px;margin:22px 0 0}
+.svc-shots.p{grid-template-columns:repeat(3,minmax(0,1fr))}
+.svc-shots figure{margin:0}
+.svc-shots img{display:block;width:100%;height:auto;border-radius:18px;background:var(--tile);box-shadow:0 0 0 1px rgba(var(--on),.1)}
+.svc-shots.m img{border-radius:12px}
+.svc-shots.m figure.p{max-width:260px}
+.svc-shots figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--gray)}
+.svc-end{margin-top:64px;padding:clamp(24px,4vw,36px);border-radius:28px;background:var(--tile)}
+.doc-body .svc-end h2{margin:0 0 10px}
+.doc-body .svc-end p{margin:0}
+.real-idx{max-width:980px;margin:14px auto 0;padding-inline:var(--g);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;color:var(--dim)}
+.real-idx a{color:var(--gray)}
+.real-idx a:hover{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.svc-grid{grid-template-columns:1fr}.svc-shots.p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    v5.1 — THÈME CLAIR
    Le thème est posé sur <html data-theme="light|dark"> par assets/js/theme.js, avant le premier affichage :

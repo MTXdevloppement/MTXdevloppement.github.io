@@ -37,7 +37,11 @@
   contenu : une page rechargée ne peut plus se servir d’un ancien script gardé en cache. Dans le carrousel, la carte
   affichée joue son film, muet, à la place de ses captures, et le carrousel avance à la fin du film ; les captures
   restent en mouvement réduit, en économie de données ou si la lecture automatique est refusée.
-- **Version 5.6** (14 décembre 2026) : référencement. La page unique ne laissait à Google qu’une seule page à classer
+- **Version 5.6** (19 décembre 2026) : Sténo V2. Le code existe de nouveau : sa carte montre cinq captures de
+  l’app réelle (simulateur iOS, mémos d’exemple fictifs analysés par le vrai moteur) et sa nouvelle icône ; son
+  film reste celui de la première version. Sa politique de confidentialité suit la V2 (micro seul, Rappels à la
+  demande, Apple Intelligence sur l’appareil).
+- **Version 5.7** (14 décembre 2026, mise à jour le 19 décembre) : référencement. La page unique ne laissait à Google qu’une seule page à classer
   pour quatre métiers ; chaque expertise retrouve donc sa page (`/sites-internet/`, `/fidelite/`, `/applications/`,
   `/intelligence-artificielle/`) et chaque réalisation la sienne (`/realisations/<app>/`), au gabarit des pages de
   texte : même en-tête, mêmes tuiles, mêmes questions fréquentes. L’accueil ne change pas d’allure : son titre nomme

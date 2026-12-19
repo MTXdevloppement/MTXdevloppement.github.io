@@ -1,4 +1,4 @@
-# Pages de service (version 5.6, décembre 2026) : une vraie page par expertise, pour que chacune puisse être trouvée
+# Pages de service (version 5.7, décembre 2026) : une vraie page par expertise, pour que chacune puisse être trouvée
 # sur Google avec sa propre requête (« création site internet Menton », « carte de fidélité Apple Wallet »…).
 # L’accueil reste la vitrine interactive ; ces pages en sont le texte complet, au gabarit des pages de texte.
 # Tout ce qui est affirmé ici figure déjà sur l’accueil (index.html) ou dans llms.txt : garder les deux cohérents.

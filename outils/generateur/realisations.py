@@ -1,4 +1,4 @@
-# Pages des réalisations (version 5.6, décembre 2026) : une page par app ou outil, à son adresse historique
+# Pages des réalisations (version 5.7, décembre 2026) : une page par app ou outil, à son adresse historique
 # (/realisations/<dossier>/), pour que chacune puisse être trouvée par son nom sur Google.
 # Source unique : les cartes de l’accueil (index.html, <article class="card proj" id="p-<clé>">). Le nom, la catégorie,
 # l’accroche, le texte, les points clés et les captures d’écran (data-shots) en sont tirés tels quels : modifier la

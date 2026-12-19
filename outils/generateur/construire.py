@@ -30,7 +30,7 @@ TEXTES = [
 ]
 
 # Anciennes adresses : la page reste, et renvoie au bon endroit (GitHub Pages ne fait pas de redirection serveur).
-# Depuis la version 5.6, les services et les réalisations ont de nouveau leur page (services.py, realisations.py) :
+# Depuis la version 5.7, les services et les réalisations ont de nouveau leur page (services.py, realisations.py) :
 # seules les adresses qui n’ont pas de page à elles restent ici.
 REDIRECTIONS = [
     ('sites-internet/tarifs/index.html', 'sites-internet/#formules', 'Les formules de site sont désormais présentées sur la page Sites web, sur devis gratuit'),

@@ -268,14 +268,21 @@ h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
 .art-3{background:radial-gradient(90% 80% at 70% 100%,#a78bfa 0%,#4338ca 40%,#0b0a1f 80%)}
 .art-4{background:radial-gradient(90% 80% at 40% 100%,#d4d4d8 0%,#52525b 40%,#09090b 80%)}
 .g-ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:28px}
-.dots{display:flex;gap:12px;padding:16px 22px;border-radius:980px;background:rgba(var(--on),.08);backdrop-filter:blur(10px)}
-.dots button{position:relative;width:8px;height:8px;border-radius:8px;border:0;padding:0;background:rgba(var(--on),.35);cursor:pointer;overflow:hidden;transition:width .5s var(--spring),background .3s}
-.dots button.on{width:48px;background:rgba(var(--on),.35)}
-.dots button.on::after{content:"";position:absolute;inset:0;background:var(--hi);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+/* Chaque point est un bouton d’au moins 24 × 24 px (WCAG 2.5.8) ; le point visible (span) garde sa taille de 8 px */
+.dots{display:flex;padding:8px 14px;border-radius:980px;background:rgba(var(--on),.08);backdrop-filter:blur(10px)}
+.dots button{display:grid;place-items:center;min-width:24px;height:24px;padding:0 8px;border:0;background:none;cursor:pointer}
+.dots span{position:relative;width:8px;height:8px;border-radius:8px;background:rgba(var(--on),.35);overflow:hidden;transition:width .5s var(--spring)}
+.dots button.on span{width:48px}
+.dots button.on span::after{content:"";position:absolute;inset:0;background:var(--hi);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 .play{width:56px;height:56px;border-radius:50%;border:0;background:rgba(var(--on),.08);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;transition:background .3s,transform .25s var(--spring)}
 .play:hover{background:rgba(var(--on),.14)}
 .play:active{transform:scale(.94)}
 .play svg{width:16px;height:16px;fill:var(--fg)}
+/* 13 réalisations : sur téléphone, la pastille se resserre pour tenir dans l’écran ; sous 400 px le bouton lecture passe
+   dessous si besoin ; sous 340 px seulement (rares très petits écrans), les cibles redescendent sous 24 px pour tenir */
+@media (max-width:480px){.g-ctrl{gap:8px}.dots{padding:6px 10px}.dots button.on span{width:32px}.play{width:44px;height:44px}}
+@media (max-width:400px){.g-ctrl{flex-wrap:wrap;row-gap:12px}.dots button.on span{width:24px}}
+@media (max-width:340px){.dots{padding:6px 12px}.dots button{min-width:0;padding:0 3px}}
 
 /* comparateur */
 .seg{display:inline-flex;padding:4px;border-radius:980px;background:var(--tile);position:relative;margin-top:28px}
@@ -924,7 +931,7 @@ button.ap-it:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .doc-body h3+dl{margin-top:12px}
 .doc-body .muted{display:block;margin-top:4px;font-size:14px;color:var(--gray)}
 
-/* v5.6 — PAGES DE SERVICE ET DE RÉALISATION (outils/generateur/services.py et realisations.py) : gabarit des pages de
+/* v5.7 — PAGES DE SERVICE ET DE RÉALISATION (outils/generateur/services.py et realisations.py) : gabarit des pages de
    texte, plus des tuiles, des étapes numérotées, les questions fréquentes de l’accueil et une galerie de captures. */
 .svc .lead{max-width:46ch}
 .svc h1.doc-app{gap:.3em}

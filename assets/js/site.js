@@ -681,6 +681,7 @@
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', c.querySelector('.proj-id b').textContent);
       b.addEventListener('click', () => { go(i); t = 0; });
+      b.appendChild(document.createElement('span'));   // le point visible ; le bouton autour fait 24 px (cible tactile)
       dotsEl.appendChild(b); return b;
     });
     setDot(0);

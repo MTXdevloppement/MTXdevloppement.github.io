@@ -8,7 +8,7 @@ En ligne : https://mtx-developpement.fr/
 
 Contact : mtxstudio@proton.me
 
-## Structure (version 5.6, décembre 2026)
+## Structure (version 5.7, décembre 2026)
 
 Tout le site partage le même design, en thème sombre (fond noir) ou clair (fond blanc) : polices du système, même
 en-tête et même pied de page.
@@ -22,12 +22,12 @@ en-tête et même pied de page.
 - `assistance/` et `realisations/<app>/confidentialite/` : page d’assistance des apps et politique de confidentialité
   de chaque app, construites à partir des données de `outils/generateur/apps.py`. Ces adresses sont déclarées dans
   App Store Connect : ne pas les changer.
-- `sites-internet/`, `fidelite/`, `applications/`, `intelligence-artificielle/` : une page par expertise (version 5.6),
+- `sites-internet/`, `fidelite/`, `applications/`, `intelligence-artificielle/` : une page par expertise (version 5.7),
   construite à partir de `outils/generateur/services.py`. L’accueil reste la vitrine interactive ; ces pages en sont
   le texte complet, pour que chaque expertise puisse être trouvée sur Google avec sa propre requête (« création de
   site internet à Menton », « carte de fidélité Apple Wallet »…). Ce qu’elles affirment doit rester cohérent avec
   l’accueil et `llms.txt`.
-- `realisations/<app>/` : une page par réalisation (version 5.6), construite par `outils/generateur/realisations.py`
+- `realisations/<app>/` : une page par réalisation (version 5.7), construite par `outils/generateur/realisations.py`
   à partir de la carte de l’app sur l’accueil (nom, accroche, texte, points clés, captures de `data-shots`). Modifier
   la carte dans `index.html`, puis reconstruire ; seuls le titre et la description de la page sont dans `FICHES`.
   Une nouvelle carte demande une entrée dans `FICHES`.

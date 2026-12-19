@@ -38,9 +38,9 @@
   affichée joue son film, muet, à la place de ses captures, et le carrousel avance à la fin du film ; les captures
   restent en mouvement réduit, en économie de données ou si la lecture automatique est refusée.
 - **Version 5.6** (19 décembre 2026) : Sténo V2. Le code existe de nouveau : sa carte montre cinq captures de
-  l’app réelle (simulateur iOS, mémos d’exemple fictifs analysés par le vrai moteur), avec son nouveau film et sa
-  nouvelle icône ; sa politique de confidentialité suit la V2 (micro seul, Rappels à la demande, Apple Intelligence
-  sur l’appareil).
+  l’app réelle (simulateur iOS, mémos d’exemple fictifs analysés par le vrai moteur) et sa nouvelle icône ; son
+  film reste celui de la première version. Sa politique de confidentialité suit la V2 (micro seul, Rappels à la
+  demande, Apple Intelligence sur l’appareil).
 
 ## Version 5 : une page, quatre expertises, de vraies réalisations
 

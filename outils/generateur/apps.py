@@ -214,6 +214,12 @@ def page_confidentialite(a):
                 desc=f'Politique de confidentialité de l’app {nom} : autorisations demandées, données conservées sur l’appareil, aucun compte ni collecte par le studio.',
                 body=body)
 
+def description_assistance():
+    # Suit APPS : une app ajoutée y apparaît d’elle-même. Au-delà de 160 caractères (coupé par Google, signalé par
+    # npm run check), la liste des noms laisse place au nombre d’apps.
+    noms = f'Assistance des apps de MTX Studio ({", ".join(a["nom"] for a in APPS)}) : contact, confidentialité, données.'
+    return noms if len(noms) <= 160 else f'Assistance des {len(APPS)} apps de MTX Studio : contact, confidentialité, suppression des données, conditions d’utilisation.'
+
 def page_assistance():
     mail_assistance = mailto('Assistance', 'Bonjour,\n\nApp :\nAppareil et version du système :\n\nMa question ou le problème rencontré :\n\n')
     mail_securite = mailto('Signalement de sécurité', 'Bonjour,\n\nApp ou page concernée :\nDescription :\n\n')
@@ -254,7 +260,7 @@ def page_assistance():
   </div>"""
     return dict(out='assistance/index.html',
                 title=f'Assistance des apps · {MARQUE}',
-                desc='Assistance des apps publiées par MTX Studio (GoRun, Space, MTX Viewer, Triade, Kompagnion, Mue) : contact, confidentialité, suppression des données, conditions.',
+                desc=description_assistance(),
                 body=body)
 
 def pages():

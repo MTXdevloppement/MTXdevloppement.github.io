@@ -162,6 +162,19 @@ def table_autorisations(a):
 
 ICONES = {'foulee': 'gorun'}      # nom de l’icône dans assets/img/apps/ quand il diffère du dossier
 
+# Apps dont la politique de confidentialité est une page écrite à la main (realisations/<slug>/confidentialite/index.html,
+# ajoutées le 14 décembre 2026 sans passer par ce fichier) : elles figurent sur la page d’assistance, mais leur
+# politique n’est pas construite ici. construire.py ne fait que tenir à jour le ?v= de leurs fichiers.
+MANUELLES = [
+    dict(slug='tirelire', nom='Tirelire', appareils='iPhone', systeme='iOS 27.2 ou plus récent'),
+    dict(slug='escale', nom='Escale', appareils='iPhone', systeme='iOS 27 ou plus récent'),
+    dict(slug='tiroir', nom='Tiroir', appareils='iPhone', systeme='iOS 27 ou plus récent'),
+    dict(slug='elan', nom='Élan', appareils='iPhone', systeme='iOS 27 ou plus récent'),
+    dict(slug='steno', nom='Sténo', appareils='iPhone et iPad', systeme='iOS 27 ou plus récent'),
+]
+# Ordre de la page d’assistance : Mue (seule app Mac) en dernier.
+ASSISTANCE = [a for a in APPS if a['slug'] != 'mue'] + MANUELLES + [a for a in APPS if a['slug'] == 'mue']
+
 def icone(a, taille=40):
     return f'<img src="{{{{ROOT}}}}assets/img/apps/icone-{ICONES.get(a["slug"], a["slug"])}.webp" alt="" width="{taille}" height="{taille}">'
 
@@ -230,7 +243,7 @@ def page_assistance():
       <dl>
         <div><dt>Appareils</dt><dd>{a["appareils"]}, {re.sub(r'(OS) (\d)', r'\1&nbsp;\2', a["systeme"])}</dd></div>
         <div><dt>Liens</dt><dd><a href="{{{{ROOT}}}}realisations/{a["slug"]}/confidentialite/">Politique de confidentialité</a> · <a href="{mail(a["nom"], "Assistance")}">Écrire à l’assistance</a></dd></div>
-      </dl>""" for a in APPS)
+      </dl>""" for a in ASSISTANCE)
     body = f"""  <div class="doc-in">
     <p class="eyebrow">Assistance</p>
     <h1 class="h-l">Assistance des apps.</h1>

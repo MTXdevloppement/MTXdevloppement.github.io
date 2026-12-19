@@ -41,6 +41,11 @@
   l’app réelle (simulateur iOS, mémos d’exemple fictifs analysés par le vrai moteur) et sa nouvelle icône ; son
   film reste celui de la première version. Sa politique de confidentialité suit la V2 (micro seul, Rappels à la
   demande, Apple Intelligence sur l’appareil).
+- **Version 5.7** (14 décembre 2026, mise à jour le 19 décembre) : référencement. La page unique ne laissait à Google qu’une seule page à classer
+  pour quatre métiers ; chaque expertise retrouve donc sa page (`/sites-internet/`, `/fidelite/`, `/applications/`,
+  `/intelligence-artificielle/`) et chaque réalisation la sienne (`/realisations/<app>/`), au gabarit des pages de
+  texte : même en-tête, mêmes tuiles, mêmes questions fréquentes. L’accueil ne change pas d’allure : son titre nomme
+  Menton, et il renvoie vers ces pages (liens « Tout sur… », pied de page, ligne sous les réalisations).
 
 ## Version 5 : une page, quatre expertises, de vraies réalisations
 

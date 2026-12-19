@@ -8,7 +8,7 @@ En ligne : https://mtx-developpement.fr/
 
 Contact : mtxstudio@proton.me
 
-## Structure (version 5.1, décembre 2026)
+## Structure (version 5.7, décembre 2026)
 
 Tout le site partage le même design, en thème sombre (fond noir) ou clair (fond blanc) : polices du système, même
 en-tête et même pied de page.
@@ -22,9 +22,17 @@ en-tête et même pied de page.
 - `assistance/` et `realisations/<app>/confidentialite/` : page d’assistance des apps et politique de confidentialité
   de chaque app, construites à partir des données de `outils/generateur/apps.py`. Ces adresses sont déclarées dans
   App Store Connect : ne pas les changer.
-- Anciennes adresses : `/sites-internet/`, `/fidelite/`, `/applications/`, `/intelligence-artificielle/`, les
-  anciennes pages de tarifs, de refonte, de contact… renvoient vers la section de l’accueil qui les remplace, et les
-  anciennes pages des réalisations (`/realisations/<app>/`) ouvrent la carte de l’app sur l’accueil.
+- `sites-internet/`, `fidelite/`, `applications/`, `intelligence-artificielle/` : une page par expertise (version 5.7),
+  construite à partir de `outils/generateur/services.py`. L’accueil reste la vitrine interactive ; ces pages en sont
+  le texte complet, pour que chaque expertise puisse être trouvée sur Google avec sa propre requête (« création de
+  site internet à Menton », « carte de fidélité Apple Wallet »…). Ce qu’elles affirment doit rester cohérent avec
+  l’accueil et `llms.txt`.
+- `realisations/<app>/` : une page par réalisation (version 5.7), construite par `outils/generateur/realisations.py`
+  à partir de la carte de l’app sur l’accueil (nom, accroche, texte, points clés, captures de `data-shots`). Modifier
+  la carte dans `index.html`, puis reconstruire ; seuls le titre et la description de la page sont dans `FICHES`.
+  Une nouvelle carte demande une entrée dans `FICHES`.
+- Anciennes adresses : les anciennes pages de tarifs, de refonte, de contact… renvoient vers la section qui les
+  remplace (liste `REDIRECTIONS` de `construire.py`).
 - `realisations/viewer/exemple/atelier-lune/` : site d’exemple fictif qui sert aux démonstrations de MTX Viewer
   (non indexé, photos créditées dans `img/credits.txt` et dans les mentions légales).
 
@@ -37,7 +45,10 @@ en-tête et même pied de page.
   (GitHub Pages).
   `npm run check` signale tout `?v=` périmé.
 - Le reste : éditer `outils/generateur/pages/<nom>.html` (pages de texte), `outils/generateur/apps.py` (assistance et
-  politiques des apps) ou la liste `REDIRECTIONS` de `outils/generateur/construire.py`, puis reconstruire.
+  politiques des apps), `outils/generateur/services.py` (pages des expertises) ou la liste `REDIRECTIONS` de
+  `outils/generateur/construire.py`, puis reconstruire. Ne pas modifier à la main une page construite : la
+  reconstruction suivante l’écraserait. Seules exceptions, les politiques de confidentialité de Tirelire, Escale,
+  Tiroir, Élan et Sténo, écrites à la main (liste `MANUELLES` de `apps.py`).
 
 ```sh
 python3 outils/generateur/construire.py .   # pages de texte, pages des apps, redirections, plan du site, ?v= (npm run build)
@@ -49,7 +60,8 @@ Aperçu local : `npm run dev`, puis http://127.0.0.1:8765/ (si le port 8765 est 
 `python3 -m http.server 8790 --bind 127.0.0.1`, puis http://127.0.0.1:8790/).
 
 Fichiers du générateur : `gabarit.py` (en-tête, menu, pied de page, sécurité), `construire.py` (ce qui est
-construit), `apps.py` (données des apps), `plan.py` (`sitemap.xml`), `pages/` (corps des pages de texte).
+construit), `apps.py` (données des apps), `services.py` (pages des expertises), `realisations.py` (pages des réalisations),
+`plan.py` (`sitemap.xml`), `pages/` (corps des pages de texte).
 
 ## Thème clair et thème sombre
 

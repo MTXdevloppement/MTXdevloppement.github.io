@@ -276,6 +276,9 @@ h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
 .play:hover{background:rgba(var(--on),.14)}
 .play:active{transform:scale(.94)}
 .play svg{width:16px;height:16px;fill:var(--fg)}
+/* 13 réalisations : sur téléphone, la pastille et le bouton se resserrent pour tenir dans l’écran (sinon la page déborde en largeur sous 400 px) */
+@media (max-width:440px){.g-ctrl{gap:10px}.dots{gap:8px;padding:14px 16px}.dots button.on{width:32px}.play{width:44px;height:44px}}
+@media (max-width:360px){.dots{gap:6px;padding:12px}.dots button.on{width:24px}}
 
 /* comparateur */
 .seg{display:inline-flex;padding:4px;border-radius:980px;background:var(--tile);position:relative;margin-top:28px}

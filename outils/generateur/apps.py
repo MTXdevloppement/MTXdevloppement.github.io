@@ -126,20 +126,22 @@ APPS = [
          stockage='Les phrases que vous écrivez, vos catégories préférées, l’historique des phrases déjà affichées et vos réglages sont enregistrés sur l’iPhone, dans l’espace de l’app et de ses widgets.',
          apple=None,
          suppression='Supprimez l’app et ses widgets pour effacer vos phrases et vos réglages.'),
-    dict(slug='steno', nom='Sténo', appareils='iPhone et iPad', systeme='iOS 27 ou plus récent', maj='14 décembre 2026',
+    dict(slug='steno', nom='Sténo', appareils='iPhone et iPad', systeme='iOS 27 ou plus récent', maj='19 décembre 2026',
          resume='Sténo transcrit vos mémos vocaux et en tire l’essentiel, directement sur votre iPhone.',
          bref=['Sténo ne collecte aucune donnée pour MTX Studio&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
-               'Vos enregistrements et leurs transcriptions sont traités sur l’appareil&#8239;: rien n’est envoyé sur Internet.',
+               'La transcription et l’analyse de vos mémos se font sur l’appareil&#8239;: Sténo n’envoie rien sur Internet.',
                'Rien n’est vendu, loué ni partagé avec des tiers.'],
          autorisations=[],
          autorisations_html='''<ul>
         <li><strong>Micro</strong>&#8239;: enregistrer vos mémos vocaux, uniquement quand vous lancez un enregistrement.</li>
-        <li><strong>Reconnaissance vocale</strong>&#8239;: transformer vos mémos en texte. La transcription est effectuée sur l’appareil.</li>
+        <li><strong>Rappels</strong>&#8239;: demandé seulement si vous envoyez une tâche vers Rappels, pour la créer dans la liste de votre choix et garder son état coché à jour.</li>
       </ul>
+      <p>Pour ajouter un rendez-vous au Calendrier, Sténo ouvre l’éditeur d’iOS&#8239;: aucun accès à votre calendrier n’est demandé, et rien n’y est ajouté sans votre validation. Sténo ne demande pas l’autorisation «&#8239;Reconnaissance vocale&#8239;»&#8239;: la transcription sur l’appareil s’en passe.</p>
       <p>Vous pouvez refuser ou retirer chaque autorisation à tout moment dans les Réglages.</p>''',
-         stockage='Vos enregistrements audio, leurs transcriptions et les informations repérées (tâches, personnes, décisions, dates) sont enregistrés sur l’iPhone ou l’iPad, dans l’espace de l’app.',
-         apple=None,
-         suppression='Supprimez un mémo dans l’app pour l’effacer, ou supprimez l’app pour tout effacer.'),
+         stockage='Vos enregistrements audio, leurs transcriptions et les informations repérées (résumé, tâches, personnes, dates, lieux, montants…) sont enregistrés sur l’iPhone ou l’iPad, dans l’espace de l’app, sans synchronisation iCloud. Par défaut, ils sont aussi exclus de la sauvegarde iCloud de l’appareil&#8239;; une option des réglages de Sténo les y ajoute si vous voulez les retrouver après une restauration.',
+         apple='Quand Apple Intelligence est activée, Sténo s’en sert pour analyser vos mémos avec le modèle installé sur l’appareil, jamais avec les serveurs d’Apple (Private Cloud Compute). Pour la transcription, iOS télécharge une fois les ressources vocales du français, sans rien de vos mémos. Les tâches envoyées vers Rappels et les rendez-vous ajoutés au Calendrier sont ensuite gérés par Apple dans ces apps, selon vos réglages iCloud.',
+         note='Rien ne sort de Sténo sans un geste de votre part&#8239;: partage, export vers Notes, envoi vers Rappels, ajout au Calendrier, ouverture de Plans, Téléphone, Messages ou Mail. Sur l’écran verrouillé, les widgets masquent le contenu de vos mémos, et l’Activité en direct n’affiche que la durée de l’enregistrement. Pour protéger l’app par Face ID, maintenez son icône puis touchez «&#8239;Exiger Face ID&#8239;»&#8239;: c’est iOS qui s’en charge.',
+         suppression='Supprimez un mémo pour effacer son audio, sa transcription et ce qui en a été tiré, ou effacez tout d’un coup depuis les réglages de Sténo. Supprimer l’app efface aussi tout.'),
     dict(slug='mue', nom='Mue', appareils='Mac', systeme='macOS 27 ou plus récent',
          resume='Mue convertit, retouche et range vos fichiers en les glissant, sans quitter le Mac.',
          autorisations=[

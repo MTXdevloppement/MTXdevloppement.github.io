@@ -130,7 +130,7 @@ APPS = [
          resume='Sténo transcrit vos mémos vocaux et en tire l’essentiel, directement sur votre iPhone.',
          bref=['Sténo ne collecte aucune donnée pour MTX Studio&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
                'La transcription et l’analyse de vos mémos se font sur l’appareil&#8239;: Sténo n’envoie rien sur Internet.',
-               'Rien n’est vendu, loué ni partagé avec des tiers.'],
+               'Rien n’est vendu, loué ni partagé avec des tiers. Un mémo ou une tâche ne part vers une autre app (Rappels, Calendrier, Notes, Mail…) que si vous le demandez.'],
          autorisations=[],
          autorisations_html='''<ul>
         <li><strong>Micro</strong>&#8239;: enregistrer vos mémos vocaux, uniquement quand vous lancez un enregistrement.</li>

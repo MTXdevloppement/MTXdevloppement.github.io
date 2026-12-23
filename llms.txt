@@ -6,7 +6,16 @@ Le studio conçoit et code chaque projet lui-même, sans sous-traitance : le cli
 
 ## Le site
 
-Le site tient en une seule page, l’[accueil](https://mtx-developpement.fr/), découpée en sections :
+Chaque expertise a sa page détaillée (prestations, réalisations, guide, questions fréquentes) :
+
+- [Création de site internet](https://mtx-developpement.fr/creation-site-internet/) : site vitrine, réservation ou commande, boutique en ligne, refonte de site existant ; ce qui fait le prix d’un site ; ce qui aide un site à apparaître sur Google.
+- [Application iPhone et iPad](https://mtx-developpement.fr/application-ios/) : apps iOS natives (Swift, SwiftUI), maquette interactive, TestFlight, publication sur l’App Store au nom du client ; app native ou application web.
+- [Application macOS](https://mtx-developpement.fr/application-macos/) : logiciels Mac sur mesure, outils internes et utilitaires, données gardées sur le Mac (exemples : Volta, Gestion, Mue, Triade).
+- [Application web](https://mtx-developpement.fr/application-web/) : logiciels de gestion, espaces clients et outils internes utilisables dans un navigateur, sur tous les appareils.
+- [Solutions IA](https://mtx-developpement.fr/solutions-ia/) : assistants appuyés sur les documents du client et qui citent leurs sources, devis préparés, tri d’e-mails et de documents, IA locale ; comment intégrer l’IA dans une entreprise.
+- [Carte de fidélité digitale](https://mtx-developpement.fr/carte-fidelite-digitale/) : cartes Apple Wallet et Google Wallet, sans application à télécharger ; comment créer une carte de fidélité Apple Wallet.
+
+L’[accueil](https://mtx-developpement.fr/) présente l’ensemble, avec des démonstrations à manipuler, en sections :
 
 - [Services](https://mtx-developpement.fr/#services) : les quatre expertises, chacune avec un exemple interactif.
   - [Sites web](https://mtx-developpement.fr/#sites-web) : pour les pros, site vitrine, site avec réservation ou commande, boutique en ligne ; pour les particuliers, portfolio, site d’événement, blog. Sites rapides, adaptés au téléphone, prêts pour Google. Référencement de base et mise en ligne inclus.

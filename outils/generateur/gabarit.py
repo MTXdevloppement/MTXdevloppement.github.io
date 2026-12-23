@@ -56,12 +56,14 @@ def url(out):
     return O + (out[:-len('index.html')] if out.endswith('index.html') else out)
 
 
-def page(out, title, desc, body, noindex=False, absolu=False):
+def page(out, title, desc, body, noindex=False, absolu=False, jsonld=None, classe='doc-page', principal='doc'):
     """Page complète : tête (CSP, référencement), menu, contenu, pied de page. Jetons du corps : {{ROOT}}, {{HOME}},
-    {{EMAIL}}."""
+    {{EMAIL}}. jsonld : données structurées (chaîne JSON) ; classe / principal : classes de <body> et de <main>
+    (pages de service : 'svc-page' / 'svc')."""
     r, h = racines(out, absolu)
     robots = 'noindex' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1'
-    canon = '' if noindex else f'<link rel="canonical" href="{url(out)}">\n'
+    canon = '' if noindex else f'<link rel="canonical" href="{url(out)}">\n<meta property="og:url" content="{url(out)}">\n'
+    ld = f'<script type="application/ld+json">{jsonld}</script>\n' if jsonld else ''
     body = body.replace('{{ROOT}}', r).replace('{{HOME}}', h).replace('{{EMAIL}}', EMAIL)
     return f'''<!doctype html>
 <html lang="fr">
@@ -78,6 +80,9 @@ def page(out, title, desc, body, noindex=False, absolu=False):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{O}assets/img/og-accueil.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
@@ -85,8 +90,8 @@ def page(out, title, desc, body, noindex=False, absolu=False):
 <script src="{r}assets/js/theme.js?v={version('assets/js/theme.js')}"></script>
 <link rel="stylesheet" href="{r}assets/css/site.css?v={version('assets/css/site.css')}">
 <script src="{r}assets/js/doc.js?v={version('assets/js/doc.js')}" defer></script>
-</head>
-<body class="doc-page">
+{ld}</head>
+<body class="{classe}">
 <header class="nav" id="nav">
   <div class="wide nav-in">
     <a href="{h}" class="logo" aria-label="{MARQUE}, accueil">
@@ -114,14 +119,14 @@ def page(out, title, desc, body, noindex=False, absolu=False):
   <a href="{h}#services">Services</a><a href="{h}#fidelite">Fidélité</a><a href="{h}#realisations">Réalisations</a><a href="{h}#formules">Formules</a><a href="{h}#methode">Méthode</a><a href="{h}#studio">Studio</a><a href="{h}#contact">Contact</a>
 </nav>
 
-<main class="doc" id="top">
+<main class="{principal}" id="top">
 {body.rstrip()}
 </main>
 
 <footer>
   <div class="wide">
     <div class="fcols">
-      <div><h2>Services</h2><a href="{h}#sites-web">Sites web</a><a href="{h}#fidelite">Fidélité</a><a href="{h}#applications">Applications</a><a href="{h}#ia">Solutions IA</a></div>
+      <div><h2>Services</h2><a href="{r}creation-site-internet/">Création de site internet</a><a href="{r}application-ios/">Applications iPhone et iPad</a><a href="{r}application-macos/">Applications Mac</a><a href="{r}application-web/">Applications web</a><a href="{r}solutions-ia/">Solutions IA</a><a href="{r}carte-fidelite-digitale/">Carte de fidélité digitale</a></div>
       <div><h2>Studio</h2><a href="{h}#realisations">Réalisations</a><a href="{h}#methode">Méthode</a><a href="{h}#studio">Le studio</a><a href="{r}assistance/">Assistance des apps</a></div>
       <div><h2>Pour vous</h2><a href="{h}#formules">Professionnels</a><a href="{h}#formules">Particuliers</a></div>
       <div><h2>Contact</h2><a href="{h}#contact">Démarrer un projet</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>

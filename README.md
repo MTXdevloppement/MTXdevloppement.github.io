@@ -22,9 +22,16 @@ en-tête et même pied de page.
 - `assistance/` et `realisations/<app>/confidentialite/` : page d’assistance des apps et politique de confidentialité
   de chaque app, construites à partir des données de `outils/generateur/apps.py`. Ces adresses sont déclarées dans
   App Store Connect : ne pas les changer.
-- Anciennes adresses : `/sites-internet/`, `/fidelite/`, `/applications/`, `/intelligence-artificielle/`, les
-  anciennes pages de tarifs, de refonte, de contact… renvoient vers la section de l’accueil qui les remplace, et les
-  anciennes pages des réalisations (`/realisations/<app>/`) ouvrent la carte de l’app sur l’accueil.
+- Pages de service (v5.6) : `/creation-site-internet/`, `/application-ios/`, `/application-macos/`,
+  `/application-web/`, `/solutions-ia/`, `/carte-fidelite-digitale/`, une par intention de recherche. Construites par
+  `outils/generateur/services.py` (en-tête, méthode, autres expertises, appel final, JSON-LD WebPage, Service,
+  BreadcrumbList et FAQPage tirée des questions affichées) ; le corps propre à chaque page est dans
+  `outils/generateur/pages/services/<slug>.html` (jetons `{{ROOT}}`, `{{DEVIS}}`, `{{IC:nom}}`, `{{TRAVAUX:cle,cle}}`).
+  Rien d’inventé : réalisations, garanties et délais sont ceux de l’accueil.
+- Anciennes adresses : `/sites-internet/` (et ses pages tarifs et refonte), `/fidelite/`, `/applications/` et
+  `/intelligence-artificielle/` renvoient vers la page de service qui les remplace ; les anciennes pages de contact,
+  formules… renvoient vers la section de l’accueil, et les anciennes pages des réalisations (`/realisations/<app>/`)
+  ouvrent la carte de l’app sur l’accueil.
 - `realisations/viewer/exemple/atelier-lune/` : site d’exemple fictif qui sert aux démonstrations de MTX Viewer
   (non indexé, photos créditées dans `img/credits.txt` et dans les mentions légales).
 

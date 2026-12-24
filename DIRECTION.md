@@ -41,6 +41,12 @@
   l’app réelle (simulateur iOS, mémos d’exemple fictifs analysés par le vrai moteur) et sa nouvelle icône ; son
   film reste celui de la première version. Sa politique de confidentialité suit la V2 (micro seul, Rappels à la
   demande, Apple Intelligence sur l’appareil).
+- **Version 5.7** (24 décembre 2026) : le film de la fidélité. La section Fidélité s’ouvre sur un film de 44 secondes
+  qui se passe au comptoir du Café Lumen, le commerce fictif des exemples (chevalet, QR code, carte dans le Wallet,
+  passage validé en caisse). Il est placé sous le titre, avant la démonstration : texte à gauche, film vertical à
+  droite dans une tuile, comme le téléphone de la démonstration qui lui répond à gauche juste en dessous. Il se lance
+  sans le son à l’écran, « Avec le son » le reprend au début ; son appel final, « Équipez votre commerce », est repris
+  par le bouton du bloc.
 
 ## Version 5 : une page, quatre expertises, de vraies réalisations
 
@@ -49,8 +55,8 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
 
 - **Quatre expertises** pour les pros comme pour les particuliers : sites web, fidélité, applications, IA. Chaque
   expertise a son exemple interactif (gîtes Les Aubiers, carte Café Lumen, agenda du Cabinet Ostra, assistant IA).
-- **Fidélité** : une section à part, avec une carte Apple Wallet qu’on ajoute, qu’on tamponne et qui se convertit en
-  points ou en paliers, plus le tableau de bord du commerçant (données d’exemple). Puis (v5.2) une carte qui change
+- **Fidélité** : une section à part, qui s’ouvre sur son film (v5.7), puis une carte Apple Wallet qu’on ajoute, qu’on
+  tamponne et qui se convertit en points ou en paliers, plus le tableau de bord du commerçant (données d’exemple). Puis (v5.2) une carte qui change
   de métier (six enseignes fictives : mécanique, récompense, bon moment pour écrire), une roue de bienvenue jouable
   (parts proportionnelles aux chances), neuf vignettes (dont rappel à proximité, avis Google, kit du comptoir) et
   douze questions fréquentes, reprises à l’identique dans le JSON-LD FAQPage.

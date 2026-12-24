@@ -669,6 +669,46 @@
   })();
 
   /* ═══════════════════════════════════════════════════════════════════════════
+     FILM DE LA FIDÉLITÉ — assets/video/fidelite.mp4, dans la section Fidélité
+     Il se lance sans le son quand la moitié du film est à l'écran, s'arrête quand il en sort ou que l'onglet est
+     caché, puis reprend où il en était. Il ne boucle pas : il reste sur son dernier plan. « Avec le son » le reprend
+     au début avec sa musique, comme dans les fiches des réalisations. Les commandes sont celles du navigateur : si le
+     visiteur met en pause, le film ne repart pas de lui-même ; s'il a mis le son, le film ne reprend pas non plus tout
+     seul en revenant à l'écran.
+     Pas de lancement automatique en mouvement réduit, en économie de données, ni si le navigateur le refuse (iPhone en
+     mode économie d'énergie) : l'affiche devient un bouton « Lire le film », qui lance le film avec le son (c'est un
+     geste du visiteur), et les commandes du navigateur apparaissent alors. Le fichier n'est chargé qu'à la première
+     lecture (preload="none"). Sans ce script : l'affiche et les commandes du navigateur (attribut controls).
+     ═══════════════════════════════════════════════════════════════════════════ */
+  (() => {
+    const box = $('#fidFilm');
+    if (!box) return;
+    const v = box.querySelector('video'), son = box.querySelector('.fm-son'), lire = box.querySelector('.fm-play');
+    let auto = !reduce && !(navigator.connection && navigator.connection.saveData);
+    let inView = false, held = false, ours = false;   // held : arrêté par le visiteur, ou film fini ; ours : pause posée par ce script
+    const mute = on => { v.muted = v.defaultMuted = on; v.toggleAttribute('muted', on); };   // Safari sur iPhone lit aussi l'attribut
+    function manual() {   // pas de lecture automatique : l'affiche et son bouton, à la place des commandes du navigateur
+      auto = false; mute(false); son.hidden = true;
+      if (!v.played.length) { v.controls = false; lire.hidden = false; }
+    }
+    function sync() {
+      const shown = inView && !document.hidden;
+      if (auto && shown && !held && v.muted && v.paused) {
+        v.play().catch(e => { if (e.name === 'NotAllowedError') manual(); });   // AbortError : une pause est arrivée avant la première image
+      } else if (!shown && !v.paused) { ours = true; v.pause(); }
+    }
+    if (auto) { mute(true); son.hidden = false; } else manual();
+    v.addEventListener('play', () => { held = false; lire.hidden = true; v.controls = true; });
+    v.addEventListener('pause', () => { if (!ours) held = true; ours = false; });
+    v.addEventListener('ended', () => { held = true; });
+    v.addEventListener('volumechange', () => { if (!v.muted) son.hidden = true; });
+    son.addEventListener('click', () => { mute(false); v.currentTime = 0; v.play().catch(() => {}); son.hidden = true; });
+    lire.addEventListener('click', () => { lire.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); });   // le focus passe au film et à ses commandes
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; sync(); }, { threshold: .5 }).observe(v);
+    document.addEventListener('visibilitychange', sync);
+  })();
+
+  /* ═══════════════════════════════════════════════════════════════════════════
      RÉALISATIONS — filtres, carrousel dont la carte affichée joue son film, fenêtre
      de détail ouverte sur le film de présentation, avec toutes les captures à un clic
      ═══════════════════════════════════════════════════════════════════════════ */

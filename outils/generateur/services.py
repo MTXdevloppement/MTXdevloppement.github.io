@@ -127,7 +127,7 @@ SERVICES = [
          service='Carte de fidélité digitale Apple Wallet et Google Wallet', type_service='Programme de fidélité',
          resume='Cartes de fidélité pour Apple Wallet et Google Wallet, sans application à télécharger : tampons, points ou paliers, validation en caisse sur iPhone ou iPad, offres, relances avec l’accord du client, statistiques.',
          points=['Apple Wallet et Google Wallet', 'Aucune app à télécharger', 'Validation sur iPhone ou iPad'],
-         lien='Créer ma carte de fidélité', lien2=('Essayer la carte de démonstration', '../#fidelite')),
+         lien='Créer ma carte de fidélité', lien2=('Essayer la carte de démonstration', '../#essayer')),
 ]
 
 ICONES = {  # pictogrammes des cartes « Autres expertises » (même style que les colonnes « Quelle solution pour vous ? »)

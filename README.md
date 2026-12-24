@@ -107,6 +107,19 @@ l’en-tête passe de l’un à l’autre sans recharger la page.
   Pour en ajouter un : `ffmpeg -i source.mp4 -vf scale=720:1280 -c:v libx264 -crf 27 -maxrate 900k -bufsize 1800k
   -c:a aac -b:a 96k -movflags +faststart assets/video/<app>.mp4`, puis `data-film` sur la carte dans `index.html`.
   Sans `data-film`, la fiche s’ouvre sur les captures seules. Les treize réalisations ont chacune leur film.
+- `assets/video/fidelite.mp4` : le film de la fidélité (44 s, sous-titres incrustés), dans la section Fidélité de
+  l’accueil, juste sous son titre : texte à gauche, film à droite (bloc `.fm` ; sur téléphone, le film d’abord). Il se
+  lance sans le son quand la moitié du film est à l’écran, s’arrête quand il en sort et reprend où il en était, sans
+  boucle ; « Avec le son » le reprend au début avec sa musique. Les commandes sont celles du navigateur : une pause du
+  visiteur est respectée. En mouvement réduit, en économie de données ou si le navigateur refuse la lecture
+  automatique (iPhone en mode économie d’énergie), l’affiche porte un bouton « Lire le film », qui le lance avec le
+  son. Le fichier n’est téléchargé qu’à la première lecture (`preload="none"`). Script : « FILM DE LA FIDÉLITÉ » dans
+  `site.js`. Les liens « Essayer la carte » mènent à la démonstration, placée sous le film (`/#essayer`).
+  Pour le remplacer : `ffmpeg -i source.mp4 -c:v libx264 -preset slower -crf 27 -profile:v high -level:v 3.1 -refs 4
+  -pix_fmt yuv420p -maxrate 1800k -bufsize 3600k -g 100 -c:a aac -b:a 96k -movflags +faststart -map_metadata -1
+  assets/video/fidelite.mp4` (débit plus haut que pour les films des réalisations : ce sont de vraies prises de vue),
+  puis son affiche, une image du film : `ffmpeg -ss 1.8 -i source.mp4 -frames:v 1 -c:v libwebp -quality 60
+  assets/img/fidelite-film.webp`. Si la durée change, mettre à jour le titre « en 44 secondes » dans `index.html`.
 - `assets/img/apps/` : icônes des apps.
 - `assets/img/photos/` : photos des exemples fictifs (Maison Arlette, Café Lumen, Les Aubiers), toutes libres de
   droits (CC0) ; auteurs et liens dans les mentions légales.

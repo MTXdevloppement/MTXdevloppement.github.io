@@ -732,6 +732,25 @@ button.u-reset,.u-reset{appearance:none;border:0;background:none;padding:0;margi
 .fid-facts div{padding-top:20px;border-top:1px solid var(--line)}
 .fid-facts b{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .fid-facts p{margin:0;color:var(--gray);font-size:15px}
+/* le film de la fidélité : texte à gauche, film vertical à droite, posé dans une tuile comme le téléphone de la démonstration.
+   --fm-p : marge intérieure de la tuile ; le film prend la hauteur de la tuile (78 % de l'écran, 700 px au plus). */
+.fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;margin-bottom:clamp(100px,14vw,170px)}
+.fm-txt .lead{margin-top:18px}
+.fm-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.fm-note{margin:22px 0 0;color:var(--dim);font-size:14px}
+.fm-stage{--fm-p:clamp(22px,3vw,36px);display:grid;place-items:center;min-height:min(78vh,700px);padding:var(--fm-p);border-radius:32px;background:radial-gradient(60% 55% at 50% 62%,rgba(255,184,107,.2),transparent 70%),var(--tile);overflow:hidden}
+.fm-frame{position:relative;isolation:isolate;width:min(100%,calc((min(78vh,700px) - 2*var(--fm-p))*9/16));aspect-ratio:9/16;border-radius:clamp(18px,2.2vw,28px);overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(var(--on),.14),0 40px 70px -40px rgba(0,0,0,.8)}
+.fm-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+/* sans lancement automatique (mouvement réduit, économie de données, refus du navigateur) : toute l'affiche est un bouton,
+   avec sa pastille « Lire le film » posée en bas, sous le titre de l'affiche */
+.fm-play{position:absolute;inset:0;z-index:2;display:grid;place-items:end center;padding:0 0 9%;border:0;border-radius:inherit;background:none;color:#fff;cursor:pointer}
+.fm-play[hidden]{display:none}
+.fm-play span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px 0 15px;border-radius:22px;background:rgba(36,36,38,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.14);font-size:16px;font-weight:500;letter-spacing:-.01em;transition:background .3s,transform .25s var(--spring)}
+.fm-play svg{width:16px;height:16px}
+.fm-play:hover span{background:rgba(58,58,60,.86)}
+.fm-play:active span{transform:scale(.97);transition-duration:.1s}
+.fm-play:focus-visible{outline:2px solid var(--link);outline-offset:-5px}
+#essayer{scroll-margin-top:84px}   /* titre masqué posé juste avant la démonstration : cible de « Essayer la carte » (la démonstration elle-même glisse à son apparition) */
 
 /* réalisations réelles */
 .chips{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
@@ -784,11 +803,11 @@ button.u-reset,.u-reset{appearance:none;border:0;background:none;padding:0;margi
 .dlg-film{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--link);font:inherit;font-size:17px;cursor:pointer}
 .dlg-film svg{width:16px;height:16px}
 .dlg-film:hover{text-decoration:underline}
-.dlg-son{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px 0 12px;border:0;border-radius:18px;background:rgba(36,36,38,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
-.dlg-son svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dlg-son:hover{background:rgba(58,58,60,.86)}
-.dlg-son:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.dlg-son[hidden]{display:none}
+.dlg-son,.fm-son{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px 0 12px;border:0;border-radius:18px;background:rgba(36,36,38,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.dlg-son svg,.fm-son svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dlg-son:hover,.fm-son:hover{background:rgba(58,58,60,.86)}
+.dlg-son:focus-visible,.fm-son:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.dlg-son[hidden],.fm-son[hidden]{display:none}
 /* Sur téléphone, le film prend toute la largeur : « Avec le son » et Fermer passent dans une bande au-dessus, pour ne
    pas couvrir les commandes de la vidéo (plein écran, son, lecture). */
 @media (max-width:760px){.dlg-media.is-film{padding-top:64px}}
@@ -827,6 +846,9 @@ body.dlg-open{overflow:hidden}
 @media (max-width:900px){
   .t-g,.t-c{grid-column:span 1}
   .t-f{grid-column:span 2}
+  .fm{grid-template-columns:1fr}
+  .fm-stage{order:-1;min-height:0}   /* une colonne : le film d'abord, puis son texte */
+  .fm-frame{width:min(100%,calc((min(78svh,640px) - 2*var(--fm-p))*9/16))}
   .fid{grid-template-columns:1fr}
   .fid-stage{min-height:auto;height:min(78svh,640px)}
   .fid-stage .u-phone{font-size:clamp(9px,min(2.1svh,4.2vw),15px)}
@@ -842,6 +864,7 @@ body.dlg-open{overflow:hidden}
   .proj-txt>p{display:none}
   .fid-facts{grid-template-columns:1fr}
   .fid-steps button{padding:12px 10px}
+  .fm-stage{--fm-p:16px;border-radius:24px}
 }
 
 /* bento · assistant IA d'exemple */
@@ -1007,7 +1030,7 @@ button.ap-it:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 /* réalisations : les captures gardent leurs couleurs, ce sont des objets */
 [data-theme="light"] .shots-p .shot,[data-theme="light"] .dlg-strip .shot-p{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 18px 40px -20px rgba(0,0,0,.35)}
 [data-theme="light"] .shots-m .shot{filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
-[data-theme="light"] .shot-film{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 18px 40px -20px rgba(0,0,0,.35)}
+[data-theme="light"] .shot-film,[data-theme="light"] .fm-frame{box-shadow:0 0 0 1px rgba(0,0,0,.1),0 18px 40px -20px rgba(0,0,0,.35)}
 [data-theme="light"] .dlg{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 50px 120px -20px rgba(0,0,0,.35)}
 [data-theme="light"] .dlg::backdrop{background:rgba(245,245,247,.6)}
 

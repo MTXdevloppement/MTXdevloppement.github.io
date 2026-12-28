@@ -213,7 +213,7 @@ def jsonld(s, body):
     url = f'{O}{s["slug"]}/'
     graph = [
         {"@type": "Organization", "@id": f"{O}#studio", "name": NOM, "alternateName": ["MTX Studio", "MTX"], "url": O,
-         "logo": f"{O}assets/img/apple-touch-icon.png", "email": "matheo.merchez1@gmail.com",
+         "logo": f"{O}assets/img/apple-touch-icon.png", "email": "mtxdeveloppement@gmail.com",
          "address": {"@type": "PostalAddress", "addressLocality": "Menton", "postalCode": "06500", "addressCountry": "FR"}},
         {"@type": "WebPage", "@id": f"{url}#page", "url": url, "name": s['titre'], "description": s['desc'], "inLanguage": "fr-FR",
          "isPartOf": {"@type": "WebSite", "@id": f"{O}#site", "url": O, "name": NOM},

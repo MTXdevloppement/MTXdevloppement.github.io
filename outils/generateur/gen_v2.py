@@ -7,7 +7,7 @@ from urllib.parse import quote
 SITE = sys.argv[1] if len(sys.argv) > 1 and __name__ == '__main__' else ''
 HERE = os.path.dirname(os.path.abspath(__file__))
 O = 'https://mtx-developpement.fr/'
-EMAIL = 'matheo.merchez1@gmail.com'
+EMAIL = 'mtxdeveloppement@gmail.com'
 
 def mailto(subject, body):
     q = lambda s: quote(s, safe='')

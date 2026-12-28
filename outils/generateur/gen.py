@@ -14,7 +14,7 @@ ASSETS = os.path.join(REPO, 'assets')
 SITE = REPO
 APERCU = '--apercu' in sys.argv
 O = 'https://mtx-developpement.fr/'
-EMAIL = 'matheo.merchez1@gmail.com'
+EMAIL = 'mtxdeveloppement@gmail.com'
 
 def mailto(subject, body):
     q = lambda s: quote(s, safe='')

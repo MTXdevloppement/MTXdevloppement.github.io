@@ -11,7 +11,7 @@ import gen
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 O = gen.O
 MAJ = '26 novembre 2026'
-MAIL = 'mtxstudio@proton.me'
+MAIL = 'matheo.merchez1@gmail.com'
 EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
 
 def mail(app, objet):

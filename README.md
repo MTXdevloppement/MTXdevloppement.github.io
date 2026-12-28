@@ -4,7 +4,7 @@ Site de MTX Studio : des apps pour iPhone, iPad, Apple Watch et Mac, des sites e
 
 En ligne : https://mtx-developpement.fr/
 
-Contact : mtxstudio@proton.me
+Contact : matheo.merchez1@gmail.com
 
 ## Modifier le site
 

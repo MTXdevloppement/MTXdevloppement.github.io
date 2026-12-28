@@ -4,7 +4,7 @@ import os
 from urllib.parse import quote
 
 O = 'https://mtx-developpement.fr/'
-EMAIL = 'matheo.merchez1@gmail.com'
+EMAIL = 'mtxdeveloppement@gmail.com'
 MARQUE = 'MTX Studio'
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "

@@ -45,14 +45,14 @@
     sc.innerHTML = `<span class="mtx-sc-halo" aria-hidden="true"></span>
 <span class="mtx-sc-rig"><span class="mtx-sc-pose">
 <span class="mtx-sc-ombre" aria-hidden="true"></span>
-<a class="mtx-tel" aria-label="Écrire au studio : ouvrir un e-mail adressé à mtxstudio@proton.me">
+<a class="mtx-tel" aria-label="Écrire au studio : ouvrir un e-mail adressé à matheo.merchez1@gmail.com">
 <span class="mtx-tel-touches"></span>
 <span class="mtx-tel-bord"><span class="mtx-tel-ecran">
 <span class="mtx-tel-etat"><span class="mtx-tel-heure" data-mtx-heure>9:41</span><span class="mtx-tel-ind"><svg viewBox="0 0 17 12"><path d="M8.5 2.4c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 8.5.7 10.3 10.3 0 0 0 1.4 3.6l1.1 1.2a8.6 8.6 0 0 1 6-2.4Zm0 3.5c1.4 0 2.6.5 3.6 1.4l1.1-1.2a6.9 6.9 0 0 0-9.4 0l1.1 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.4c-.7 0-1.3.3-1.8.7l1.8 2 1.8-2c-.5-.4-1.1-.7-1.8-.7Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2.1"/><path d="M24 4v4c.9-.3 1.5-1.1 1.5-2S24.9 4.3 24 4Z" opacity=".45"/></svg></span></span>
 <span class="mtx-msg">
 <span class="mtx-msg-haut"><span>Annuler</span><span class="mtx-msg-envoi"><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></span></span>
 <span class="mtx-msg-titre">Nouveau message</span>
-<span class="mtx-msg-ligne"><span>À :</span><b>mtxstudio@proton.me</b></span>
+<span class="mtx-msg-ligne"><span>À :</span><b>matheo.merchez1@gmail.com</b></span>
 <span class="mtx-msg-ligne"><span>Objet :</span>Un projet pour MTX Studio</span>
 <span class="mtx-msg-corps" data-mtx-corps></span>
 </span>
@@ -69,7 +69,7 @@
 <span class="mtx-montre-couronne"></span><span class="mtx-montre-bouton"></span>
 </span>
 </span></span>`;
-    sc.querySelector('.mtx-tel').href = 'mailto:mtxstudio@proton.me?subject=Un%20projet%20pour%20MTX%20Studio&body=Bonjour%2C%0A%0AMon%20projet%20en%20quelques%20lignes%20%3A%0A%0A%0AType%20de%20projet%20%28app%2C%20site%20web%2C%20logiciel%2C%20syst%C3%A8me%20d%E2%80%99IA%2C%20jeu%29%20et%20appareils%20vis%C3%A9s%20%3A%0A%0A%0A%C3%89ch%C3%A9ance%20souhait%C3%A9e%20%3A%0A%0A';
+    sc.querySelector('.mtx-tel').href = 'mailto:matheo.merchez1@gmail.com?subject=Un%20projet%20pour%20MTX%20Studio&body=Bonjour%2C%0A%0AMon%20projet%20en%20quelques%20lignes%20%3A%0A%0A%0AType%20de%20projet%20%28app%2C%20site%20web%2C%20logiciel%2C%20syst%C3%A8me%20d%E2%80%99IA%2C%20jeu%29%20et%20appareils%20vis%C3%A9s%20%3A%0A%0A%0A%C3%89ch%C3%A9ance%20souhait%C3%A9e%20%3A%0A%0A';
     enveloppe.prepend(sc);
     enveloppe.classList.add('mtx-avec-sc');
 

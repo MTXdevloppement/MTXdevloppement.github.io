@@ -6,7 +6,7 @@ projet a son devis gratuit.
 
 En ligne : https://mtx-developpement.fr/
 
-Contact : matheo.merchez1@gmail.com
+Contact : mtxdeveloppement@gmail.com
 
 ## Structure (version 5.1, décembre 2026)
 

@@ -4,7 +4,7 @@ import hashlib, os, re
 from urllib.parse import quote
 
 O = 'https://mtx-developpement.fr/'
-EMAIL = 'matheo.merchez1@gmail.com'
+EMAIL = 'mtxdeveloppement@gmail.com'
 MARQUE = 'MTX Studio'
 
 # Bascule du thème clair / sombre (v5.1) : même bouton que dans index.html, piloté par assets/js/theme.js.

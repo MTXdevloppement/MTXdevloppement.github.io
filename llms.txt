@@ -1,6 +1,6 @@
 # MTX Développement
 
-> MTX Développement (mtx-developpement.fr) est un studio français indépendant installé à Menton (Alpes-Maritimes, Côte d’Azur), qui exerce sous le nom commercial MTX Studio. Il conçoit et code sur mesure quatre types de projets, pour les professionnels comme pour les particuliers : des sites web, des cartes de fidélité digitales (Apple Wallet et Google Wallet), des applications iPhone, iPad, Mac et web, et des outils d’intelligence artificielle. Les prix ne sont pas affichés : chaque projet fait l’objet d’un devis gratuit, à prix fixe, envoyé sous 24 h ouvrées. Contact : matheo.merchez1@gmail.com.
+> MTX Développement (mtx-developpement.fr) est un studio français indépendant installé à Menton (Alpes-Maritimes, Côte d’Azur), qui exerce sous le nom commercial MTX Studio. Il conçoit et code sur mesure quatre types de projets, pour les professionnels comme pour les particuliers : des sites web, des cartes de fidélité digitales (Apple Wallet et Google Wallet), des applications iPhone, iPad, Mac et web, et des outils d’intelligence artificielle. Les prix ne sont pas affichés : chaque projet fait l’objet d’un devis gratuit, à prix fixe, envoyé sous 24 h ouvrées. Contact : mtxdeveloppement@gmail.com.
 
 Le studio conçoit et code chaque projet lui-même, sans sous-traitance : le client échange directement avec la personne qui le réalise. Il travaille avec des clients de toute la France, en visio et par e-mail. Méthode en quatre étapes : échange (réponse sous 24 h ouvrées, puis une heure gratuite pour comprendre le besoin), devis (gratuit, prix fixe et date de livraison écrits), maquette interactive et réalisation (rien n’avance sans l’accord du client), lancement (mise en ligne, prise en main, suivi et évolutions). Le nom de domaine, le code source, les comptes et les contenus sont au nom du client ; aucun abonnement n’est imposé. Pour un site, paiement possible en trois fois sans frais.
 
@@ -39,7 +39,7 @@ L’[accueil](https://mtx-developpement.fr/) présente l’ensemble, avec des d�
 - [Formules](https://mtx-developpement.fr/#formules) : quelle solution pour les professionnels et pour les particuliers ; tout est sur devis gratuit.
 - [Méthode](https://mtx-developpement.fr/#methode) : les quatre étapes, de l’échange au lancement.
 - [Le studio](https://mtx-developpement.fr/#studio) : sans sous-traitance, à Menton et dans toute la France, tout au nom du client.
-- [Contact](https://mtx-developpement.fr/#contact) : un formulaire qui prépare un e-mail dans la messagerie du visiteur (rien ne passe par le site), et l’adresse matheo.merchez1@gmail.com.
+- [Contact](https://mtx-developpement.fr/#contact) : un formulaire qui prépare un e-mail dans la messagerie du visiteur (rien ne passe par le site), et l’adresse mtxdeveloppement@gmail.com.
 
 Les commerces montrés dans les exemples (Maison Arlette, Café Lumen, Les Aubiers, Cabinet Ostra) sont fictifs et servent d’illustration.
 

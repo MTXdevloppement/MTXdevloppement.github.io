@@ -937,7 +937,7 @@
      FORMULAIRE — rien ne passe par le site : il prépare l'e-mail dans la
      messagerie du visiteur (comme le promet la page Confidentialité).
      ═══════════════════════════════════════════════════════════════════════════ */
-  const DEST = 'matheo.merchez1@gmail.com';
+  const DEST = 'mtxdeveloppement@gmail.com';
   const form = $('#form'), status = $('#status');
   const fName = $('#f-name'), fMail = $('#f-mail'), fMsg = $('#f-msg');
   const say = (cls, ...parts) => { status.className = `status ${cls}`; status.replaceChildren(...parts); };

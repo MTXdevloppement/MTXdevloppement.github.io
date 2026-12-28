@@ -18,7 +18,7 @@ ASSETS = os.path.join(REPO, 'assets')
 SITE = REPO
 APERCU = '--apercu' in sys.argv
 O = 'https://mtx-developpement.fr/'
-EMAIL = 'mtxstudio@proton.me'
+EMAIL = 'matheo.merchez1@gmail.com'
 MARQUE = 'MTX Développement'
 
 def mailto(subject, body):

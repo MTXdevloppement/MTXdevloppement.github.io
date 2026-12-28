@@ -5,7 +5,7 @@ iPad et Mac pour les commerces et les professionnels. Aucun prix affiché : chaq
 
 En ligne : https://mtx-developpement.fr/
 
-Contact : matheo.merchez1@gmail.com
+Contact : mtxdeveloppement@gmail.com
 
 ## Modifier le site
 

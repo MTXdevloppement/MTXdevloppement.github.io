@@ -6,7 +6,7 @@ les boutons d’action mènent au formulaire de demande, en bas de chaque page d
 
 En ligne : https://mtx-developpement.fr/
 
-Contact : matheo.merchez1@gmail.com
+Contact : mtxdeveloppement@gmail.com
 
 ## Modifier le site
 
@@ -43,7 +43,7 @@ Pour un aperçu non indexé dans `/apercu/`, ajouter `--apercu` aux deux premiè
 ## Formulaire de demande
 
 Le formulaire de la section contact envoie les demandes par Web3Forms (web3forms.com), qui les transmet par e-mail à
-matheo.merchez1@gmail.com. Pour l’activer : créer la clé d’accès sur web3forms.com avec cette adresse, la coller dans
+mtxdeveloppement@gmail.com. Pour l’activer : créer la clé d’accès sur web3forms.com avec cette adresse, la coller dans
 `WEB3FORMS_KEY` (en haut de `gen.py`), puis régénérer. La clé est publique par conception (elle ne permet que
 d’écrire à cette adresse). La politique de sécurité (CSP), le texte du bouton et la page Confidentialité suivent
 d’eux-mêmes (`<!--si-formulaire-->` / `<!--sans-formulaire-->` dans `pages/confidentialite.html`).

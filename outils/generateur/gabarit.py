@@ -141,14 +141,16 @@ def page(out, title, desc, body, noindex=False, absolu=False, jsonld=None, class
 
 def redirection(out, cible, phrase):
     """Ancienne adresse : GitHub Pages ne fait pas de redirection serveur, la page renvoie donc vers `cible`
-    (une section ou une carte de l’accueil)."""
+    (une page de service, une section ou une carte de l’accueil).
+    Pas de `noindex` ici : Google lit un `refresh` à 0 s comme une redirection permanente et reporte l’ancienne
+    adresse (ses liens, son historique) sur la cible. Avec un `noindex`, il classe la page en « Exclue par la balise
+    noindex » et s’arrête là, sans rien transmettre."""
     rel = racines(out)[1] + cible if cible.startswith('#') else '../' * out.count('/') + cible
     return f'''<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <title>{MARQUE}</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="{O}{cible}">
 <meta http-equiv="refresh" content="0; url={rel}">
 </head>

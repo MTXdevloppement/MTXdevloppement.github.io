@@ -1,4 +1,5 @@
-# Régénère sitemap.xml : toutes les pages indexables (ni noindex, ni redirection), hors outils/.
+# Régénère sitemap.xml : toutes les pages indexables (ni noindex, ni redirection), hors outils/ et hors politiques
+# de confidentialité des apps.
 # lastmod = date du dernier commit qui touche la page, ou aujourd'hui si elle est modifiée et pas encore commitée.
 # Usage (depuis la racine du dépôt) : python3 outils/generateur/plan.py .
 import os, re, sys, subprocess, datetime
@@ -21,6 +22,10 @@ for dirpath, dirs, files in os.walk(SITE):
         rel = os.path.relpath(os.path.join(dirpath, f), SITE)
         s = open(os.path.join(SITE, rel), encoding='utf8').read()
         if 'http-equiv="refresh"' in s or re.search(r'<meta name="robots" content="[^"]*noindex', s): continue
+        # Politiques de confidentialité des apps : adresses déclarées dans App Store Connect, utiles aux utilisateurs
+        # mais sans intérêt de recherche. Elles restent en ligne et indexables (liens depuis /assistance/), seulement
+        # hors du plan, pour que le plan ne liste que les pages que l’on veut voir dans Google.
+        if re.match(r'realisations/[^/]+/confidentialite/', rel.replace(os.sep, '/')): continue
         canon = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         if not canon or not canon.group(1).startswith(O): continue
         url = canon.group(1)

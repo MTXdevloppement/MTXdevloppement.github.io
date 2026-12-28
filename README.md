@@ -6,7 +6,7 @@ projet a son devis gratuit.
 
 En ligne : https://mtx-developpement.fr/
 
-Contact : mtxstudio@proton.me
+Contact : matheo.merchez1@gmail.com
 
 ## Structure (version 5.7, décembre 2026)
 

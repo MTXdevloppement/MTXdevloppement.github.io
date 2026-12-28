@@ -4,7 +4,7 @@ import hashlib, os, re
 from urllib.parse import quote
 
 O = 'https://mtx-developpement.fr/'
-EMAIL = 'mtxstudio@proton.me'
+EMAIL = 'matheo.merchez1@gmail.com'
 MARQUE = 'MTX Studio'
 INSTAGRAM = 'https://www.instagram.com/mtxstudiodev/'
 

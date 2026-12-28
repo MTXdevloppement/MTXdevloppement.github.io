@@ -15,7 +15,7 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const EMAIL = 'matheo.merchez1@gmail.com';
+  const EMAIL = 'mtxdeveloppement@gmail.com';
   const params = new URLSearchParams(window.location.search);
 
   /* ---------------------------------------------------------------------

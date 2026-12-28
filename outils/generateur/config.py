@@ -65,10 +65,10 @@ ADRESSE = {"@type": "PostalAddress", "addressLocality": "Menton", "postalCode": 
 ZONE = [{"@type": "City", "name": "Menton"}, {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}, {"@type": "Country", "name": "France"}]
 
 ORG = {"@type": "Organization", "@id": O + "#studio", "name": "MTX Studio", "url": O,
-       "logo": O + "assets/img/apple-touch-icon.png", "image": O + "assets/img/og-mtx-studio.png", "email": "mtxstudio@proton.me",
+       "logo": O + "assets/img/apple-touch-icon.png", "image": O + "assets/img/og-mtx-studio.png", "email": "matheo.merchez1@gmail.com",
        "description": "MTX Studio, studio indépendant basé à Menton, conçoit des sites internet, des applications (iPhone, iPad, Apple Watch, Mac, web) et des solutions d’intelligence artificielle pour les entreprises.",
        "alternateName": ["MTX Développement", "MTX"], "address": ADRESSE, "areaServed": ZONE, "knowsLanguage": "fr",
-       "contactPoint": {"@type": "ContactPoint", "email": "mtxstudio@proton.me", "contactType": "sales", "availableLanguage": ["fr"]},
+       "contactPoint": {"@type": "ContactPoint", "email": "matheo.merchez1@gmail.com", "contactType": "sales", "availableLanguage": ["fr"]},
        "knowsAbout": ["Création de sites internet", "Refonte de sites internet", "Référencement naturel", "Développement d’applications iOS", "Développement d’applications macOS", "Swift", "SwiftUI", "Applications web", "TypeScript", "React", "Python", "Intelligence artificielle", "IA locale", "Assistants documentaires", "Automatisation"],
        "makesOffer": [
            {"@type": "Offer", "itemOffered": {"@id": O + "sites-internet/#service"}},

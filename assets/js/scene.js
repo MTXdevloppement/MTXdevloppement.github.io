@@ -26,7 +26,7 @@
   const mailBody = $('[data-mail-body]');
   const captions = $$('[data-scene-caption]', document);
 
-  const MAIL = 'mailto:mtxstudio@proton.me?subject=Un%20projet%20pour%20MTX%20Studio&body=Bonjour%2C%0A%0AMon%20projet%20en%20quelques%20lignes%20%3A%0A%0A%0AType%20de%20projet%20%28app%2C%20site%20web%2C%20logiciel%2C%20syst%C3%A8me%20d%E2%80%99IA%2C%20jeu%29%20et%20appareils%20vis%C3%A9s%20%3A%0A%0A%0A%C3%89ch%C3%A9ance%20souhait%C3%A9e%20%3A%0A%0A';
+  const MAIL = 'mailto:matheo.merchez1@gmail.com?subject=Un%20projet%20pour%20MTX%20Studio&body=Bonjour%2C%0A%0AMon%20projet%20en%20quelques%20lignes%20%3A%0A%0A%0AType%20de%20projet%20%28app%2C%20site%20web%2C%20logiciel%2C%20syst%C3%A8me%20d%E2%80%99IA%2C%20jeu%29%20et%20appareils%20vis%C3%A9s%20%3A%0A%0A%0A%C3%89ch%C3%A9ance%20souhait%C3%A9e%20%3A%0A%0A';
   const SHOT_MS = 2800;
   const IDLE = {
     name: 'L’écran d’accueil du studio',
@@ -97,7 +97,7 @@
     },
     mail: {
       name: 'Nouveau message', site: MAIL, link: ['Écrire au studio', ''],
-      legend: 'À : mtxstudio@proton.me', shots: [],
+      legend: 'À : matheo.merchez1@gmail.com', shots: [],
     },
   };
   const ORDER = ['gorun', 'space', 'viewer', 'triade', 'steno', 'kompagnion'];

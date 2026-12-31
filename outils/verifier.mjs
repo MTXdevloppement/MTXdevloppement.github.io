@@ -32,7 +32,7 @@ const fichier = (page, url) => {
 };
 // Feuilles de style et scripts versionnés (?v= = 8 premiers caractères du SHA-1 du fichier, posés par npm run build) :
 // sans version à jour, Safari et les autres navigateurs peuvent garder l’ancien fichier en cache.
-const VERSIONNES = ['assets/css/site.css', 'assets/js/site.js', 'assets/js/theme.js', 'assets/js/doc.js'];
+const VERSIONNES = ['assets/css/site.css', 'assets/js/site.js', 'assets/js/theme.js', 'assets/js/doc.js', 'assets/css/mtx.css', 'assets/js/mtx.js'];
 const empreinte = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
 
 const externe = (u) => /^(https?:|mailto:|tel:|data:|#)/.test(u) || u.startsWith('//');

@@ -10,7 +10,7 @@
 #
 # Règle : rien d'inventé. Les faits cités (garanties, délais de réponse, réalisations) sont ceux de l'accueil.
 import html as H, json, os, re
-from gabarit import O, mailto
+from gabarit import FLECHES, NOTE_MARQUES, O, mailto, scene, typo, visuel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOM = 'MTX Développement'
@@ -28,6 +28,18 @@ TRAVAUX = {
     'gorun': ('GoRun', 'Course à pied · iPhone et Apple Watch',
               'Courir contre son meilleur temps sur son parcours habituel : avance en vert, retard en rouge, une voix à chaque kilomètre. Relié à Apple Santé.',
               [('gorun-1.webp', 640, 1392, 'Course en direct'), ('gorun-3.webp', 640, 1392, 'Détail d’une course')]),
+    'epure': ('Épure', 'Tri de photos et de mails · iPhone',
+              'Un geste pour garder, supprimer ou classer, photo par photo, puis mail par mail. Doublons et photos floues repérés sur l’iPhone.',
+              [('epure-1.webp', 640, 1392, 'Le tri, photo par photo'), ('epure-4.webp', 640, 1392, 'Les photos similaires')]),
+    'tiroir': ('Tiroir', 'Papiers du foyer · iPhone',
+               'Lit les papiers scannés, propose leur type, leurs dates et leur montant, puis prévient avant l’échéance. Sans compte ni serveur.',
+               [('tiroir-1.webp', 640, 1392, 'L’accueil'), ('tiroir-2.webp', 640, 1392, 'Les échéances')]),
+    'memora': ('Memora', 'Carnet de lieux · iPhone',
+               'Une carte de vos lieux préférés, avec photos, notes et étoiles, et une alerte quand vous repassez tout près.',
+               [('memora-1.webp', 640, 1392, 'La carte'), ('memora-2.webp', 640, 1392, 'La fiche d’un lieu')]),
+    'loyalty': ('MTX Loyalty', 'Fidélité au comptoir · iPhone',
+                'L’app du commerçant : retrouver un client par son prénom, ajouter un tampon, fixer la récompense et suivre la semaine.',
+                [('loyalty-1.webp', 640, 1392, 'L’accueil du commerce'), ('loyalty-2.webp', 640, 1392, 'Un tampon à ajouter')]),
     'steno': ('Sténo', 'Mémos vocaux en notes · iPhone et iPad',
               'Transcrit les mémos vocaux et en tire les tâches, les personnes, les décisions et les dates. Rien ne quitte l’iPhone.',
               [('steno-2.webp', 640, 1392, 'La transcription en direct'), ('steno-3.webp', 640, 1392, 'Un mémo rangé, avec ses tâches et ses dates')]),
@@ -72,7 +84,7 @@ SERVICES = [
          service='Création de site internet', type_service='Création de site internet',
          resume='Conception et développement de sites internet sur mesure (vitrine, réservation, commande, boutique en ligne) et refonte de sites existants, rapides, adaptés au téléphone et prêts pour le référencement.',
          points=['Devis gratuit sous 24 h ouvrées', 'Domaine et hébergement compris la 1re année', 'Paiement en 3 fois sans frais'],
-         lien='Créer mon site internet', lien2=('Essayer la démonstration', '../#sites-web')),
+         lien='Créer mon site internet', lien2=('Voir un exemple', '#exemple')),
     dict(slug='application-ios', court='Apps iPhone et iPad', icone='ios',
          titre='Création d’application iPhone et iPad · MTX Développement',
          desc='Développeur d’applications iOS natives pour iPhone et iPad : de la maquette interactive à la publication sur l’App Store, à votre nom. Devis gratuit.',
@@ -127,43 +139,45 @@ SERVICES = [
          service='Carte de fidélité digitale Apple Wallet et Google Wallet', type_service='Programme de fidélité',
          resume='Cartes de fidélité pour Apple Wallet et Google Wallet, sans application à télécharger : tampons, points ou paliers, validation en caisse sur iPhone ou iPad, offres, relances avec l’accord du client, statistiques.',
          points=['Apple Wallet et Google Wallet', 'Aucune app à télécharger', 'Validation sur iPhone ou iPad'],
-         lien='Créer ma carte de fidélité', lien2=('Essayer la carte de démonstration', '../#essayer')),
+         lien='Créer ma carte de fidélité', lien2=('Essayer la carte', '#essayer')),
 ]
 
-ICONES = {  # pictogrammes des cartes « Autres expertises » (même style que les colonnes « Quelle solution pour vous ? »)
-    'web': ('linear-gradient(180deg,#0a84ff,#0040dd)', '<rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8h18M8 21h8"/>'),
-    'ios': ('linear-gradient(180deg,#30d158,#248a3d)', '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
-    'mac': ('linear-gradient(180deg,#8e8e93,#48484a)', '<rect x="3.5" y="4" width="17" height="11.5" rx="2"/><path d="M2 19.5h20M9.5 17.5h5"/>'),
-    'webapp': ('linear-gradient(180deg,#64d2ff,#0a84ff)', '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M7.5 13h4M7.5 16h7"/>'),
-    'ia': ('var(--glow)', '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'),
-    'fid': ('linear-gradient(180deg,#ffb86b,#c2410c)', '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>'),
+# Visuels (assets/img/produits, images de synthèse faites avec les vraies captures) : (fichier, description)
+VISUELS = {
+    'creation-site-internet': ('web', 'Le site d’exemple Atelier Lune, sur un ordinateur portable et un téléphone'),
+    'application-ios': ('ios', 'Trois apps du studio sur iPhone : Tirelire, GoRun et Space'),
+    'application-macos': ('mac', 'Volta, logiciel Mac du studio, sur un ordinateur portable'),
+    'application-web': ('webapp', 'Startup3D, application web du studio, sur une tablette'),
+    'solutions-ia': ('ia', 'Knowledge AI sur une tablette et Sténo sur un téléphone'),
+    'carte-fidelite-digitale': ('fid', 'Des cartes de fidélité d’exemple, dans le portefeuille d’un téléphone et autour'),
 }
-
-# Pictogrammes des tuiles ({{IC:nom}} dans un corps) : tracés repris du sprite de l'accueil (index.html).
-PICTOS = {
-    'lock': '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-    'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    'cal': '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
-    'doc': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
-    'up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
-    'search': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
-    'mail': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>',
-    'msg': '<path d="M5 4.5h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/>',
-    'folder': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-    'user': '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/>',
-    'gear': '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
-    'spark': '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
-    'wallet': '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>',
-    'phone': '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-    'screen': '<rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8h18M8 21h8"/>',
-    'code': '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/>',
-    'pin': '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    'bolt': '<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',
+# Visuel et légende de chaque réalisation ; NOIRES : celles qui se présentent sur fond noir.
+PROJETS = {
+    'kompagnion': ('p-kompagnion', 'Kompagnion sur iPhone : documents, accueil et demandes'),
+    'triade': ('p-triade', 'Triade : tableur sur Mac et accueil sur iPhone'),
+    'gorun': ('p-gorun', 'GoRun sur iPhone : détail d’une course, course en direct et carte'),
+    'space': ('p-space', 'Space sur iPhone : écran d’accueil et partie en cours'),
+    'steno': ('p-steno', 'Sténo sur iPhone : mémos du jour, transcription en direct et mémo rangé'),
+    'viewer': ('p-viewer', 'MTX Viewer sur iPhone : bibliothèque de sites et inspecteur réseau'),
+    'escale': ('p-escale', 'Escale sur iPhone : fiche du voyage, accueil et programme'),
+    'tirelire': ('p-tirelire', 'Tirelire sur iPhone : objectifs, synthèse et détail d’un objectif'),
+    'epure': ('p-epure', 'Épure sur iPhone : tri des mails, tri des photos et photos similaires'),
+    'synapse': ('p-synapse', 'Synapse sur iPhone : une carte, les paquets du jour et les statistiques'),
+    'tiroir': ('p-tiroir', 'Tiroir sur iPhone : échéances, accueil et dossier de location'),
+    'elan': ('p-elan', 'Élan sur iPhone : widget de l’écran d’accueil, phrase du jour et bibliothèque'),
+    'memora': ('p-memora', 'Memora sur iPhone : fiche d’un lieu, carte et statistiques'),
+    'maillon': ('p-maillon', 'Maillon sur iPhone : un chantier, les entreprises et les gains'),
+    'loyalty': ('p-loyalty', 'MTX Loyalty sur iPhone : clients, tampons d’un client et accueil du commerce'),
+    'mue': ('p-mue', 'Mue sur Mac : la fenêtre d’accueil'),
+    'volta': ('p-volta', 'Volta sur Mac : le budget'),
+    'knowledge-ai': ('p-knowledge-ai', 'Knowledge AI sur Mac et sur téléphone'),
+    'startup3d': ('webapp', 'Startup3D sur tablette : l’agence, de jour'),
+    'gestion': ('p-gestion', 'Gestion sur Mac : le tableau de bord'),
 }
-
-
-def picto(nom):
-    return f'<span class="sym-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{PICTOS[nom]}</svg></span>'
+NOIRES = {'gorun', 'space', 'knowledge-ai', 'synapse', 'elan'}
+NOTE_VISUELS = 'Appareils en images de synthèse, avec les vraies interfaces du studio et des données de démonstration.'
+NOTES = {'creation-site-internet': 'Les Aubiers et Atelier Lune sont des entreprises fictives. <a href="../mentions-legales.html">Crédits des photos d’exemple</a>.',
+         'carte-fidelite-digitale': 'Les commerces des cartes d’exemple et le Café Lumen sont fictifs.'}
 
 
 ETAPES = [
@@ -180,24 +194,17 @@ def devis(s):
 
 
 def travaux(cles, r):
-    """Cartes des réalisations réelles, avec un lien vers leur fiche sur l'accueil (/#p-<cle>)."""
-    out = []
-    telephones = [c for c in cles if TRAVAUX[c][3][0][1] < TRAVAUX[c][3][0][2]]
-    seul = telephones[-1] if len(telephones) % 2 else None  # carte téléphone sans voisine : pleine largeur
+    """Réalisations réelles, avec un lien vers leur fiche sur l'accueil (/#p-<cle>)."""
+    out = ''
     for c in cles:
-        nom, sous, texte, shots = TRAVAUX[c]
-        large = shots[0][1] > shots[0][2]
-        imgs = ''.join(f'<img src="{r}assets/img/ecrans/{f}" alt="{H.escape(nom)} : {H.escape(leg)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
-                       for f, w, h, leg in shots)
-        out.append(f'''<article class="work fade{' work-m' if large else ''}{' work-solo' if c == seul else ''}">
-  <div class="work-txt">
-    <div class="proj-id"><img src="{r}assets/img/apps/icone-{c}.webp" alt="" width="48" height="48" loading="lazy"><span><b>{nom}</b><small>{sous}</small></span></div>
-    <p>{texte}</p>
-    <a class="more" href="{r}#p-{c}">Voir le film et les écrans<span class="sr-only"> de {nom}</span></a>
-  </div>
-  <div class="work-shots">{imgs}</div>
-</article>''')
-    return '<div class="works">\n' + '\n'.join(out) + '\n</div>'
+        nom, sous, texte = TRAVAUX[c][:3]
+        out += f'''
+      <article class="work{' noir' if c in NOIRES else ''}">
+        <div class="work-t"><div><h3>{nom}</h3><p class="sub">{sous}</p><p class="txt">{texte}</p></div>
+        <p class="acts"><button type="button" class="btn" data-essai="{c}">Essayer<span class="vh"> {nom}</span></button><a class="lk" href="{r}#p-{c}">Film et écrans<span class="vh"> de {nom}</span></a></p></div>
+        <div class="work-v">{scene(*PROJETS[c], r, 800, mode='vu')}</div>
+      </article>'''
+    return f'<div class="rail" tabindex="0" role="group" aria-label="Réalisations">{out}\n    </div>\n    {FLECHES}'
 
 
 def faq_jsonld(body):
@@ -233,68 +240,64 @@ def jsonld(s, body):
 
 
 def autres(s, r):
-    cartes = []
-    for o in SERVICES:
-        if o is s: continue
-        fond, trace = ICONES[o['icone']]
-        cartes.append(f'<a class="col svc-link fade" href="{r}{o["slug"]}/"><span class="ic" style="background:{fond}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{trace}</svg></span>'
-                      f'<h3>{o["court"]}</h3><p class="tag">{H.escape(o["eyebrow"])}</p><span class="more">Découvrir</span></a>')
-    return '\n'.join(cartes)
+    return ''.join(f'<a href="{r}{o["slug"]}/"><span class="im">{scene('fid', '', r, 200, mode='fixe').replace(' role="img" aria-label=""', ' aria-hidden="true"') if o['slug'] == 'carte-fidelite-digitale' else visuel(VISUELS[o['slug']][0], '', r, '200px')}</span>{o["court"]}</a>'
+                   for o in SERVICES if o is not s)
+
+
+def habiller(brut):
+    """Corps d'une page : jetons d'icônes retirés (une idée, un titre, une phrase suffisent) et fonds alternés, gris puis blanc."""
+    brut = re.sub(r'\{\{IC:[a-z]+\}\}|<span class="n">.*?</span>', '', brut).replace(' style="padding-top:0"', '')
+    n = iter(range(99))
+    return re.sub(r'<section class="sec', lambda m: m.group(0) + (' alt' if next(n) % 2 == 0 else ''), brut)
 
 
 def corps(s, r):
-    """Corps complet de la page : en-tête, sections propres à la page, méthode, autres expertises, appel final."""
-    brut = open(os.path.join(HERE, 'pages', 'services', s['slug'] + '.html'), encoding='utf8').read()
-    brut = re.sub(r'\{\{TRAVAUX:([a-z0-9,-]+)\}\}', lambda m: travaux(m.group(1).split(','), r), brut)
+    """Corps complet de la page : premier écran, sections propres à la page, méthode, autres expertises, appel final."""
     d = devis(s)
-    brut = brut.replace('{{DEVIS}}', d).replace('{{ROOT}}', r)
-    brut = re.sub(r'\{\{IC:([a-z]+)\}\}', lambda m: picto(m.group(1)), brut)
-    lien2, ancre2 = s.get('lien2', ('Voir des réalisations', '#realisations'))
-    points = ''.join(f'<li>{p}</li>' for p in s['points'])
-    etapes = ''.join(f'<div class="step"><span class="n">Étape {i}</span><h3>{t}</h3><p>{p}</p></div>' for i, (t, p) in enumerate(ETAPES, 1))
-    return f'''<section class="svc-hero" aria-labelledby="titre">
-  <div class="w">
-    <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="{r or './'}">Accueil</a></li><li aria-current="page">{s['court']}</li></ol></nav>
-    <p class="eyebrow">{s['eyebrow']}</p>
-    <h1 class="h-l" id="titre">{s['h1']}</h1>
-    <p class="lead">{s['lead']}</p>
-    <div class="cta"><a class="btn btn-blue" href="{d}">Demander un devis gratuit</a><a class="more" href="{ancre2}">{lien2}</a></div>
-    <ul class="proj-facts svc-points">{points}</ul>
-  </div>
-</section>
+    lien2, ancre2 = s.get('lien2', ('Voir les réalisations', '#realisations'))
+    etapes = ''.join(f'<li class="step"><h3>{t}</h3><p>{p}</p></li>' for t, p in ETAPES)
+    milieu = open(os.path.join(HERE, 'pages', 'services', s['slug'] + '.html'), encoding='utf8').read()
+    suite = habiller(f'''{milieu.strip()}
 
-{brut.strip()}
-
-<section class="sec svc-sec" aria-labelledby="methode">
+<section class="sec" id="methode" aria-labelledby="mt">
   <div class="wide">
-    <div class="sec-head fade"><h2 class="h-l" id="methode">Simple, du début à la fin.</h2><p class="lead">Vous parlez directement à la personne qui conçoit et code votre projet, sans sous-traitance.</p></div>
-    <div class="steps">{etapes}</div>
+    <div class="sec-head"><h2 id="mt">Simple, du début à la fin.</h2><p class="lead">Vous parlez directement à la personne qui conçoit et code votre projet, sans sous-traitance.</p></div>
+    <ol class="steps">{etapes}</ol>
   </div>
 </section>
 
-<section class="sec svc-sec" aria-labelledby="autres">
+<section class="sec" aria-labelledby="autres">
   <div class="wide">
-    <div class="sec-head fade"><h2 class="h-m" id="autres">Les autres expertises du studio.</h2></div>
-    <div class="svc-links">
-{autres(s, r)}
-    </div>
+    <div class="sec-head"><h2 id="autres">Les autres expertises.</h2></div>
+    <div class="rail autres">{autres(s, r)}</div>
+    {FLECHES}
   </div>
 </section>
 
-<section class="svc-final" aria-labelledby="devis">
-  <div class="w final fade">
-    <h2 class="h-xl" id="devis">Votre projet.<br><span class="grad">Notre passion.</span></h2>
-    <p class="lead">Décrivez votre idée : réponse sous 24 h ouvrées, devis gratuit et à prix fixe, sans engagement.</p>
-    <div class="cta"><a class="btn btn-blue" href="{d}">{s['lien']}</a><a class="more" href="{r or './'}#contact">Ou passer par le formulaire</a></div>
-  </div>
-</section>'''
+<section class="sec fin" aria-labelledby="devis">
+  <h2 id="devis">Parlons de votre projet.</h2>
+  <p>Réponse sous 24 h ouvrées. Devis gratuit, à prix fixe, sans engagement.</p>
+  <p class="acts"><a class="btn" href="{d}">{s['lien']}</a><a class="btn b2" href="{r}#contact">Passer par le formulaire</a></p>
+</section>''')
+    suite = re.sub(r'\{\{TRAVAUX:([a-z0-9,-]+)\}\}', lambda m: travaux(m.group(1).split(','), r), suite)
+    suite = suite.replace('{{DEVIS}}', d).replace('{{ROOT}}', r)
+    return f'''<section class="top" aria-labelledby="titre">
+  <p class="name">{s['eyebrow']}</p>
+  <h1 id="titre">{re.sub(r'<[^>]+>', '', s['h1'])}</h1>
+  <p class="lead">{s['lead']}</p>
+  <p class="acts"><a class="btn" href="{d}">Demander un devis gratuit</a><a class="btn b2" href="{ancre2}">{lien2}</a></p>
+  <div class="vis">{scene(*VISUELS[s['slug']], r, 1000, True, 'vu')}</div>
+  <ul class="pts">{''.join(f'<li>{p}</li>' for p in s['points'])}</ul>
+</section>
+
+{suite}'''
 
 
 def pages():
-    """Pages à écrire : dict(out, title, desc, body, jsonld)."""
+    """Pages à écrire : dict(out, title, desc, body, jsonld, notes, fil)."""
     out = []
     for s in SERVICES:
-        r = '../'
-        b = corps(s, r)
-        out.append(dict(out=f'{s["slug"]}/index.html', title=s['titre'], desc=s['desc'], body=b, jsonld=jsonld(s, b)))
+        b = typo(corps(s, '../'))
+        notes = [NOTE_VISUELS] + ([NOTES[s['slug']]] if s['slug'] in NOTES else []) + [NOTE_MARQUES]
+        out.append(dict(out=f'{s["slug"]}/index.html', title=s['titre'], desc=s['desc'], body=b, jsonld=jsonld(s, b), notes=notes, fil=s['court']))
     return out

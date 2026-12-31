@@ -40,12 +40,21 @@
   </div>
 </section>
 
-<section class="sec svc-sec" id="realisations" aria-labelledby="voir">
+<section class="sec svc-sec" id="exemple" aria-labelledby="voir">
   <div class="wide">
-    <div class="sec-head fade"><h2 class="h-l" id="voir">À voir<br><span class="silver">dès maintenant.</span></h2></div>
-    <div class="svc-grid g2">
-      <article class="tile fade"><p class="eyebrow">Démonstration</p><h3 class="h-s">Un site de gîtes à manipuler.</h3><p>Sur l’accueil, touchez les gîtes du site d’exemple « Les Aubiers » : l’image et le titre changent, comme sur un vrai site de réservation. Exemple fictif, construit pour la démonstration.</p><p><a class="more" href="{{ROOT}}#sites-web">Essayer la démonstration</a></p></article>
-      <article class="tile fade"><p class="eyebrow">Outil du studio</p><h3 class="h-s">MTX Viewer, l’inspecteur de sites.</h3><p>Le studio a développé sa propre app pour vérifier un site sur un vrai téléphone : construction de la page, erreurs, format téléphone, tablette ou grand écran.</p><p><a class="more" href="{{ROOT}}#p-viewer">Voir MTX Viewer</a></p></article>
+    <div class="sec-head fade"><h2 class="h-l" id="voir">Un seul site,<br><span class="silver">toutes les tailles.</span></h2><p class="lead">Un site de gîtes à manipuler : il se recompose du téléphone à l’ordinateur, comme le fera le vôtre.</p></div>
+    <div class="bench" id="bench">
+      <div class="seg" role="group" aria-label="Taille de l’écran d’exemple"><button type="button" data-v="390" aria-pressed="false">Téléphone</button><button type="button" data-v="768" aria-pressed="false">Tablette</button><button type="button" data-v="1100" aria-pressed="true">Ordinateur</button></div>
+      <div class="bench-f" id="benchF"><div class="demo" id="demo">
+        <div class="d-nav"><b>Les Aubiers</b><span>Gîtes</span><span>Activités</span><span>Venir</span><i>Réserver</i></div>
+        <div class="d-hero"><img src="{{ROOT}}assets/img/photos/aubiers.webp" alt="" width="800" height="400" loading="lazy"><p>Le calme,<br>à 1 000 m d’altitude.</p></div>
+        <div class="d-list">
+          <div><img src="{{ROOT}}assets/img/photos/grange.webp" alt="" width="400" height="300" loading="lazy"><p><b>La Grange</b>dès 89 € / nuit</p></div>
+          <div><img src="{{ROOT}}assets/img/photos/etang.webp" alt="" width="400" height="300" loading="lazy"><p><b>L’Étang</b>dès 95 € / nuit</p></div>
+          <div><img src="{{ROOT}}assets/img/photos/refuge.webp" alt="" width="400" height="300" loading="lazy"><p><b>Le Refuge</b>dès 112 € / nuit</p></div>
+        </div>
+      </div></div>
+      <p class="note">Exemple fictif, construit pour la démonstration. Pour vérifier un site sur un vrai téléphone, le studio a développé sa propre app, <a href="{{ROOT}}#p-viewer">MTX Viewer</a>.</p>
     </div>
   </div>
 </section>

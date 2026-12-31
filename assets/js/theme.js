@@ -1,17 +1,17 @@
 /* MTX Studio · v5.1 — thème clair ou sombre, sur toutes les pages. Aucune dépendance.
    Chargé de façon bloquante dans <head>, avant la feuille de style (la CSP interdit les scripts en ligne) : le thème
    est posé sur <html data-theme> avant le premier affichage, sans flash.
-   Priorité : choix du visiteur (localStorage « mtx-theme »), sinon réglage du système (prefers-color-scheme), suivi
-   en direct tant que le visiteur n'a rien choisi. Les boutons [data-theme-toggle] basculent sans recharger la page. */
+   Clair par défaut, comme les pages produit dont le site s'inspire ; le choix du visiteur (localStorage « mtx-theme »)
+   est retenu. Les boutons [data-theme-toggle] basculent sans recharger la page. */
 (() => {
   'use strict';
   const KEY = 'mtx-theme', root = document.documentElement;
-  const systeme = matchMedia('(prefers-color-scheme: light)');
+  root.classList.add('anime');   // avant le premier affichage : les scènes à jouer attendent repliées (mtx.css, « Scènes »)
   const reduit = matchMedia('(prefers-reduced-motion: reduce)');
   const BARRE = { dark: '#000000', light: '#ffffff' };   // couleur de la barre du navigateur (meta theme-color)
 
   const choisi = () => { try { const v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch { return null; } };
-  const voulu = () => choisi() || (systeme.matches ? 'light' : 'dark');
+  const voulu = () => choisi() || 'light';
   const actuel = () => root.dataset.theme;
 
   function poser(t) {
@@ -52,8 +52,6 @@
       changer(t, b);
     }));
   });
-  // Le système change d'apparence (ex. passage automatique au soir) : suivi seulement sans choix du visiteur.
-  systeme.addEventListener('change', () => { if (!choisi()) changer(voulu()); });
   // Choix fait dans un autre onglet, ou page restaurée depuis le cache de navigation.
   addEventListener('storage', e => { if (e.key === KEY || e.key === null) changer(voulu()); });
   addEventListener('pageshow', e => { if (e.persisted) poser(voulu()); });

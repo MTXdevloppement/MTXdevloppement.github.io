@@ -58,8 +58,8 @@ if __name__ == '__main__':
     for a in apps.pages():
         ecrire(SITE, a['out'], page(a['out'], a['title'], a['desc'], a['body']))
     for sv in services.pages():
-        ecrire(SITE, sv['out'], page(sv['out'], sv['title'], sv['desc'], sv['body'], jsonld=sv['jsonld'],
-                                     classe='doc-page svc-page', principal='svc'))
+        ecrire(SITE, sv['out'], page(sv['out'], sv['title'], sv['desc'], sv['body'], jsonld=sv['jsonld'], principal='svc',
+                                     notes=sv['notes'], fil=sv['fil']))
     for out, cible, phrase in REDIRECTIONS:
         ecrire(SITE, out, redirection(out, cible, phrase))
     accueil = os.path.join(SITE, 'index.html')

@@ -1,13 +1,41 @@
 <section class="sec svc-sec" style="padding-top:0" aria-labelledby="comment">
   <div class="wide">
     <div class="sec-head fade"><h2 class="h-l" id="comment">Quatre étapes,<br><span class="silver">aucune application.</span></h2><p class="lead">La carte vit dans Apple Wallet sur iPhone ou Google Wallet sur Android, les portefeuilles déjà installés sur les téléphones de vos clients.</p></div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Le client scanne</h3><p>Un QR code au comptoir, sur votre site ou sur votre vitrine.</p></div>
-      <div class="step"><span class="n">2</span><h3>Il ajoute la carte</h3><p>En un geste, dans Apple Wallet ou Google Wallet. Pas de compte, pas de téléchargement.</p></div>
-      <div class="step"><span class="n">3</span><h3>Vous validez</h3><p>Avec un iPhone ou un iPad, en scannant la carte. Votre caisse ne change pas.</p></div>
-      <div class="step"><span class="n">4</span><h3>Il revient</h3><p>Récompense, offres et rappels arrivent directement dans sa carte.</p></div>
-    </div>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><h3>Le client scanne</h3><p>Un QR code au comptoir, sur votre site ou sur votre vitrine.</p></li>
+      <li class="step"><span class="n">2</span><h3>Il ajoute la carte</h3><p>En un geste, dans Apple Wallet ou Google Wallet. Pas de compte, pas de téléchargement.</p></li>
+      <li class="step"><span class="n">3</span><h3>Vous validez</h3><p>Avec un iPhone ou un iPad, en scannant la carte. Votre caisse ne change pas.</p></li>
+      <li class="step"><span class="n">4</span><h3>Il revient</h3><p>Récompense, offres et rappels arrivent directement dans sa carte.</p></li>
+    </ol>
   </div>
+</section>
+
+<section class="sec svc-sec" id="essayer" aria-labelledby="demo">
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0"><defs><symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol></defs></svg>
+  <div class="wide"><div class="try">
+    <div class="try-t">
+      <h2 id="demo">Tamponnez la carte d’un commerce.</h2>
+      <div class="chips" id="metiers" role="group" aria-label="Choisir un commerce"><button type="button" data-m="boulangerie" aria-pressed="true">Boulangerie</button><button type="button" data-m="coiffeur" aria-pressed="false">Coiffeur</button><button type="button" data-m="pizzeria" aria-pressed="false">Pizzeria</button><button type="button" data-m="fleuriste" aria-pressed="false">Fleuriste</button><button type="button" data-m="epicerie" aria-pressed="false">Épicerie fine</button><button type="button" data-m="sport" aria-pressed="false">Salle de sport</button></div>
+      <dl><div><dt>Mécanique</dt><dd data-f="meca">Tampons : un par passage, au rythme du pain quotidien.</dd></div><div><dt>Récompense</dt><dd data-f="rec">La 11e baguette offerte.</dd></div><div><dt>Le bon moment</dt><dd data-f="moment">Un petit mot après 7 jours sans passage.</dd></div></dl>
+    </div>
+    <div class="try-c">
+      <div class="pass" id="pass">
+        <div class="ps-h"><b data-f="nom">Fournil Aurore</b><span><small data-f="lbl">Baguettes</small><strong data-f="val">7/10</strong></span></div>
+        <div class="ps-a" style="background-image:url({{ROOT}}assets/img/cartes/boulangerie.webp)"></div>
+        <div class="ps-z"></div>
+        <div class="ps-b"><span><small>Récompense</small><b data-f="rec2">La 11e baguette offerte</b></span><img src="{{ROOT}}assets/img/qr.svg" alt="" width="76" height="76" loading="lazy"></div>
+      </div>
+      <p class="acts"><button type="button" class="btn" id="tampon">Valider un passage</button><span id="passMsg" role="status">Carte d’exemple, commerce fictif.</span></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec svc-sec" id="film" aria-labelledby="fl">
+  <div class="wide"><div class="film">
+    <div><h2 id="fl">Tout le parcours, en 44 secondes.</h2><p>Du QR code posé sur le comptoir au tampon validé en caisse.</p><p class="note">Le Café Lumen est un commerce fictif.</p></div>
+    <div class="film-v"><video src="{{ROOT}}assets/video/fidelite.mp4" poster="{{ROOT}}assets/img/fidelite-film.webp" width="720" height="1280" preload="none" playsinline muted controls aria-label="Film de démonstration de la carte de fidélité, 44 secondes"></video>
+    <button type="button" class="btn" id="filmBtn">Avec le son</button></div>
+  </div></div>
 </section>
 
 <section class="sec svc-sec" aria-labelledby="fonctions">
@@ -25,12 +53,10 @@
   </div>
 </section>
 
-<section class="sec svc-sec" id="realisations" aria-labelledby="demo">
-  <div class="wide">
-    <div class="svc-grid g2">
-      <article class="tile fade"><p class="eyebrow">Démonstration</p><h3 class="h-s" id="demo">Tamponnez la carte du Café Lumen.</h3><p>Sur l’accueil, ajoutez une carte d’exemple, tamponnez-la, faites-la passer en points ou en paliers, et tournez la roue de bienvenue. Commerce fictif, construit pour la démonstration.</p><p><a class="more" href="{{ROOT}}#essayer">Essayer la carte de démonstration</a></p></article>
-      <article class="tile fade"><p class="eyebrow">Pour quels commerces ?</p><h3 class="h-s">Tous ceux qui ont des habitués.</h3><p>Café, boulangerie, salon de coiffure, pizzeria, fleuriste, salle de sport, institut, caviste, garage : dès que vos clients reviennent, une carte les y encourage.</p></article>
-    </div>
+<section class="sec svc-sec" id="realisations" aria-labelledby="qui">
+  <div class="w svc-prose">
+    <h2 id="qui">Pour quels commerces ?</h2>
+    <p>Tous ceux qui ont des habitués. Café, boulangerie, salon de coiffure, pizzeria, fleuriste, salle de sport, institut, caviste, garage : dès que vos clients reviennent, une carte les y encourage.</p>
   </div>
 </section>
 
@@ -73,11 +99,21 @@
     <div class="faq fade">
       <h2 class="h-m" id="faq">Questions fréquentes.</h2>
       <div class="faq-list">
+        <details class="faq-it"><summary>Mes clients doivent-ils télécharger une application ?</summary><p>Non. La carte s’ajoute à Apple Wallet sur iPhone ou à Google Wallet sur Android, en scannant un QR code au comptoir ou depuis votre site.</p></details>
+        <details class="faq-it"><summary>Faut-il changer de caisse ou acheter du matériel ?</summary><p>Non. Un iPhone ou un iPad suffit pour scanner la carte et valider un passage. Votre caisse reste la même.</p></details>
+        <details class="faq-it"><summary>Mes employés peuvent-ils valider les passages ?</summary><p>Oui. Chaque personne de l’équipe valide avec son propre code, et chaque passage est enregistré à son nom. Un second passage juste après le premier demande une confirmation : pas de tampon en double.</p></details>
+        <details class="faq-it"><summary>Tampons, points ou paliers : comment choisir ?</summary><p>Les tampons conviennent aux achats fréquents (café, boulangerie), les points aux paniers variables, les paliers aux clientèles d’habitués. On choisit ensemble lors du premier échange.</p></details>
+        <details class="faq-it"><summary>Comment envoyer une offre à mes clients ?</summary><p>Depuis le tableau de bord : l’offre apparaît dans la carte, et une notification, un e-mail ou un SMS prévient les clients qui l’ont accepté.</p></details>
+        <details class="faq-it"><summary>Comment fonctionne le rappel à proximité ?</summary><p>La carte connaît l’adresse de votre commerce. Quand le client passe à proximité, son téléphone peut afficher la carte sur l’écran verrouillé, avec votre message. C’est le téléphone qui le détecte : sa position n’est envoyée ni à vous, ni au studio.</p></details>
+        <details class="faq-it"><summary>Comment fonctionne le jeu de bienvenue ?</summary><p>Juste après l’ajout de la carte, le client fait tourner une roue ou gratte un ticket : une partie par carte, gratuite et sans obligation d’achat, avec le règlement affiché. Vous fixez les lots et leurs chances ; le lot gagné s’ajoute à la carte et se remet en caisse, une seule fois.</p></details>
+        <details class="faq-it"><summary>Puis-je modifier ma carte après son lancement ?</summary><p>Oui. Couleurs, récompense ou message : les cartes déjà installées chez vos clients se mettent à jour d’elles-mêmes.</p></details>
+        <details class="faq-it"><summary>J’ai plusieurs boutiques, comment faire ?</summary><p>Une carte commune à toutes vos boutiques, ou une carte par boutique : c’est vous qui choisissez. Un seul tableau de bord suit et compare vos établissements.</p></details>
+        <details class="faq-it"><summary>Que deviennent les données de mes clients ?</summary><p>Elles sont limitées au nécessaire et servent à votre seul commerce, conformément au RGPD. Aucun message ne part sans l’accord du client. Votre fichier clients vous appartient : vous l’exportez à tout moment.</p></details>
+        <details class="faq-it"><summary>La carte peut-elle fonctionner avec mon site ou mon application ?</summary><p>Oui. Elle fonctionne seule, ou reliée à votre site et à votre application : inscription en ligne, solde de points, offres.</p></details>
+        <details class="faq-it"><summary>Combien coûte une carte de fidélité ?</summary><p>Le prix dépend de la mécanique et des options choisies. Le devis est gratuit, à prix fixe, envoyé sous 24 h ouvrées.</p></details>
         <details class="faq-it"><summary>La carte fonctionne-t-elle sur Android ?</summary><p>Oui. Sur Android, elle s’ajoute à Google Wallet ; sur iPhone, à Apple Wallet. Le même QR code sert aux deux.</p></details>
         <details class="faq-it"><summary>Quelle différence avec une application de fidélité ?</summary><p>Il n’y a rien à télécharger : la carte s’ajoute au portefeuille déjà présent sur le téléphone. Vos clients l’adoptent donc beaucoup plus facilement qu’une app.</p></details>
-        <details class="faq-it"><summary>De quel matériel ai-je besoin en caisse ?</summary><p>D’un iPhone ou d’un iPad pour scanner les cartes. Votre caisse actuelle reste la même.</p></details>
         <details class="faq-it"><summary>Puis-je demander des avis Google avec la carte ?</summary><p>Oui. Une invitation à laisser un avis peut suivre l’ajout de la carte, sans jamais être échangée contre une récompense, comme le demandent les règles de Google.</p></details>
-        <details class="faq-it"><summary>Le rappel à proximité suit-il mes clients ?</summary><p>Non. C’est le téléphone du client qui détecte qu’il passe près de votre commerce. Sa position n’est envoyée ni à vous, ni au studio.</p></details>
       </div>
     </div>
   </div>

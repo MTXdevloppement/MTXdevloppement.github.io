@@ -106,7 +106,7 @@ l’en-tête passe de l’un à l’autre sans recharger la page.
   automatique (iPhone en mode économie d’énergie) ou si le film ne se charge pas. Films en 720 × 1280 (H.264, son AAC), tirés des vraies interfaces avec des données de démonstration fictives.
   Pour en ajouter un : `ffmpeg -i source.mp4 -vf scale=720:1280 -c:v libx264 -crf 27 -maxrate 900k -bufsize 1800k
   -c:a aac -b:a 96k -movflags +faststart assets/video/<app>.mp4`, puis `data-film` sur la carte dans `index.html`.
-  Sans `data-film`, la fiche s’ouvre sur les captures seules. Les treize réalisations ont chacune leur film.
+  Sans `data-film`, la fiche s’ouvre sur les captures seules. Les vingt réalisations ont chacune leur film.
 - `assets/video/fidelite.mp4` : le film de la fidélité (44 s, sous-titres incrustés), dans la section Fidélité de
   l’accueil, juste sous son titre : texte à gauche, film à droite (bloc `.fm` ; sur téléphone, le film d’abord). Il se
   lance sans le son quand la moitié du film est à l’écran, s’arrête quand il en sort et reprend où il en était, sans

@@ -347,15 +347,17 @@ details p{padding:0 44px 24px 4px;color:var(--mut)}
 .eq-op{display:inline-block;color:var(--link);font-weight:600}
 .eq-x{transform-origin:50% 56%}
 .eq-mtx{font-weight:800;letter-spacing:-.03em}
-.eq-slot{position:relative;display:inline-block;vertical-align:bottom;overflow:hidden;padding:.1em .07em .14em 0;margin:-.1em -.07em -.14em 0}
+.eq-slot{position:relative;display:inline-block;vertical-align:bottom;padding:.1em .07em .14em 0;margin:-.1em -.07em -.14em 0}
 .eq-word,.eq-word .ch{display:inline-block;white-space:nowrap}
 .eq-new{position:absolute;left:0;top:.1em}
-.eq-new .ch{transform:translateY(120%)}
+.eq-new .ch{opacity:0;transform:translateY(40%)}
 .eq-res .ch,.eq:not(.is-live) .eq-res .eq-word{background-image:var(--res);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Le dégradé s'arrête au bord de la boîte : marge autour de chaque lettre, annulée dans la mise en page, pour ne rien rogner */
+.eq-res .ch,.eq:not(.is-live) .eq-res .eq-word{padding:.14em .12em .2em;margin:-.14em -.12em -.2em}
 .eq-sel{position:absolute;left:0;top:0;z-index:-1;border-radius:.1em;background:rgba(0,113,227,.14);box-shadow:inset 0 0 0 2px var(--link);opacity:0;pointer-events:none}
 .eq-cur{position:absolute;left:0;top:0;z-index:3;color:var(--c,var(--link));opacity:0;pointer-events:none}
 .eq-cur svg{display:block;width:24px;height:24px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
-.eq-name{position:absolute;left:17px;top:21px;padding:4px 10px 5px;border-radius:3px 980px 980px 980px;background:var(--c,var(--link));color:#000;font-size:12px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.eq-name{position:absolute;left:17px;top:21px;padding:4px 10px 5px;border-radius:3px 980px 980px 980px;background:var(--c,var(--link));color:#000;font-size:12px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;transition:opacity .2s}
 .eq-meas{position:absolute;left:0;top:0;width:max-content;visibility:hidden;pointer-events:none}
 .eq-meas .eq-row{animation:none}
 .eq-ctrl{grid-area:2/1;justify-self:end;align-self:center;display:flex;align-items:center;gap:4px;padding:4px 6px 4px 4px;border-radius:980px;background:var(--ctl);font-size:15px;line-height:1;letter-spacing:normal;animation:eqIn 1s .45s var(--out) backwards}

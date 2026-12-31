@@ -69,8 +69,10 @@
     /* Le dégradé du résultat, lettre par lettre : chacune en reçoit sa portion */
     function paint(word) {
       if (!word.parentNode || !word.parentNode.classList.contains('eq-res')) return;
-      const w = word.offsetWidth;
-      word.querySelectorAll('.ch').forEach(c => { c.style.backgroundSize = `${w}px 100%`; c.style.backgroundPosition = `${-c.offsetLeft}px 0`; });
+      const l = [...word.querySelectorAll('.ch')];
+      if (!l.length) return;
+      const x0 = l[0].offsetLeft, w = word.offsetWidth + 2 * parseFloat(getComputedStyle(l[0]).paddingLeft); // marges des lettres comprises
+      l.forEach(c => { c.style.backgroundSize = `${w}px 100%`; c.style.backgroundPosition = `${x0 - c.offsetLeft}px 0`; });
     }
     function setWord(slot, text) { slot.innerHTML = `<span class="eq-word">${chars(text)}</span>`; paint(slot.firstChild); }
     Object.values(slots).forEach(s => setWord(s, s.textContent.trim()));
@@ -123,7 +125,7 @@
       };
     }
 
-    /* Le mot entrant est préparé à l'avance (caché sous la ligne) : on connaît sa largeur */
+    /* Le mot entrant est préparé à l'avance (transparent) : on connaît sa largeur */
     function prepare(slot, text) {
       const neu = document.createElement('span');
       neu.className = 'eq-word eq-new';
@@ -132,13 +134,14 @@
       paint(neu);
       return { slot, neu, w: neu.offsetWidth + parseFloat(getComputedStyle(slot).paddingRight) }; // largeur finale du slot
     }
-    /* Les lettres de l'ancien mot montent et sortent ; celles du nouveau arrivent par le bas */
+    /* Les lettres de l'ancien mot montent et s'effacent ; celles du nouveau arrivent par le bas, chacune quand sa place est
+       libre. Aucun cadre ne les masque : un mot n'est jamais coupé, même pendant le changement. */
     function roll(t, pr, at) {
       t.at(at, now => {
         const old = pr.slot.querySelector('.eq-word:not(.eq-new)');
         t.anim(pr.slot, [{ width: pr.slot.offsetWidth + 'px' }, { width: pr.w + 'px' }], { duration: 800, delay: 50, easing: E.io4 }, now);
-        if (old) old.querySelectorAll('.ch').forEach((c, k) => t.anim(c, { transform: 'translateY(-120%)' }, { duration: 450, delay: k * 16, easing: E.in }, now));
-        pr.neu.querySelectorAll('.ch').forEach((c, k) => t.anim(c, [{ transform: 'translateY(120%)' }, { transform: 'none' }], { duration: 750, delay: 250 + k * 20, easing: E.out }, now));
+        if (old) old.querySelectorAll('.ch').forEach((c, k) => t.anim(c, { opacity: 0, transform: 'translateY(-40%)' }, { duration: 260, delay: k * 16, easing: 'ease-in' }, now));
+        pr.neu.querySelectorAll('.ch').forEach((c, k) => t.anim(c, [{ opacity: 0, transform: 'translateY(40%)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 270 + k * 18, easing: E.out }, now));
       }).at(at + 1300, () => { // nettoyage : l'ancien mot disparaît, le nouveau reprend sa place normale
         pr.slot.querySelectorAll('.eq-word:not(.eq-new)').forEach(o => o.remove());
         pr.neu.classList.remove('eq-new');
@@ -161,7 +164,18 @@
       const z1 = zone(b1, b1.w), z3 = zone(b3, b3.w);
       const tip = (z, w) => `translate(${z.x + w + px - 4}px, ${z.y + z.h * .55}px)`; // pointe du curseur : fin du mot
       const on1 = w => tip(z1, w), on3 = w => tip(z3, w);
-      const away = `translate(${z3.x + p3.w + px + 36}px, ${z3.y + z3.h * .55 + 28}px)`;
+      // L'étiquette reste entière dans l'écran : près du bord, elle se décale à gauche et passe sous le mot
+      const bord = document.documentElement.clientWidth - root.getBoundingClientRect().left - 8, etq = 17 + who.offsetWidth;
+      const fin3 = z3.x + p3.w + px - 4, recul = Math.max(0, Math.min(40, bord - 24 - fin3));
+      const ranger = (z, w) => {
+        const dx = Math.min(0, bord - etq - (z.x + w + px - 4));
+        who.style.transform = dx ? `translate(${dx}px, ${Math.max(0, z.h * .45 - 15)}px)` : '';
+      };
+      who.style.opacity = '0';   // elle apparaît une fois le curseur en place
+      ranger(z1, Math.max(b1.w, p1.w));
+      const away = `translate(${fin3 + recul}px, ${z3.y + z3.h * .55 + 28}px)`;
+      // Mot plus long : le cadre s'ouvre avant l'arrivée des lettres ; plus court : il se referme après leur départ
+      const suivi = (b, p) => (p.w > b.w ? { duration: 340, easing: E.out } : { duration: 800, easing: E.io4 });
       const t = tl = timeline(() => { index = next; tl = null; schedule(); });
 
       // 1. Le curseur arrive et sélectionne le métier
@@ -172,27 +186,30 @@
         Object.assign(sel.style, { transform: `translate(${z1.x}px, ${z1.y}px)`, width: `${z1.w}px`, height: `${z1.h}px` });
         t.anim(sel, [{ opacity: 0, scale: .97 }, { opacity: 1, scale: 1 }], { duration: 350, easing: E.out }, now);
       });
+      t.at(700, () => { who.style.opacity = ''; });
       // 2. Les lettres roulent ; la sélection et le curseur suivent la nouvelle largeur
       roll(t, p1, 1000);
       t.at(1050, now => {
-        t.anim(sel, { width: `${p1.w + px}px` }, { duration: 800, easing: E.io4 }, now);
-        t.anim(cur, { transform: on1(p1.w) }, { duration: 800, easing: E.io4 }, now);
+        t.anim(sel, { width: `${p1.w + px}px` }, suivi(b1, p1), now);
+        t.anim(cur, { transform: on1(p1.w) }, suivi(b1, p1), now);
       })
       // 3. Même chose pour le résultat
         .at(1900, now => {
+          who.style.opacity = '0';   // en route, l'étiquette ne passe pas sur le texte
           t.anim(sel, { transform: `translate(${z3.x}px, ${z3.y}px)`, width: `${z3.w}px`, height: `${z3.h}px` }, { duration: 600, easing: E.io }, now);
           t.anim(cur, { transform: on3(b3.w) }, { duration: 650, easing: E.io }, now);
         });
+      t.at(2300, () => { ranger(z3, Math.max(b3.w, p3.w + recul)); who.style.opacity = ''; });
       roll(t, p3, 2500);
       t.at(2550, now => {
-        t.anim(sel, { width: `${p3.w + px}px` }, { duration: 800, easing: E.io4 }, now);
-        t.anim(cur, { transform: on3(p3.w) }, { duration: 800, easing: E.io4 }, now);
+        t.anim(sel, { width: `${p3.w + px}px` }, suivi(b3, p3), now);
+        t.anim(cur, { transform: on3(p3.w) }, suivi(b3, p3), now);
       })
       // 5. On relâche la sélection, le curseur s'éloigne
         .at(3750, now => t.anim(sel, { opacity: 0 }, { duration: 350 }, now))
         .at(3850, now => t.anim(cur, { opacity: 0, transform: away }, { duration: 800, easing: E.io }, now))
         .at(4700, () => { // état final posé : des styles simples remplacent les animations terminées
-          sel.style.opacity = '0';
+          sel.style.opacity = who.style.opacity = '0';
           Object.assign(cur.style, { opacity: '0', transform: away });
           [sel, cur].forEach(el => el.getAnimations().forEach(a => a.cancel()));
         });

@@ -7,8 +7,39 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   root.classList.add('js');
 
+  /* ── Textes posés par ce script, dans la langue de la page (les pages it/ et en/ sont traduites par outils/generateur/langues.py) ── */
+  const T = {
+    fr: {
+      ouvrir: 'Ouvrir le menu', fermer: 'Fermer le menu', pause: 'Mettre en pause les exemples', lire: 'Faire défiler les exemples',
+      exemple: (i, n, m, r) => `Exemple ${i} sur ${n} : votre ${m}, ${r}`,
+      equation: [['boutique', 'ventes 24 h/24.', 'Site web'], ['café', 'clients fidèles.', 'Fidélité'], ['cabinet', 'agenda en ligne.', 'Application'], ['atelier', 'devis en un clic.', 'IA'], ['talent', 'vous, en ligne.', 'Site web']],
+      projet: 'Un projet comme celui-ci\u00a0?', film: 'Voir le film', ecrans: 'Voir les écrans', essayer: 'Essayer', son: 'Avec le son', filmDe: 'Film de présentation : ', ecransDe: 'Écrans : ',
+      nom: 'Indiquez votre nom.', joignable: 'Indiquez un e-mail ou un téléphone, pour que le studio puisse vous répondre.', email: 'Vérifiez votre adresse e-mail.', telephone: 'Vérifiez votre numéro de téléphone.',
+      envoi: 'Envoi en cours…', trop: 'Plusieurs demandes sont déjà parties d’ici. Votre texte est gardé : appelez, ou ', echec: 'L’envoi n’a pas abouti. Votre texte est gardé : réessayez, ou ', mail: 'envoyez-le par e-mail',
+      objet: 'Demande de projet : ', copier: 'Copier', copie: 'Copié', choisi: 'Sélectionné', avis: n => `sur Google, ${n} avis`, decimale: ',',
+    },
+    it: {
+      ouvrir: 'Apri il menu', fermer: 'Chiudi il menu', pause: 'Metti in pausa gli esempi', lire: 'Fai scorrere gli esempi',
+      exemple: (i, n, m, r) => `Esempio ${i} di ${n}: il tuo ${m}, ${r}`,
+      equation: [['negozio', 'vendite 24 ore su 24.', 'Sito web'], ['bar', 'clienti fedeli.', 'Fedeltà'], ['studio', 'agenda online.', 'App'], ['atelier', 'preventivi in un clic.', 'IA'], ['talento', 'tu, online.', 'Sito web']],
+      projet: 'Un progetto come questo?', film: 'Guarda il video', ecrans: 'Vedi le schermate', essayer: 'Prova', son: 'Con l’audio', filmDe: 'Video di presentazione: ', ecransDe: 'Schermate: ',
+      nom: 'Scrivi il tuo nome.', joignable: 'Scrivi un’e-mail o un telefono, così lo studio può risponderti.', email: 'Controlla il tuo indirizzo e-mail.', telephone: 'Controlla il tuo numero di telefono.',
+      envoi: 'Invio in corso…', trop: 'Da qui sono già partite diverse richieste. Il tuo testo è ancora qui: chiama, oppure ', echec: 'L’invio non è riuscito. Il tuo testo è ancora qui: riprova, oppure ', mail: 'mandalo per e-mail',
+      objet: 'Richiesta di progetto: ', copier: 'Copia', copie: 'Copiato', choisi: 'Selezionato', avis: n => `su Google, ${n} recensioni`, decimale: ',',
+    },
+    en: {
+      ouvrir: 'Open the menu', fermer: 'Close the menu', pause: 'Pause the examples', lire: 'Play the examples',
+      exemple: (i, n, m, r) => `Example ${i} of ${n}: your ${m}, ${r}`,
+      equation: [['shop', 'sales 24/7.', 'Website'], ['café', 'loyal customers.', 'Loyalty'], ['practice', 'online booking.', 'App'], ['workshop', 'one-click quotes.', 'AI'], ['talent', 'you, online.', 'Website']],
+      projet: 'A project like this one?', film: 'Watch the film', ecrans: 'See the screens', essayer: 'Try it', son: 'With sound', filmDe: 'Presentation film: ', ecransDe: 'Screens: ',
+      nom: 'Enter your name.', joignable: 'Enter an email address or a phone number so the studio can reply.', email: 'Check your email address.', telephone: 'Check your phone number.',
+      envoi: 'Sending…', trop: 'Several requests have already been sent from here. Your text is still here: call, or ', echec: 'Your request could not be sent. Your text is still here: try again, or ', mail: 'send it by email',
+      objet: 'Project enquiry: ', copier: 'Copy', copie: 'Copied', choisi: 'Selected', avis: n => `on Google, ${n} reviews`, decimale: '.',
+    },
+  }[root.lang];
+
   /* ── Démos cliquables : assets/js/demos.js et sa feuille, chargés quand un appareil approche ou au premier clic ── */
-  const moi = document.currentScript;
+  const moi = document.currentScript, IMG = moi.src.replace(/js\/mtx\.js.*$/, 'img/');
   let promesse;
   const demos = () => promesse || (promesse = Promise.all([['link', { rel: 'stylesheet', href: moi.dataset.demosCss }], ['script', { src: moi.dataset.demosJs }]].map(([t, o]) => new Promise((ok, non) => {
     const e = Object.assign(document.createElement(t), o); e.onload = ok; e.onerror = non; document.head.append(e);
@@ -23,7 +54,7 @@
 
   /* ── Menu (téléphone et tablette) ── */
   const burger = $('#burger'), menu = $('#menu');
-  const ouvrir = on => { root.classList.toggle('menu', on); burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'Fermer le menu' : 'Ouvrir le menu'); };
+  const ouvrir = on => { root.classList.toggle('menu', on); burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? T.fermer : T.ouvrir); };
   burger.addEventListener('click', () => ouvrir(!root.classList.contains('menu')));
   menu.addEventListener('click', e => { if (e.target.closest('a')) ouvrir(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu')) { ouvrir(false); burger.focus(); } });
@@ -31,16 +62,9 @@
 
   /* ═══ Équation de l'accueil : « Votre [métier] × MTX = [résultat] » (reprise du site actuel) ═══
      Un curseur, étiqueté par l'offre, sélectionne le métier : ses lettres roulent vers un nouveau mot, puis le résultat
-     change à son tour. ▸ Modifier les exemples : tableau EXEMPLES. Pause automatique hors de l'écran, bouton pause pour
+     change à son tour. ▸ Modifier les exemples : « equation », dans les textes en haut de ce fichier (métier, résultat, offre). Pause automatique hors de l'écran, bouton pause pour
      le visiteur, pas de défilement automatique si le système demande moins d'animations. */
-  const EXEMPLES = [
-    { metier: 'boutique', resultat: 'ventes 24 h/24.', etiquette: 'Site web' },
-    { metier: 'café', resultat: 'clients fidèles.', etiquette: 'Fidélité' },
-    { metier: 'cabinet', resultat: 'agenda en ligne.', etiquette: 'Application' },
-    { metier: 'atelier', resultat: 'devis en un clic.', etiquette: 'IA' },
-    { metier: 'talent', resultat: 'vous, en ligne.', etiquette: 'Site web' },
-  ];
-  const COULEURS = { 'Site web': '#2997ff', 'Fidélité': '#ffb86b', 'Application': '#30d158', 'IA': '#a78bfa' };   // couleur du curseur
+  const EXEMPLES = T.equation.map(([metier, resultat, etiquette], i) => ({ metier, resultat, etiquette, couleur: ['#2997ff', '#ffb86b', '#30d158', '#a78bfa', '#2997ff'][i] }));
   const CYCLE = 6200;   // durée d'un exemple, animation comprise (ms)
 
   const eqn = (() => {
@@ -82,9 +106,10 @@
     meas.className = 'eq eq-meas';
     meas.setAttribute('aria-hidden', 'true');
     root.appendChild(meas);
+    const votre = esc(root.querySelector('.eq-row>span').textContent);
     function widest() {
       return Math.max(...EXEMPLES.map(ex => {
-        meas.innerHTML = `<p class="eq-row">Votre <span class="eq-slot"><span class="eq-word">${chars(ex.metier)}</span></span></p>`
+        meas.innerHTML = `<p class="eq-row">${votre} <span class="eq-slot"><span class="eq-word">${chars(ex.metier)}</span></span></p>`
           + '<p class="eq-row eq-brand"><span class="eq-op">×</span><span class="eq-mtx">MTX</span></p>'
           + `<p class="eq-row"><span class="eq-op">=</span> <span class="eq-slot"><span class="eq-word">${chars(ex.resultat)}</span></span></p>`;
         return meas.offsetWidth;
@@ -154,7 +179,7 @@
       const ex = EXEMPLES[next];
       setDots(next);
       if (reduce) { swap(next); return; }
-      cur.style.setProperty('--c', COULEURS[ex.etiquette] || '#2997ff');
+      cur.style.setProperty('--c', ex.couleur);
       who.textContent = ex.etiquette;
       const b1 = box(slots.metier), b3 = box(slots.resultat);
       const p1 = prepare(slots.metier, ex.metier), p3 = prepare(slots.resultat, ex.resultat);
@@ -228,7 +253,7 @@
     const dots = EXEMPLES.map((ex, i) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', `Exemple ${i + 1} sur ${EXEMPLES.length} : votre ${ex.metier}, ${ex.resultat.replace(/\.$/, '')}`);
+      b.setAttribute('aria-label', T.exemple(i + 1, EXEMPLES.length, ex.metier, ex.resultat.replace(/\.$/, '')));
       b.addEventListener('click', () => go(i));
       dotsBox.appendChild(b);
       return b;
@@ -266,7 +291,7 @@
     function setPlaying(v) {
       playing = v;
       playBtn.innerHTML = v ? ICO.pause : ICO.play;
-      playBtn.setAttribute('aria-label', v ? 'Mettre en pause les exemples' : 'Faire défiler les exemples');
+      playBtn.setAttribute('aria-label', v ? T.pause : T.lire);
       if (v) schedule(); else clearHold();
     }
     playBtn.addEventListener('click', () => setPlaying(!playing));
@@ -367,35 +392,35 @@
     let retour = null;
     const bouton = (cls, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = t; b.addEventListener('click', f); return b; };
     const nomDe = w => $('h3', w).textContent;
-    const devis = w => { const a = document.createElement('a'); a.className = 'lk'; a.href = '#contact'; a.textContent = 'Un projet comme celui-ci\u00a0?'; a.addEventListener('click', () => { besoin(w.dataset.need); retour = null; dlg.close(); }); return a; };
+    const devis = w => { const a = document.createElement('a'); a.className = 'lk'; a.href = '#contact'; a.textContent = T.projet; a.addEventListener('click', () => { besoin(w.dataset.need); retour = null; dlg.close(); }); return a; };
     let fin = null;
     const vider = () => { if (fin) fin(); fin = null; };
     function essai(w, cle = w.dataset.key, n = 1) {
       vider(); dm.replaceChildren();
       demos().then(M => { if (dlg.open) { vider(); fin = M.grand(dm, cle, n); } }).catch(() => film(w));
-      da.replaceChildren(bouton('btn', `Voir le film (${w.dataset.dur})`, () => film(w)), bouton('btn b2', 'Voir les écrans', () => ecrans(w)), devis(w));
+      da.replaceChildren(bouton('btn', `${T.film} (${w.dataset.dur})`, () => film(w)), bouton('btn b2', T.ecrans, () => ecrans(w)), devis(w));
     }
     function film(w) {
       vider();
       const v = document.createElement('video');
       v.muted = v.defaultMuted = true;
       Object.assign(v, { src: w.dataset.film, controls: true, playsInline: true, preload: 'auto' });
-      v.setAttribute('aria-label', `Film de présentation : ${nomDe(w)}`);
-      const son = bouton('btn', 'Avec le son', () => { v.currentTime = 0; v.muted = false; v.play().catch(() => {}); son.hidden = true; });
+      v.setAttribute('aria-label', T.filmDe + nomDe(w));
+      const son = bouton('btn', T.son, () => { v.currentTime = 0; v.muted = false; v.play().catch(() => {}); son.hidden = true; });
       v.addEventListener('volumechange', () => { if (!v.muted) son.hidden = true; });
       dm.replaceChildren(v); if (!reduce) v.play().catch(() => {});
-      da.replaceChildren(son, bouton('btn b2', 'Essayer', () => essai(w)), bouton('btn b2', 'Voir les écrans', () => ecrans(w)), devis(w));
+      da.replaceChildren(son, bouton('btn b2', T.essayer, () => essai(w)), bouton('btn b2', T.ecrans, () => ecrans(w)), devis(w));
     }
     function ecrans(w) {
       vider();
       const strip = document.createElement('div');
-      strip.className = 'strip'; strip.tabIndex = 0; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', `Écrans : ${nomDe(w)}`);
+      strip.className = 'strip'; strip.tabIndex = 0; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', T.ecransDe + nomDe(w));
       w.dataset.shots.split(';').forEach((s, i) => {
         const [t, leg] = s.split('|'), f = document.createElement('figure'), im = new Image(), c = document.createElement('figcaption');
-        f.className = t; im.src = `assets/img/ecrans/${w.dataset.key}-${i + 1}.webp`; im.alt = `${nomDe(w)} : ${leg}`; c.textContent = leg; f.append(im, c); strip.append(f);
+        f.className = t; im.src = `${IMG}ecrans/${w.dataset.key}-${i + 1}.webp`; im.alt = `${nomDe(w)}, ${leg}`; c.textContent = leg; f.append(im, c); strip.append(f);
       });
       dm.replaceChildren(strip);
-      da.replaceChildren(bouton('btn', 'Essayer', () => essai(w)), bouton('btn b2', `Voir le film (${w.dataset.dur})`, () => film(w)), devis(w));
+      da.replaceChildren(bouton('btn', T.essayer, () => essai(w)), bouton('btn b2', `${T.film} (${w.dataset.dur})`, () => film(w)), devis(w));
     }
     function fiche(w, vue, cle, n) {
       if (!dlg.open) retour = document.activeElement;
@@ -445,35 +470,65 @@
     seg.forEach(b => b.addEventListener('click', () => profil(b.dataset.k)));
   }
 
-  /* ── Formulaire : prépare l'e-mail dans la messagerie du visiteur, rien ne passe par le site ── */
+  /* ── Formulaire : la demande part au studio (fonction « contact », outils/supabase). Si l'envoi échoue, rien n'est perdu :
+     le texte reste en place et un lien l'ouvre, déjà rédigé, dans la messagerie du visiteur. ── */
   const form = $('#form');
   if (form) {
     let touche = false;
-    const cases = $$('[name=b]', form);
+    const cases = $$('[name=b]', form), DEST = $('#mail').textContent;
     cases.forEach(i => i.addEventListener('change', () => { touche = true; }));
     besoin = id => { const b = document.getElementById(id); if (!b) return; if (!touche) cases.forEach(i => { i.checked = false; }); b.checked = true; };
     $$('a[data-need]').forEach(a => a.addEventListener('click', () => besoin(a.dataset.need)));
-    const DEST = 'mtxdeveloppement@gmail.com', etat = $('#status');
+    const etat = $('#status'), fn = $('#f-name'), fm = $('#f-mail'), ft = $('#f-tel'), v = f => f.value.trim();
     const dire = (cls, ...x) => { etat.className = cls; etat.replaceChildren(...x); };
-    form.addEventListener('submit', e => {
+    const erreur = (f, t) => { dire('err', t); f.setAttribute('aria-invalid', true); f.focus(); };
+    const secours = debut => {
+      const lab = i => i.nextElementSibling.textContent, bes = cases.filter(i => i.checked).map(lab).join(', ');
+      const a = document.createElement('a');
+      a.href = `mailto:${DEST}?subject=${encodeURIComponent(T.objet + bes)}&body=${encodeURIComponent([v($('#f-msg')), [v(fn), v(fm), v(ft)].filter(Boolean).join('\n')].join('\n\n'))}`;
+      a.textContent = T.mail; dire('err', debut, a, '.');
+    };
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      const fn = $('#f-name'), fm = $('#f-mail'), nom = fn.value.trim(), mail = fm.value.trim(), msg = $('#f-msg').value.trim();
-      [fn, fm].forEach(f => f.removeAttribute('aria-invalid'));
-      if (!nom) { dire('err', 'Indiquez votre nom.'); fn.setAttribute('aria-invalid', true); fn.focus(); return; }
-      if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { dire('err', 'Vérifiez votre adresse e-mail.'); fm.setAttribute('aria-invalid', true); fm.focus(); return; }
-      const lab = i => i.nextElementSibling.textContent;
-      const bes = cases.filter(i => i.checked).map(lab).join(', ') || 'Non précisé';
-      const corps = `Bonjour,\n\n${msg || 'Je voudrais parler de mon projet.'}\n\nProfil : ${lab($('[name=profil]:checked', form))}\nBesoin : ${bes}\n\n${nom}${mail ? `\n${mail}` : ''}\n`;
-      const a = document.createElement('a'); a.href = `mailto:${DEST}?subject=${encodeURIComponent('Demande de projet : ' + bes)}&body=${encodeURIComponent(corps)}`; a.textContent = 'Ouvrez-la ici';
-      dire('ok', 'Votre messagerie s’ouvre avec la demande rédigée\u00a0: il ne reste qu’à l’envoyer. Rien ne s’ouvre\u00a0? ', a, '.');
-      location.href = a.href;
+      if (form.hasAttribute('aria-busy')) return;
+      [fn, fm, ft].forEach(f => f.removeAttribute('aria-invalid'));
+      if (!v(fn)) return erreur(fn, T.nom);
+      if (!v(fm) && !v(ft)) return erreur(fm, T.joignable);
+      if (v(fm) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(fm))) return erreur(fm, T.email);
+      if (v(ft) && v(ft).replace(/\D/g, '').length < 6) return erreur(ft, T.telephone);
+      form.setAttribute('aria-busy', true); dire('', T.envoi);
+      const stop = new AbortController(), garde = setTimeout(() => stop.abort(), 15000);
+      try {
+        const rep = await fetch(form.dataset.envoi, {
+          method: 'POST', headers: { 'content-type': 'application/json' }, signal: stop.signal,
+          body: JSON.stringify({
+            nom: v(fn), email: v(fm), telephone: v(ft), message: v($('#f-msg')), ref: v($('#f-ref')), langue: root.lang, page: location.pathname,
+            profil: $('[name=profil]:checked', form).value, besoins: cases.filter(i => i.checked).map(i => i.value),
+          }),
+        });
+        if (rep.status === 429) { secours(T.trop); return; }
+        if (!rep.ok || !(await rep.json()).ok) throw new Error(rep.status);
+        dire(''); form.hidden = true; const recu = $('#recu'); recu.hidden = false; recu.focus({ preventScroll: true });
+        recu.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      } catch { secours(T.echec); } finally { clearTimeout(garde); form.removeAttribute('aria-busy'); }
     });
     const cp = $('#copy');
     cp.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(DEST); cp.textContent = 'Copié'; setTimeout(() => { cp.textContent = 'Copier'; }, 1600); }
-      catch { getSelection().selectAllChildren($('#mail')); cp.textContent = 'Sélectionné'; }
+      try { await navigator.clipboard.writeText(DEST); cp.textContent = T.copie; setTimeout(() => { cp.textContent = T.copier; }, 1600); }
+      catch { getSelection().selectAllChildren($('#mail')); cp.textContent = T.choisi; }
     });
   }
+
+  /* ── Note Google : la page affiche 5,0 d'office, puis la note et le nombre d'avis du moment (fonction « avis », outils/supabase).
+     Sans réponse, la mention écrite dans la page reste. ── */
+  const avis = $('#avis');
+  if (avis) fetch(avis.dataset.source).then(r => r.json()).then(({ note, nombre, lien }) => {
+    if (!(note >= 1 && note <= 5) || !(nombre > 0)) return;
+    $('#avisN').textContent = note.toFixed(1).replace('.', T.decimale);
+    $('#avisE').style.setProperty('--n', note);
+    $('#avisT').textContent = T.avis(nombre);
+    if (/^https:\/\/(maps\.google\.com|www\.google\.com|maps\.app\.goo\.gl)\//.test(lien)) avis.href = lien;
+  }).catch(() => {});
 
   /* ── Site d'exemple : téléphone, tablette, ordinateur (page Création de site) ── */
   const bench = $('#bench');
@@ -555,7 +610,7 @@
     const choisir = k => {
       m = METIERS[k]; n = m.n;
       ['--pc', '--pf', '--pl'].forEach((v, i) => pass.style.setProperty(v, m.c[i]));
-      $('.ps-a', pass).style.backgroundImage = `url("${moi.src.replace(/js\/mtx\.js.*$/, 'img/cartes/')}${k}.webp")`;
+      $('.ps-a', pass).style.backgroundImage = `url("${IMG}cartes/${k}.webp")`;
       ['nom', 'lbl', 'rec', 'meca', 'moment'].forEach(f => put(f, m[f])); put('rec2', m.rec.replace(/\.$/, ''));
       msg.textContent = 'Carte d’exemple, commerce fictif.'; peindre();
     };

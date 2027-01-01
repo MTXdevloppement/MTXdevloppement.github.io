@@ -8,6 +8,7 @@
   const KEY = 'mtx-theme', root = document.documentElement;
   root.classList.add('anime');   // avant le premier affichage : les scènes à jouer attendent repliées (mtx.css, « Scènes »)
   const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  const LIB = { it: ['Passa al tema chiaro', 'Passa al tema scuro'], en: ['Switch to light theme', 'Switch to dark theme'] }[root.lang] || ['Passer au thème clair', 'Passer au thème sombre'];
   const BARRE = { dark: '#000000', light: '#ffffff' };   // couleur de la barre du navigateur (meta theme-color)
 
   const choisi = () => { try { const v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch { return null; } };
@@ -18,7 +19,7 @@
     root.dataset.theme = t;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = BARRE[t];
-    const action = t === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre';
+    const action = LIB[t === 'dark' ? 0 : 1];
     document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.setAttribute('aria-label', action); b.title = action; });
   }
 

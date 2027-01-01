@@ -1,17 +1,35 @@
 # Gabarit commun (version 6) : même barre, même pied de page, même feuille de style (assets/css/mtx.css) et même script
 # (assets/js/mtx.js) sur toutes les pages, accueil compris. Sert à construire.py.
-import hashlib, json, os, re
+import datetime, hashlib, json, os, re
 from urllib.parse import quote
 
 O = 'https://mtx-developpement.fr/'
 EMAIL = 'mtxdeveloppement@gmail.com'
 MARQUE = 'MTX Studio'
+TEL, TEL_LU, WHATSAPP = '+33658497966', '06\u00a058\u00a049\u00a079\u00a066', 'https://wa.me/33658497966'
+SERVEUR = 'https://kocfsefzcexnocqitawz.supabase.co'   # projet Supabase « mtx-site » (Paris) : formulaire et note Google
+ANNEE = datetime.date.today().year                       # pied de page : se met à jour à chaque construction
+
+# Prix de départ, en euros (TVA non applicable, article 293 B du CGI). C'est le seul endroit où les changer : l'accueil
+# (repères data-prix), les pages de service ({{PRIX:cle}}), les descriptions et les données structurées en découlent.
+PRIX = {'vitrine': 390, 'reservation': 690, 'boutique': 990, 'fidelite': 390, 'ios': 1490, 'mac': 990, 'web': 1290, 'ia': 490}
+
+
+def prix(cle):
+    return f'{PRIX[cle]:,}'.replace(',', '\u00a0') + '\u00a0€'
+
+
+def offre(cle):
+    """Prix de départ pour les données structurées (schema.org)."""
+    return {"@type": "Offer", "priceCurrency": "EUR",
+            "priceSpecification": {"@type": "PriceSpecification", "minPrice": PRIX[cle], "priceCurrency": "EUR"}}
+
 
 # Bascule du thème clair / sombre (v5.1) : même bouton que dans index.html, piloté par assets/js/theme.js.
 TOGGLE = ('<button class="theme-tg" type="button" data-theme-toggle aria-label="Passer au thème clair" title="Passer au thème clair"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="tg-m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="tg-cut" cx="15.5" cy="8.5" r="7" fill="#000"/></mask><g mask="url(#tg-m)"><circle class="tg-core" cx="12" cy="12" r="5" fill="currentColor"/></g><path class="tg-rays" d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42M5.28 18.72l1.42-1.42M17.3 6.7l1.42-1.42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>')
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
-       "media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; "
+       "media-src 'self'; font-src 'self'; connect-src 'self' " + SERVEUR + "; frame-src 'none'; object-src 'none'; base-uri 'self'; "
        "form-action 'self'")
 
 # Logo : le X du studio, d’une seule couleur, celle du texte (même tracé que assets/img/favicon.svg), recopié dans index.html.
@@ -110,13 +128,42 @@ def typo(h):
 ACTIF = ' aria-current="page"'
 
 
-def entete(r, h, ici=''):
-    """Barre du haut. r : chemin vers la racine ; h : chemin vers l’accueil ('' sur l’accueil) ; ici : dossier de la page."""
+# Pages qui existent aussi en italien et en anglais (langues.py les fabrique à partir du français).
+TRADUITES = {'index.html': {'it': 'it/index.html', 'en': 'en/index.html'},
+             'confidentialite.html': {'it': 'it/privacy.html', 'en': 'en/privacy.html'}}
+NOMS_LANGUES = {'fr': 'Français', 'it': 'Italiano', 'en': 'English'}
+
+
+def versions(out):
+    """Adresses de la même page dans chaque langue : {} si elle n’existe qu’en français."""
+    return {'fr': out, **TRADUITES[out]} if out in TRADUITES else {}
+
+
+def langues(r, source='', langue='fr'):
+    """Choix de la langue. Sur une page sans traduction, IT et EN mènent à l’accueil traduit."""
+    v = versions(source) or {'fr': source, **TRADUITES['index.html']}
+    lien = lambda f: (r + re.sub(r'(^|/)index\.html$', r'\1', f)) or './'
+    return '<span class="lgs">' + ''.join(
+        f'<a href="{lien(f)}" lang="{l}" hreflang="{l}" aria-label="{NOMS_LANGUES[l]}"{" aria-current=" + chr(34) + "true" + chr(34) if l == langue else ""}>{l.upper()}</a>'
+        for l, f in v.items()) + '</span>'
+
+
+def alternances(source):
+    """Balises hreflang : Google propose à chacun la version dans sa langue."""
+    v = versions(source)
+    return ''.join(f'<link rel="alternate" hreflang="{l}" href="{url(f)}">\n' for l, f in v.items()) + (
+        f'<link rel="alternate" hreflang="x-default" href="{url(v["fr"])}">\n' if v else '')
+
+
+def entete(r, h, ici='', source='', contact=''):
+    """Barre du haut. r : chemin vers la racine ; h : chemin vers l’accueil ('' sur l’accueil) ; ici : dossier de la page ;
+    source : fichier de la page, pour le choix de la langue ; contact : '#contact' si la page a son propre formulaire."""
     liens = ''.join(f'<a href="{r}{u}"{ACTIF if u == ici else ""}>{t}</a>' for u, t in MENU)
     return f'''<header class="bar" id="nav"><div class="bar-in">
   <a href="{h or '#top'}" class="logo" aria-label="{MARQUE}, accueil">{LOGO}MTX</a>
-  <nav aria-label="Navigation principale" id="menu">{liens}<a href="{h}#realisations">Réalisations</a><a href="{h}#contact">Contact</a></nav>
+  <nav aria-label="Navigation principale" id="menu">{liens}<a href="{h}#realisations">Réalisations</a><a href="{contact or h + '#contact'}">Contact</a></nav>
   <div class="bar-r">
+    {langues(r, source)}
     {TOGGLE}
     <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
@@ -131,14 +178,46 @@ def pied(r, h, notes=(), fil=''):
   <div class="ft-c">
     <div><h2>Services</h2><a href="{r}creation-site-internet/">Création de site internet</a><a href="{r}application-ios/">Applications iPhone et iPad</a><a href="{r}application-macos/">Applications Mac</a><a href="{r}application-web/">Applications web</a><a href="{r}solutions-ia/">Solutions IA</a><a href="{r}carte-fidelite-digitale/">Carte de fidélité digitale</a></div>
     <div><h2>Studio</h2><a href="{h}#realisations">Réalisations</a><a href="{h}#methode">Méthode</a><a href="{h}#studio">Le studio</a></div>
-    <div><h2>Pour vous</h2><a href="{h}#formules">Professionnels et particuliers</a><a href="{r}assistance/">Assistance des apps</a></div>
-    <div><h2>Contact</h2><a href="{h}#contact">Démarrer un projet</a><a href="mailto:{EMAIL}">mtxdeveloppement<wbr>@gmail.com</a><a href="https://www.instagram.com/mtxstudiodev/" rel="me noopener">Instagram</a></div>
+    <div><h2>Pour vous</h2><a href="{h}#formules">Prix</a><a href="{r}assistance/">Assistance des apps</a></div>
+    <div><h2>Contact</h2><a href="{h}#contact">Démarrer un projet</a><a href="tel:{TEL}">{TEL_LU}</a><a href="{WHATSAPP}" rel="noopener">WhatsApp</a><a href="mailto:{EMAIL}">mtxdeveloppement<wbr>@gmail.com</a><a href="https://www.instagram.com/mtxstudiodev/" rel="me noopener">Instagram</a></div>
   </div>
-  <div class="ft-b"><span>© 2026 {MARQUE}, mtx-developpement.fr</span><span><a href="{r}mentions-legales.html">Mentions légales</a><a href="{r}confidentialite.html">Confidentialité</a></span></div>
+  <div class="ft-b"><span>© {ANNEE} {MARQUE}, mtx-developpement.fr</span><span><a href="{r}mentions-legales.html">Mentions légales</a><a href="{r}confidentialite.html">Confidentialité</a></span></div>
 </div></footer>'''
 
 
-NOTE_MARQUES = 'Apple, iPhone, iPad, Mac, Apple Watch et App Store sont des marques d’Apple Inc. Google Wallet est une marque de Google LLC. MTX Studio est un studio indépendant.'
+BESOINS = [('web', 'Site web'), ('fid', 'Fidélité'), ('app', 'Application'), ('ia', 'Solution IA'), ('nsp', 'Je ne sais pas encore')]
+IC_TEL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.6l1.7 4.4-2.1 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.1L20 15.4V19a1.6 1.6 0 0 1-1.7 1.6A15.4 15.4 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4z"/></svg>'
+IC_WA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.3-4.3a8.6 8.6 0 1 1 3.2 3.1z"/><path d="M9 8.4c.3 3.6 3 6.3 6.6 6.6l.9-1.7-2.1-1.2-1 .9a5.5 5.5 0 0 1-2.4-2.4l.9-1-1.2-2.1z" fill="currentColor" stroke="none"/></svg>'
+
+
+def contact(r, besoin='web'):
+    """Téléphone, WhatsApp et formulaire : le même bloc sur l’accueil (repères <!-- contact -->) et sur chaque page de service.
+    besoin : case cochée d’avance. mtx.js envoie la demande à la fonction « contact » (outils/supabase)."""
+    cases = ''.join(f'''
+          <span class="ch"><input type="checkbox" name="b" id="c-{k}" value="{k}"{' checked' if k == besoin else ''}><label for="c-{k}">{t}</label></span>''' for k, t in BESOINS)
+    return f'''<div class="in">
+      <div class="top"><h2 id="ct">Parlons de votre projet.</h2><p>Réponse sous 24 h ouvrées. Devis gratuit, sans engagement.</p>
+        <p class="acts"><a class="btn b2" href="tel:{TEL}">{IC_TEL}{TEL_LU}</a><a class="btn b2" href="{WHATSAPP}" target="_blank" rel="noopener">{IC_WA}WhatsApp</a></p></div>
+      <form id="form" novalidate data-envoi="{SERVEUR}/functions/v1/contact?forceFunctionRegion=eu-west-3">
+        <fieldset><legend>Vous êtes</legend>
+          <span class="ch"><input type="radio" name="profil" id="c-pro" value="pro" checked><label for="c-pro">Professionnel</label></span>
+          <span class="ch"><input type="radio" name="profil" id="c-part" value="part"><label for="c-part">Particulier</label></span></fieldset>
+        <fieldset><legend>Votre besoin</legend>{cases}</fieldset>
+        <p><label for="f-name">Nom</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></p>
+        <div class="two"><p><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="f-aide"></p>
+        <p><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-aide"></p>
+        <p class="aide" id="f-aide">L’un des deux suffit.</p></div>
+        <p><label for="f-msg">Votre projet en quelques lignes</label><textarea id="f-msg" name="msg" rows="5" maxlength="5000"></textarea></p>
+        <p class="vh" aria-hidden="true"><label for="f-ref">Ne pas remplir</label><input id="f-ref" name="ref" tabindex="-1" autocomplete="off"></p>
+        <p class="acts"><button class="btn" type="submit">Envoyer ma demande</button><span id="status" role="status"></span>
+        <span class="aide">Ces informations servent uniquement à vous répondre, et sont effacées après 3\u00a0ans au plus. <a href="{r}confidentialite.html">Confidentialité</a></span></p>
+      </form>
+      <div class="recu" id="recu" tabindex="-1" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14.5 24.5l6.5 6.5 13-14"/></svg><h3>C’est envoyé.</h3><p>Votre demande est bien arrivée au studio. Réponse sous 24 h ouvrées.</p></div>
+      <p class="mail">Ou par e-mail : <a id="mail" href="mailto:{EMAIL}">{EMAIL}</a><button class="cp" id="copy" type="button">Copier</button></p>
+    </div>'''
+
+
+NOTE_MARQUES = 'Apple, iPhone, iPad, Mac, Apple Watch et App Store sont des marques d’Apple Inc. Google et Google Wallet sont des marques de Google LLC. MTX Studio est un studio indépendant.'
 
 
 # Version des feuilles de style et des scripts : les 8 premiers caractères du SHA-1 de leur contenu, ajoutés en ?v=
@@ -164,6 +243,32 @@ def versionner(html):
     for rel in VERSIONNES:
         html = re.sub(re.escape(rel) + r'(\?v=[0-9a-f]*)?"', f'{rel}?v={version(rel)}"', html)
     return html
+
+
+def accorder(html):
+    """Accueil écrit à la main : met à jour ce qui est commun à tout le site (bloc contact, langues, prix, année, sécurité)."""
+    def bloc(h, nom, contenu):
+        h, n = re.subn(rf'(<!-- {nom} -->).*?(<!-- /{nom} -->)', lambda m: m[1] + contenu + m[2], h, flags=re.S)
+        assert n == 1, f'index.html : repère « {nom} » absent ou en double'
+        return h
+    html = bloc(html, 'contact', typo(contact('')))
+    html = bloc(html, 'langues', langues('', 'index.html'))
+    html = bloc(html, 'hreflang', '\n' + alternances('index.html'))
+    html = re.sub(r'(<(\w+)[^>]* data-prix="(\w+)"[^>]*>)[^<]*(</\2>)', lambda m: m[1] + prix(m[3]) + m[4], html)
+    html = re.sub(r'(sites web dès )\d[\d\u00a0 ]*€', lambda m: m[1] + prix('vitrine'), html)
+    html = re.sub(r'© \d{4}', f'© {ANNEE}', html)
+    html = re.sub(r'(http-equiv="Content-Security-Policy" content=")[^"]*', lambda m: m[1] + CSP, html)
+
+    def donnees(m):
+        d = json.loads(m[2])
+        for n in d['@graph']:
+            if n['@type'] == 'Organization':
+                n['telephone'] = TEL
+                n['contactPoint']['telephone'] = TEL
+                n['makesOffer'] = [{**offre(c), "itemOffered": {"@id": f"{O}#{a}"}}
+                                   for a, c in (('sites-web', 'vitrine'), ('fidelite', 'fidelite'), ('applications', 'ios'), ('ia', 'ia'))]
+        return m[1] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + m[3]
+    return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', donnees, html, flags=re.S)
 
 
 def mailto(objet, corps=''):
@@ -201,7 +306,7 @@ def page(out, title, desc, body, noindex=False, absolu=False, jsonld=None, princ
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
-{canon}<meta property="og:type" content="website">
+{canon}{alternances(out)}<meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="{MARQUE}">
 <meta property="og:title" content="{title}">
@@ -220,7 +325,7 @@ def page(out, title, desc, body, noindex=False, absolu=False, jsonld=None, princ
 {ld}</head>
 <body>
 <a class="skip" href="#top">Aller au contenu</a>
-{entete(r, h, out[:-len('index.html')] if principal == 'svc' else '')}
+{entete(r, h, out[:-len('index.html')] if principal == 'svc' else '', 'index.html' if absolu else out, '#contact' if principal == 'svc' else '')}
 
 <main class="{principal}" id="top">
 {body.rstrip()}

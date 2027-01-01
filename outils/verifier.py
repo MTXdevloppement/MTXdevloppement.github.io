@@ -89,7 +89,8 @@ for page in sorted(pages):
         dd = html.unescape(d.group(1)); descriptions.setdefault(dd, []).append(nom)
         if not 70 <= len(dd) <= 170: avis.append(f'{nom} : description de {len(dd)} caractères')
     if not c: erreurs.append(f'{nom} : lien canonique manquant')
-    if '<html lang="fr"' not in s: erreurs.append(f'{nom} : attribut lang="fr" manquant')
+    langue = nom[:2] if re.match(r'(it|en)/', nom) else 'fr'
+    if f'<html lang="{langue}"' not in s: erreurs.append(f'{nom} : attribut lang="{langue}" manquant')
     n_h1 = len(re.findall(r'<h1[\s>]', s))
     if n_h1 != 1: erreurs.append(f'{nom} : {n_h1} balises h1')
     if 'og:image' not in s: avis.append(f'{nom} : pas d’image de partage (og:image)')

@@ -11,8 +11,8 @@
 import os, sys, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from gabarit import page, redirection, ecrire, versionner
-import apps, services
+from gabarit import accorder, page, redirection, ecrire, versionner
+import apps, langues, services
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(HERE))
 
@@ -22,7 +22,7 @@ TEXTES = [
          desc='Mentions légales du site mtx-developpement.fr : éditeur, directeur de la publication, hébergeur, propriété intellectuelle et crédits des photos d’exemple.'),
     dict(out='confidentialite.html', body='confidentialite.html',
          title='Confidentialité · MTX Studio',
-         desc='Ce que le site mtx-developpement.fr collecte (rien), ce que deviennent vos e-mails et comment exercer vos droits sur vos données.'),
+         desc='Ce que deviennent les demandes envoyées depuis mtx-developpement.fr, combien de temps elles sont gardées et comment exercer vos droits sur vos données.'),
     # Servie à n’importe quelle profondeur : liens et fichiers partent de la racine.
     dict(out='404.html', body='404.html', absolu=True, noindex=True,
          title='Page introuvable · MTX Studio',
@@ -34,7 +34,7 @@ TEXTES = [
 REDIRECTIONS = [
     # v5.6 : les anciennes pages d'expertise, déjà connues de Google, renvoient vers leur nouvelle page de service.
     ('sites-internet/index.html', 'creation-site-internet/', 'La page Sites internet a une nouvelle adresse'),
-    ('sites-internet/tarifs/index.html', 'creation-site-internet/', 'Les tarifs sont établis sur devis gratuit'),
+    ('sites-internet/tarifs/index.html', 'creation-site-internet/', 'Les prix sont sur la page Création de site'),
     ('sites-internet/refonte/index.html', 'creation-site-internet/', 'La refonte est présentée avec la création de site'),
     ('fidelite/index.html', 'carte-fidelite-digitale/', 'La page Fidélité a une nouvelle adresse'),
     ('applications/index.html', 'application-ios/', 'La page Applications a une nouvelle adresse'),
@@ -64,7 +64,10 @@ if __name__ == '__main__':
         ecrire(SITE, out, redirection(out, cible, phrase))
     accueil = os.path.join(SITE, 'index.html')
     html = open(accueil, encoding='utf8').read()
-    if versionner(html) != html:
-        open(accueil, 'w', encoding='utf8').write(versionner(html))
-        print('index.html                                       ?v= mis à jour')
+    neuf = versionner(accorder(html))
+    if neuf != html:
+        open(accueil, 'w', encoding='utf8').write(neuf)
+        print('index.html                                       parties communes mises à jour')
+    for out, contenu in langues.pages(SITE):
+        ecrire(SITE, out, contenu)
     subprocess.run([sys.executable, os.path.join(HERE, 'plan.py'), SITE], check=True)

@@ -78,7 +78,18 @@ for (const page of pages) {
   // Balises essentielles
   const titre = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
   const desc = attr((html.match(/<meta name="description"[^>]*>/) || [''])[0], 'content') || '';
-  ok(/<html lang="fr"/.test(html), `${nom} : attribut lang manquant`);
+  const langue = (nom.match(/^(it|en)\//) || [, 'fr'])[1];
+  ok(html.includes(`<html lang="${langue}"`), `${nom} : attribut lang="${langue}" manquant`);
+  // Versions d'une même page en plusieurs langues : chacune cite toutes les autres et elle-même, avec les mêmes adresses.
+  const versions = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]);
+  if (langue !== 'fr') ok(versions.length === 4, `${nom} : versions hreflang manquantes`);
+  for (const [l, u] of versions) {
+    const cible = fichier(join(racine, 'index.html'), u.replace(ORIGINE, '') || '/');
+    ok(existsSync(cible), `${nom} : version « ${l} » introuvable (${u})`);
+    if (!existsSync(cible)) continue;
+    const autre = readFileSync(cible, 'utf8');
+    for (const [l2, u2] of versions) ok(autre.includes(`hreflang="${l2}" href="${u2}"`), `${nom} : la version « ${l} » ne renvoie pas vers « ${l2} »`);
+  }
   ok(titre.length >= 15 && titre.length <= 65, `${nom} : titre de ${titre.length} caractères (15 à 65 attendus)`, false);
   ok(desc.length >= 70 && desc.length <= 160, `${nom} : description de ${desc.length} caractères (70 à 160 attendus)`, false);
   ok((sans.match(/<h1[\s>]/g) || []).length === 1, `${nom} : il faut exactement un h1`);

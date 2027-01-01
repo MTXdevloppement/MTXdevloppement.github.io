@@ -5,12 +5,12 @@
 # - Ce module ajoute autour : l'en-tête de la page (fil d'Ariane, titre, accroche, boutons), la méthode, les liens
 #   vers les autres expertises, l'appel final, et les données structurées (WebPage, Service, BreadcrumbList,
 #   FAQPage tirée des questions réellement affichées dans la page).
-# - Jetons utilisables dans un corps : {{ROOT}}, {{HOME}}, {{DEVIS}} (e-mail de demande de devis prérempli),
+# - Jetons utilisables dans un corps : {{ROOT}}, {{HOME}}, {{PRIX:cle}} (prix de départ, PRIX dans gabarit.py),
 #   {{TRAVAUX:cle,cle}} (cartes de réalisations, données dans TRAVAUX ci-dessous).
 #
 # Règle : rien d'inventé. Les faits cités (garanties, délais de réponse, réalisations) sont ceux de l'accueil.
 import html as H, json, os, re
-from gabarit import FLECHES, NOTE_MARQUES, O, mailto, scene, typo, visuel
+from gabarit import EMAIL, FLECHES, NOTE_MARQUES, O, TEL, contact, offre, prix, scene, typo, visuel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOM = 'MTX Développement'
@@ -76,70 +76,66 @@ TRAVAUX = {
 SERVICES = [
     dict(slug='creation-site-internet', court='Sites web', icone='web',
          titre='Création de site internet sur mesure à Menton · MTX Développement',
-         desc='Création de site internet professionnel sur mesure : site vitrine, réservation ou boutique, rapide et pensé pour Google, à votre nom. Devis gratuit.',
+         desc='Création de site internet professionnel sur mesure : site vitrine, réservation ou boutique, rapide et pensé pour Google. Dès {{PRIX:vitrine}}, devis gratuit.',
          eyebrow='Création de site internet',
          h1='Un site internet sur mesure, <span class="grad">fait pour être trouvé.</span>',
          lead='Site vitrine, réservation, commande ou boutique en ligne : conçu et codé pour votre activité, rapide sur téléphone, prêt pour Google et entièrement à votre nom.',
-         objet='Création de site internet',
+         besoin='web', prix='vitrine',
          service='Création de site internet', type_service='Création de site internet',
          resume='Conception et développement de sites internet sur mesure (vitrine, réservation, commande, boutique en ligne) et refonte de sites existants, rapides, adaptés au téléphone et prêts pour le référencement.',
-         points=['Devis gratuit sous 24 h ouvrées', 'Domaine et hébergement compris la 1re année', 'Paiement en 3 fois sans frais'],
-         lien='Créer mon site internet', lien2=('Voir un exemple', '#exemple')),
+         points=['À partir de {{PRIX:vitrine}}', 'Domaine et hébergement compris la 1re année', 'Paiement en 3 fois sans frais'],
+         lien2=('Voir un exemple', '#exemple')),
     dict(slug='application-ios', court='Apps iPhone et iPad', icone='ios',
          titre='Création d’application iPhone et iPad · MTX Développement',
-         desc='Développeur d’applications iOS natives pour iPhone et iPad : de la maquette interactive à la publication sur l’App Store, à votre nom. Devis gratuit.',
+         desc='Développeur d’applications iOS natives pour iPhone et iPad : de la maquette interactive à la publication sur l’App Store. Dès {{PRIX:ios}}, devis gratuit.',
          eyebrow='Application iPhone et iPad',
          h1='Votre application iPhone, <span class="grad">native et sur mesure.</span>',
          lead='Des apps iOS pensées pour votre activité, de la première maquette interactive à la publication sur l’App Store, au nom de votre entreprise.',
-         objet='Création d’application iPhone',
+         besoin='app', prix='ios',
          service='Création d’application iPhone et iPad', type_service='Développement d’application iOS',
          resume='Conception et développement d’applications natives pour iPhone et iPad (et Apple Watch), testées sur TestFlight et publiées sur l’App Store au nom du client.',
-         points=['Maquette interactive avant le code', 'Testée sur TestFlight', 'Publiée sur l’App Store à votre nom'],
-         lien='Imaginer mon app iPhone'),
+         points=['À partir de {{PRIX:ios}}', 'Maquette interactive avant le code', 'Publiée sur l’App Store à votre nom']),
     dict(slug='application-macos', court='Apps Mac', icone='mac',
          titre='Application macOS et logiciel Mac sur mesure · MTX Développement',
-         desc='Développement d’applications macOS natives : logiciel Mac sur mesure pour votre activité, utilitaire ou outil interne, données gardées sur le Mac.',
+         desc='Développement d’applications macOS natives : logiciel Mac sur mesure pour votre activité, utilitaire ou outil interne. Dès {{PRIX:mac}}, devis gratuit.',
          eyebrow='Application macOS',
          h1='Un logiciel Mac <span class="grad">taillé pour votre travail.</span>',
          lead='Des applications macOS natives, rapides et simples, qui remplacent les tableurs bricolés et gardent vos données sur vos Mac.',
-         objet='Développement d’application macOS',
+         besoin='app', prix='mac',
          service='Développement d’application macOS', type_service='Développement de logiciel Mac sur mesure',
          resume='Conception et développement d’applications natives pour macOS : logiciels métier sur mesure, outils internes et utilitaires, avec données locales et versions iPhone et iPad possibles.',
-         points=['Natif macOS', 'Données gardées sur vos Mac', 'Code source à votre nom'],
-         lien='Parler de mon logiciel Mac'),
+         points=['À partir de {{PRIX:mac}}', 'Données gardées sur vos Mac', 'Code source à votre nom']),
     dict(slug='application-web', court='Apps web', icone='webapp',
          titre='Application web et logiciel sur mesure · MTX Développement',
-         desc='Création d’applications web et de logiciels de gestion sur mesure, utilisables depuis un navigateur sur ordinateur, tablette et téléphone. Devis gratuit.',
+         desc='Création d’applications web et de logiciels de gestion sur mesure, sur ordinateur, tablette et téléphone. Dès {{PRIX:web}}, devis gratuit.',
          eyebrow='Application web',
          h1='Une application web <span class="grad">pour toute votre équipe.</span>',
          lead='Logiciel de gestion, espace client ou outil interne : une application sur mesure qui s’ouvre dans un navigateur, sur Mac, PC, tablette et téléphone.',
-         objet='Développement d’application web',
+         besoin='app', prix='web',
          service='Développement d’application web', type_service='Création de logiciel sur mesure',
          resume='Conception et développement d’applications web et de logiciels de gestion sur mesure, accessibles depuis un navigateur sur tous les appareils, avec comptes, droits et connexions aux outils du client.',
-         points=['Mac, PC, tablette et téléphone', 'Rien à installer', 'Code et données à votre nom'],
-         lien='Décrire mon application web'),
+         points=['À partir de {{PRIX:web}}', 'Rien à installer', 'Code et données à votre nom']),
     dict(slug='solutions-ia', court='Solutions IA', icone='ia',
          titre='Solutions IA pour entreprises et indépendants · MTX Développement',
-         desc='Solutions d’intelligence artificielle sur mesure : assistant qui répond à partir de vos documents et cite ses sources, automatisations, IA locale.',
+         desc='Solutions d’intelligence artificielle sur mesure : assistant qui répond à partir de vos documents, automatisations. Dès {{PRIX:ia}}.',
          eyebrow='Intelligence artificielle',
          h1='L’intelligence artificielle, <span class="grad">enfin utile.</span>',
          lead='Assistants qui s’appuient sur vos documents, automatisations des tâches répétitives, IA qui tourne sur vos appareils : des outils concrets, pensés pour votre activité.',
-         objet='Solution d’intelligence artificielle',
+         besoin='ia', prix='ia',
          service='Solutions d’intelligence artificielle', type_service='Développement de solutions d’intelligence artificielle',
          resume='Conception d’assistants et d’automatisations par intelligence artificielle : chatbot appuyé sur les documents du client, devis préparés, tri d’e-mails et de documents, IA locale possible.',
-         points=['Appuyée sur vos documents', 'IA locale possible', 'Relecture humaine prévue'],
-         lien='Découvrir l’IA pour mon activité'),
+         points=['À partir de {{PRIX:ia}}', 'Appuyée sur vos documents', 'IA locale possible']),
     dict(slug='carte-fidelite-digitale', court='Fidélité', icone='fid',
          titre='Carte de fidélité digitale Apple Wallet · MTX Développement',
-         desc='Carte de fidélité digitale dans Apple Wallet et Google Wallet, sans application à télécharger : tampons, points ou paliers, validation sur iPhone.',
+         desc='Carte de fidélité digitale dans Apple Wallet et Google Wallet, sans application à télécharger : tampons, points ou paliers. Dès {{PRIX:fidelite}}.',
          eyebrow='Carte de fidélité digitale',
          h1='Une carte de fidélité <span class="grad">toujours dans leur poche.</span>',
          lead='Vos clients ajoutent votre carte à Apple Wallet ou Google Wallet en scannant un QR code. Pas d’application à télécharger, pas de caisse à changer.',
-         objet='Carte de fidélité digitale',
+         besoin='fid', prix='fidelite',
          service='Carte de fidélité digitale Apple Wallet et Google Wallet', type_service='Programme de fidélité',
          resume='Cartes de fidélité pour Apple Wallet et Google Wallet, sans application à télécharger : tampons, points ou paliers, validation en caisse sur iPhone ou iPad, offres, relances avec l’accord du client, statistiques.',
-         points=['Apple Wallet et Google Wallet', 'Aucune app à télécharger', 'Validation sur iPhone ou iPad'],
-         lien='Créer ma carte de fidélité', lien2=('Essayer la carte', '#essayer')),
+         points=['À partir de {{PRIX:fidelite}}', 'Aucune app à télécharger', 'Validation sur iPhone ou iPad'],
+         lien2=('Essayer la carte', '#essayer')),
 ]
 
 # Visuels (assets/img/produits, images de synthèse faites avec les vraies captures) : (fichier, description)
@@ -188,11 +184,6 @@ ETAPES = [
 ]
 
 
-def devis(s):
-    return mailto(f'Demande de devis · {s["objet"]}',
-                  f'Bonjour,\n\nJe souhaite un devis pour : {s["objet"].lower()}.\n\nVous êtes : professionnel ou particulier\nVotre activité :\nVotre projet en quelques lignes :\nDélai souhaité :\n\nMerci !')
-
-
 def travaux(cles, r):
     """Réalisations réelles, avec un lien vers leur fiche sur l'accueil (/#p-<cle>)."""
     out = ''
@@ -220,7 +211,7 @@ def jsonld(s, body):
     url = f'{O}{s["slug"]}/'
     graph = [
         {"@type": "Organization", "@id": f"{O}#studio", "name": NOM, "alternateName": ["MTX Studio", "MTX"], "url": O,
-         "logo": f"{O}assets/img/apple-touch-icon.png", "email": "mtxdeveloppement@gmail.com",
+         "logo": f"{O}assets/img/apple-touch-icon.png", "email": EMAIL, "telephone": TEL,
          "address": {"@type": "PostalAddress", "addressLocality": "Menton", "postalCode": "06500", "addressCountry": "FR"}},
         {"@type": "WebPage", "@id": f"{url}#page", "url": url, "name": s['titre'], "description": s['desc'], "inLanguage": "fr-FR",
          "isPartOf": {"@type": "WebSite", "@id": f"{O}#site", "url": O, "name": NOM},
@@ -228,7 +219,7 @@ def jsonld(s, body):
          "primaryImageOfPage": f"{O}assets/img/og-accueil.png"},
         {"@type": "Service", "@id": f"{url}#service", "name": s['service'], "serviceType": s['type_service'],
          "description": s['resume'], "url": url, "provider": {"@id": f"{O}#studio"}, "areaServed": ZONES,
-         "availableLanguage": "fr"},
+         "availableLanguage": "fr", "offers": {**offre(s['prix']), "url": f"{url}#contact"}},
         {"@type": "BreadcrumbList", "@id": f"{url}#ariane", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": O},
             {"@type": "ListItem", "position": 2, "name": s['court'], "item": url}]},
@@ -251,9 +242,12 @@ def habiller(brut):
     return re.sub(r'<section class="sec', lambda m: m.group(0) + (' alt' if next(n) % 2 == 0 else ''), brut)
 
 
+def chiffrer(t):
+    return re.sub(r'\{\{PRIX:(\w+)\}\}', lambda m: prix(m[1]), t)
+
+
 def corps(s, r):
     """Corps complet de la page : premier écran, sections propres à la page, méthode, autres expertises, appel final."""
-    d = devis(s)
     lien2, ancre2 = s.get('lien2', ('Voir les réalisations', '#realisations'))
     etapes = ''.join(f'<li class="step"><h3>{t}</h3><p>{p}</p></li>' for t, p in ETAPES)
     milieu = open(os.path.join(HERE, 'pages', 'services', s['slug'] + '.html'), encoding='utf8').read()
@@ -274,18 +268,16 @@ def corps(s, r):
   </div>
 </section>
 
-<section class="sec fin" aria-labelledby="devis">
-  <h2 id="devis">Parlons de votre projet.</h2>
-  <p>Réponse sous 24 h ouvrées. Devis gratuit, à prix fixe, sans engagement.</p>
-  <p class="acts"><a class="btn" href="{d}">{s['lien']}</a><a class="btn b2" href="{r}#contact">Passer par le formulaire</a></p>
+<section class="sec ct" id="contact" aria-labelledby="ct">
+    {contact(r, s['besoin'])}
 </section>''')
     suite = re.sub(r'\{\{TRAVAUX:([a-z0-9,-]+)\}\}', lambda m: travaux(m.group(1).split(','), r), suite)
-    suite = suite.replace('{{DEVIS}}', d).replace('{{ROOT}}', r)
+    suite = suite.replace('{{ROOT}}', r)
     return f'''<section class="top" aria-labelledby="titre">
   <p class="name">{s['eyebrow']}</p>
   <h1 id="titre">{re.sub(r'<[^>]+>', '', s['h1'])}</h1>
   <p class="lead">{s['lead']}</p>
-  <p class="acts"><a class="btn" href="{d}">Demander un devis gratuit</a><a class="btn b2" href="{ancre2}">{lien2}</a></p>
+  <p class="acts"><a class="btn" href="#contact">Demander un devis gratuit</a><a class="btn b2" href="{ancre2}">{lien2}</a></p>
   <div class="vis">{scene(*VISUELS[s['slug']], r, 1000, True, 'vu')}</div>
   <ul class="pts">{''.join(f'<li>{p}</li>' for p in s['points'])}</ul>
 </section>
@@ -297,7 +289,8 @@ def pages():
     """Pages à écrire : dict(out, title, desc, body, jsonld, notes, fil)."""
     out = []
     for s in SERVICES:
-        b = typo(corps(s, '../'))
+        s = {**s, 'desc': chiffrer(s['desc']), 'points': [chiffrer(p) for p in s['points']]}
+        b = typo(chiffrer(corps(s, '../')))
         notes = [NOTE_VISUELS] + ([NOTES[s['slug']]] if s['slug'] in NOTES else []) + [NOTE_MARQUES]
         out.append(dict(out=f'{s["slug"]}/index.html', title=s['titre'], desc=s['desc'], body=b, jsonld=jsonld(s, b), notes=notes, fil=s['court']))
     return out

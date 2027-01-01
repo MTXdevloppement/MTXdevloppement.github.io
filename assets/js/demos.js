@@ -7,6 +7,12 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const IMG = document.currentScript.src.replace(/js\/demos\.js.*$/, 'img/');
+  const FR = document.documentElement.lang === 'fr';
+  /* Textes autour des démos, en italien et en anglais (les interfaces, elles, restent celles des vraies apps, en français) */
+  const trad = (d => x => (d && d[x]) || x)({
+    it: { 'Cartes de fidélité': 'Carte fedeltà', 'Ouvrez les onglets, filtrez les demandes.': 'Apri le schede, filtra le richieste.', 'La course est lancée. Mettez en pause, ouvrez la carte, revoyez la course.': 'La corsa è partita. Metti in pausa, apri la mappa, rivedi la corsa.', 'Un seul doigt\u00a0: touchez l’écran pour sauter d’une planète à l’autre.': 'Un solo dito: tocca lo schermo per saltare da un pianeta all’altro.', 'Lancez un nouveau mémo\u00a0: le texte s’écrit pendant que l’on parle.': 'Avvia un nuovo memo: il testo si scrive mentre parli.', 'Ouvrez le site Triade, puis filtrez ses fichiers dans l’inspecteur.': 'Apri il sito Triade, poi filtra i suoi file nell’ispettore.', 'Parcourez les voyages, le programme et les souvenirs.': 'Sfoglia i viaggi, il programma e i ricordi.', 'Ouvrez l’objectif Japon et ajoutez un versement.': 'Apri l’obiettivo Giappone e aggiungi un versamento.', 'Glissez la photo\u00a0: à gauche elle part, à droite elle reste.': 'Trascina la foto: a sinistra va via, a destra resta.', 'Révisez quelques capitales, puis notez votre réponse.': 'Ripassa qualche capitale, poi valuta la tua risposta.', 'Retrouvez le passeport, surveillez les échéances, créez le PDF du dossier.': 'Ritrova il passaporto, controlla le scadenze, crea il PDF della pratica.', 'Demandez une autre phrase, puis gardez vos préférées.': 'Chiedi un’altra frase, poi conserva le tue preferite.', 'Touchez l’épingle bleue pour ouvrir le belvédère, ou ajoutez un lieu.': 'Tocca la puntina blu per aprire il belvedere, o aggiungi un luogo.', 'Ouvrez un chantier et validez le jalon pour libérer les fonds.': 'Apri un cantiere e conferma la tappa per sbloccare i fondi.', 'Scannez la carte de Camille et posez le dernier tampon.': 'Scansiona la carta di Camille e metti l’ultimo timbro.', 'Naviguez dans la barre latérale, puis choisissez un article du stock.': 'Naviga nella barra laterale, poi scegli un articolo del magazzino.', 'Passez des devis aux factures, puis lancez le chronomètre.': 'Passa dai preventivi alle fatture, poi avvia il cronometro.', 'Entrez dans l’agence, ouvrez les panneaux, éteignez la lumière.': 'Entra nell’agenzia, apri i pannelli, spegni la luce.', 'Posez une question\u00a0: la réponse s’ouvre avec ses sources.': 'Fai una domanda: la risposta si apre con le sue fonti.', 'La même réponse, sur le téléphone.': 'La stessa risposta, sul telefono.', 'Sélectionnez une cellule, changez une quantité\u00a0: le total suit.': 'Seleziona una cella, cambia una quantità: il totale si aggiorna.', 'Créez un texte, un tableau ou une présentation.': 'Crea un testo, una tabella o una presentazione.', 'Choisissez un format sur la roue\u00a0: le fichier change de peau.': 'Scegli un formato sulla ruota: il file cambia pelle.', 'Un site d’exemple\u00a0: faites défiler, ouvrez une création, réservez un atelier.': 'Un sito di esempio: scorri, apri una creazione, prenota un laboratorio.', 'Le même site, sur le téléphone.': 'Lo stesso sito, sul telefono.', 'Touchez une carte pour la présenter, puis son code pour valider un passage.': 'Tocca una carta per mostrarla, poi il suo codice per convalidare un passaggio.', 'Essayer ': 'Prova ', 'Fermer': 'Chiudi', 'La carte de fidélité': 'Prezzi e preventivo', 'La création de site': 'Prezzi e preventivo', 'Film et écrans': 'Video e schermate', 'Six commerces fictifs, six mécaniques. La carte se met à jour à chaque passage.': 'Sei negozi fittizi, sei meccaniche. La carta si aggiorna a ogni passaggio.', 'Site d’exemple, commerce fictif.': 'Sito di esempio, negozio fittizio.', 'Les vraies interfaces du projet, avec des données de démonstration.': 'Le vere interfacce del progetto, con dati dimostrativi.' },
+    en: { 'Cartes de fidélité': 'Loyalty cards', 'Ouvrez les onglets, filtrez les demandes.': 'Open the tabs, filter the requests.', 'La course est lancée. Mettez en pause, ouvrez la carte, revoyez la course.': 'The run has started. Pause it, open the map, look back at the run.', 'Un seul doigt\u00a0: touchez l’écran pour sauter d’une planète à l’autre.': 'One finger only: tap the screen to jump from planet to planet.', 'Lancez un nouveau mémo\u00a0: le texte s’écrit pendant que l’on parle.': 'Start a new memo: the text appears as you speak.', 'Ouvrez le site Triade, puis filtrez ses fichiers dans l’inspecteur.': 'Open the Triade site, then filter its files in the inspector.', 'Parcourez les voyages, le programme et les souvenirs.': 'Browse the trips, the schedule and the memories.', 'Ouvrez l’objectif Japon et ajoutez un versement.': 'Open the Japan goal and add a deposit.', 'Glissez la photo\u00a0: à gauche elle part, à droite elle reste.': 'Swipe the photo: left and it goes, right and it stays.', 'Révisez quelques capitales, puis notez votre réponse.': 'Review a few capitals, then rate your answer.', 'Retrouvez le passeport, surveillez les échéances, créez le PDF du dossier.': 'Find the passport, watch the deadlines, create the PDF of the file.', 'Demandez une autre phrase, puis gardez vos préférées.': 'Ask for another quote, then keep your favourites.', 'Touchez l’épingle bleue pour ouvrir le belvédère, ou ajoutez un lieu.': 'Tap the blue pin to open the viewpoint, or add a place.', 'Ouvrez un chantier et validez le jalon pour libérer les fonds.': 'Open a job and approve the milestone to release the funds.', 'Scannez la carte de Camille et posez le dernier tampon.': 'Scan Camille’s card and add the last stamp.', 'Naviguez dans la barre latérale, puis choisissez un article du stock.': 'Move around the sidebar, then pick an item from the stock.', 'Passez des devis aux factures, puis lancez le chronomètre.': 'Go from quotes to invoices, then start the timer.', 'Entrez dans l’agence, ouvrez les panneaux, éteignez la lumière.': 'Walk into the office, open the panels, turn off the light.', 'Posez une question\u00a0: la réponse s’ouvre avec ses sources.': 'Ask a question: the answer opens with its sources.', 'La même réponse, sur le téléphone.': 'The same answer, on the phone.', 'Sélectionnez une cellule, changez une quantité\u00a0: le total suit.': 'Select a cell, change a quantity: the total follows.', 'Créez un texte, un tableau ou une présentation.': 'Create a text, a table or a presentation.', 'Choisissez un format sur la roue\u00a0: le fichier change de peau.': 'Pick a format on the wheel: the file changes its skin.', 'Un site d’exemple\u00a0: faites défiler, ouvrez une création, réservez un atelier.': 'A sample site: scroll, open a piece, book a workshop.', 'Le même site, sur le téléphone.': 'The same site, on the phone.', 'Touchez une carte pour la présenter, puis son code pour valider un passage.': 'Tap a card to present it, then its code to validate a visit.', 'Essayer ': 'Try ', 'Fermer': 'Close', 'La carte de fidélité': 'Prices and quote', 'La création de site': 'Prices and quote', 'Film et écrans': 'Film and screens', 'Six commerces fictifs, six mécaniques. La carte se met à jour à chaque passage.': 'Six fictional shops, six reward schemes. The card updates at every visit.', 'Site d’exemple, commerce fictif.': 'Sample site, fictional shop.', 'Les vraies interfaces du projet, avec des données de démonstration.': 'The project’s real interfaces, with demonstration data.' },
+  }[document.documentElement.lang]);
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), eur = v => v.toLocaleString('fr-FR').replace(/\s/g, '\u202f') + '\u00a0€';
   const eur2 = v => v.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, '\u202f') + '\u00a0€';
@@ -19,6 +25,7 @@
   function creer(hote, cle, n, quand = () => {}) {
     const p = P[cle], [L, H] = p.dim || (p.mac ? [800, 500] : [400, 865]), U = p.mac ? [700, 437.5] : [400, 870];
     const dm = document.createElement('div');
+    if (!FR) dm.lang = 'fr';
     dm.className = 'dm' + (p.mac ? ' dm-m' : p.dim && L > 700 ? ' dm-m' : ' dm-p');
     dm.style.width = L + 'px'; dm.style.height = H + 'px'; dm.tabIndex = -1;
     dm.setAttribute('role', 'group');
@@ -159,17 +166,17 @@
   };
 
   const P = {
-    kompagnion: { nom: 'Kompagnion', phrase: 'Ouvrez les onglets, filtrez les demandes.', ecrans: ['Accueil', 'Demandes', 'Documents', 'Projets', 'Clients'],
+    kompagnion: { nom: 'Kompagnion', phrase: trad('Ouvrez les onglets, filtrez les demandes.'), ecrans: ['Accueil', 'Demandes', 'Documents', 'Projets', 'Clients'],
       z: { 1: [[206, 252, 178, 122, 'Demandes ouvertes', 2], [16, 252, 178, 122, 'Projets en cours', 4], [16, 388, 178, 120, 'À encaisser\u00a0: documents', 3], [206, 388, 178, 120, 'Encaissé cette année\u00a0: documents', 3], [16, 522, 368, 70, 'Facture en retard', 3], [296, 616, 88, 32, 'Tout voir', 2], ...sauf(T.kompagnion, 1)],
         2: sauf(T.kompagnion, 2), 3: sauf(T.kompagnion, 3), 4: sauf(T.kompagnion, 4), 5: sauf(T.kompagnion, 5) },
       vue: { 2(a) { filtre(a, { zone: [16, 217, 368, 520], fond: '#f2f1f6', actif: '#5750eb', repos: '#fff', chips: [[15, 176, 82, 32, 'À traiter', []], [105, 176, 70, 32, 'Toutes', [[217, 108], [326, 108], [437, 108], [548, 92], [640, 94]]], [183, 176, 114, 32, 'Nouvelle', [[217, 108], [326, 108], [437, 108]]], [305, 176, 95, 32, 'En cours', [[548, 92]]]] }); } } },
 
-    gorun: { nom: 'GoRun', phrase: 'La course est lancée. Mettez en pause, ouvrez la carte, revoyez la course.', ecrans: ['Course en direct', 'Carte', 'Détail', 'Activités', 'Graphiques', 'Santé'],
+    gorun: { nom: 'GoRun', phrase: trad('La course est lancée. Mettez en pause, ouvrez la carte, revoyez la course.'), ecrans: ['Course en direct', 'Carte', 'Détail', 'Activités', 'Graphiques', 'Santé'],
       z: { 1: [[200, 70, 78, 38, 'Carte', 2], [342, 68, 44, 44, 'Terminer la course', 4]], 2: [[124, 70, 76, 38, 'Stats', 1], [342, 68, 44, 44, 'Terminer la course', 4]],
         3: [[16, 538, 368, 240, 'Voir les graphiques', 5], [16, 62, 44, 44, 'Retour', 4], ...sauf(T.gorun, 4)], 4: [[16, 482, 368, 84, 'Course du lundi matin', 3], ...sauf(T.gorun, 4)],
         5: [[16, 62, 44, 44, 'Retour', 4], [16, 116, 368, 150, 'Revenir au résumé', 3], [26, 792, 50, 50, 'Activités', 4]], 6: sauf(T.gorun, 6) }, vue: { 1: course, 2: course } },
 
-    space: { nom: 'Space', phrase: 'Un seul doigt\u00a0: touchez l’écran pour sauter d’une planète à l’autre.', ecrans: ['Accueil', 'Partie', 'Missions', 'Skins', 'Continuer\u00a0?'], virtuel: { 2: 1 },
+    space: { nom: 'Space', phrase: trad('Un seul doigt\u00a0: touchez l’écran pour sauter d’une planète à l’autre.'), ecrans: ['Accueil', 'Partie', 'Missions', 'Skins', 'Continuer\u00a0?'], virtuel: { 2: 1 },
       z: { 1: [[20, 350, 360, 380, 'Jouer', 2], [132, 750, 56, 56, 'Skins', 4]], 3: [[64, 684, 272, 56, 'Rejouer', 2], [102, 764, 50, 50, 'Accueil', 1], [248, 764, 50, 50, 'Skins', 4], [322, 232, 42, 42, 'Fermer', 1]],
         4: [[20, 74, 44, 44, 'Fermer', 1]], 5: [[50, 502, 300, 62, 'Continuer', 2], [130, 592, 140, 42, 'Non merci', 1]] },
       vue: {
@@ -183,7 +190,7 @@
           const p = () => $$('.skin', a.el).forEach(b => { const on = b.dataset.c === e.skin; b.setAttribute('aria-pressed', on); b.innerHTML = `<span style="background:#2a1e4c;color:${on ? '#6fe08a' : '#fff'}">${on ? 'Équipé' : 'Choisir'}</span>`; b.style.boxShadow = `inset 0 0 0 2.500px ${on ? '#6fe08a' : '#3c3068'}`; }); p(); },
       } },
 
-    steno: { nom: 'Sténo', phrase: 'Lancez un nouveau mémo\u00a0: le texte s’écrit pendant que l’on parle.', ecrans: ['Mémos', 'Enregistrement', 'Mémo rangé', 'Tâches', 'Projet Atlas'],
+    steno: { nom: 'Sténo', phrase: trad('Lancez un nouveau mémo\u00a0: le texte s’écrit pendant que l’on parle.'), ecrans: ['Mémos', 'Enregistrement', 'Mémo rangé', 'Tâches', 'Projet Atlas'],
       z: { 1: [NEUF, [0, 170, 400, 66, 'Tâches ouvertes', 4], [0, 306, 400, 108, 'Appeler Julie et envoyer le planning', 3], [0, 428, 400, 100, 'Projet Atlas', 5], ...sauf(T.steno, 1)],
         2: [[112, 750, 260, 68, 'Terminer', 5], [12, 64, 40, 40, 'Réduire', 1]], 3: [[14, 62, 46, 44, 'Retour', 1], NEUF, ...T.steno], 4: [NEUF, ...sauf(T.steno, 4)], 5: [[14, 62, 46, 44, 'Retour', 1], NEUF, ...T.steno] },
       vue: { 3(a) { cases(a, [466, 567], 47, '#e0433a', '#fff'); }, 4(a) { cases(a, [240, 359, 455, 551, 648], 47, '#e0433a', '#fff'); }, 5(a) { cases(a, [485], 47, '#ff5d52', '#1c1c1e'); },
@@ -198,16 +205,16 @@
           p(); onde(); a.toutes(1000, () => { if (on) { s++; p(); } }); a.toutes(260, () => { if (on && i < mots.length) { i++; p(); } }); if (!calme) a.toutes(90, () => { if (on) { v += .22; onde(); } });
         } } },
 
-    viewer: { nom: 'MTX Viewer', phrase: 'Ouvrez le site Triade, puis filtrez ses fichiers dans l’inspecteur.', ecrans: ['Bibliothèque', 'Inspecteur réseau'],
+    viewer: { nom: 'MTX Viewer', phrase: trad('Ouvrez le site Triade, puis filtrez ses fichiers dans l’inspecteur.'), ecrans: ['Bibliothèque', 'Inspecteur réseau'],
       z: { 1: [[207, 812, 177, 52, 'Ouvrir le site Triade', 2]], 2: [[10, 58, 38, 38, 'Fermer le site', 1]] },
       vue: { 2(a) { a.etat.encre = '#1c1c1e'; filtre(a, { zone: [0, 578, 400, 290], fond: '#e9e9e9', carte: '#e9e9e9', rayon: 0, actif: '#007cff', repos: '#dcdcde', chips: [[12, 505, 47, 28, 'Tout', []], [136, 505, 62, 28, 'Doc', [[578, 45]]], [207, 505, 66, 28, 'CSS', [[623, 45]]], [281, 505, 58, 28, 'JS', [[668, 45]]], [346, 505, 54, 28, 'Images', [[713, 45], [758, 45], [803, 45]]]] }); } } },
 
-    escale: { nom: 'Escale', phrase: 'Parcourez les voyages, le programme et les souvenirs.', ecrans: ['Accueil', 'Fiche voyage', 'Programme', 'Souvenirs', 'Comptes'],
+    escale: { nom: 'Escale', phrase: trad('Parcourez les voyages, le programme et les souvenirs.'), ecrans: ['Accueil', 'Fiche voyage', 'Programme', 'Souvenirs', 'Comptes'],
       z: { 1: [[20, 626, 176, 60, 'Souvenirs', 4], ...sauf(T.escale, 1)], 2: [[20, 382, 176, 122, 'Programme', 3], [20, 642, 176, 118, 'Comptes', 5], [206, 642, 174, 118, 'Photos\u00a0: souvenirs', 4], [14, 60, 48, 46, 'Retour', 1], [28, 792, 46, 54, 'Voyages', 1]],
         3: [[14, 60, 48, 46, 'Retour au voyage', 2], [28, 792, 46, 54, 'Voyages', 1]], 4: [[20, 566, 360, 96, 'Le chemin du retour, L’été en Ligurie', 2], [20, 706, 360, 78, 'Une table, tout en haut', 2], ...sauf(T.escale, 4)], 5: [[14, 60, 48, 46, 'Retour au voyage', 2], ...T.escale] },
       vue: { 2(a) { coeur(a, 305, 84, 17, true, '#ff6a4d', '#dfe5ee', '#4a4f57'); } } },
 
-    tirelire: { nom: 'Tirelire', phrase: 'Ouvrez l’objectif Japon et ajoutez un versement.', ecrans: ['Synthèse', 'Objectifs', 'Voyage au Japon', 'Statistiques', 'Planning', 'Mode sombre'],
+    tirelire: { nom: 'Tirelire', phrase: trad('Ouvrez l’objectif Japon et ajoutez un versement.'), ecrans: ['Synthèse', 'Objectifs', 'Voyage au Japon', 'Statistiques', 'Planning', 'Mode sombre'],
       z: { 1: [[142, 290, 116, 130, 'Objectifs actifs', 2], [16, 135, 368, 135, 'Total épargné\u00a0: statistiques', 4], [16, 622, 368, 110, 'À financer en priorité', 5], ...sauf(T.tirelire, 1)], 2: [[16, 395, 368, 92, 'Voyage au Japon', 3], ...sauf(T.tirelire, 2)],
         3: [[14, 62, 46, 44, 'Retour', 2], ...sauf(T.tirelire, 2)], 4: sauf(T.tirelire, 4), 5: sauf(T.tirelire, 5), 6: sauf(T.tirelire, 1) },
       vue: { 3(a) {
@@ -219,11 +226,11 @@
         a.zone(16, 374, 178, 48, 'Ajouter 50 €', () => v(50)); a.zone(206, 374, 178, 48, 'Retirer 50 €', () => v(-50)); p();
       } } },
 
-    epure: { nom: 'Épure', phrase: 'Glissez la photo\u00a0: à gauche elle part, à droite elle reste.', ecrans: ['Trier les photos', 'Le geste', 'Trier les mails', 'Photos similaires', 'À confirmer'],
+    epure: { nom: 'Épure', phrase: trad('Glissez la photo\u00a0: à gauche elle part, à droite elle reste.'), ecrans: ['Trier les photos', 'Le geste', 'Trier les mails', 'Photos similaires', 'À confirmer'],
       z: { 1: [[202, 121, 182, 29, 'Mails', 3], ...sauf(T.epure, 1)], 2: [[202, 121, 182, 29, 'Mails', 3], ...sauf(T.epure, 1)], 3: [[118, 706, 70, 68, 'Bloquer l’expéditeur', 5], [16, 121, 184, 29, 'Photos', 1], ...sauf(T.epure, 1)], 4: [[14, 62, 46, 44, 'Retour', 1], ...sauf(T.epure, 4)], 5: [[16, 719, 368, 58, 'Tout appliquer', [a => setTimeout(a.toast, 60, 'Deux expéditeurs bloqués'), 1]], [14, 78, 92, 44, 'Fermer', 3]] },
       vue: { 1: a => trier(a, false), 2: a => trier(a, true), 4(a) { [[156, 250, 118, 118], [156, 572, 118, 118], [31, 250, 118, 118], [31, 572, 118, 118]].forEach(([x, y, w, h], i) => { const c = 's' + i, b = a.zone(x, y, w, h, 'Garder ou supprimer cette photo', () => { a.etat[c] = !a.etat[c]; p(); }, 'photo'); const p = () => { b.setAttribute('aria-pressed', !!a.etat[c]); b.innerHTML = a.etat[c] ? `<i>${svg('<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>')}</i>` : ''; }; p(); }); [[32, 380], [32, 702]].forEach(([x, y], i) => a.zone(x, y, 163, 54, 'Garder la suggestion', () => { a.etat['s' + i] = false; a.etat['s' + (i + 2)] = false; $$('.photo', a.el)[i].click(); $$('.photo', a.el)[i + 2].getAttribute('aria-pressed') === 'true' && $$('.photo', a.el)[i + 2].click(); a.toast('Une photo de moins à garder'); })); } } },
 
-    synapse: { nom: 'Synapse', phrase: 'Révisez quelques capitales, puis notez votre réponse.', ecrans: ['Paquets', 'Révision', 'Statistiques', 'Prévisions', 'Nouvelle carte'],
+    synapse: { nom: 'Synapse', phrase: trad('Révisez quelques capitales, puis notez votre réponse.'), ecrans: ['Paquets', 'Révision', 'Statistiques', 'Prévisions', 'Nouvelle carte'],
       z: { 1: [[34, 376, 332, 54, 'Réviser tout', 2], [16, 512, 368, 72, 'Paquet Capitales du monde', 2], [340, 62, 44, 44, 'Nouvelle carte', 5], ...sauf(T.synapse, 1)], 2: [[14, 66, 42, 44, 'Quitter la révision', 1]], 3: [[16, 562, 368, 190, 'Voir la suite', 4], ...sauf(T.synapse, 3)], 4: [[26, 794, 52, 52, 'Haut des statistiques', 3]], 5: [[14, 78, 92, 44, 'Fermer', 1]] },
       vue: {
         2(a) {
@@ -237,13 +244,13 @@
           const ok = a.zone(294, 78, 92, 44, 'Ajouter la carte', () => { if (champs.every(c => c.value.trim())) { a.aller(1, -1); a.toast('Carte ajoutée au paquet'); } else champs.find(c => !c.value.trim()).focus(); }, 'violet'); ok.textContent = 'Ajouter'; const p = () => { ok.style.opacity = champs.every(c => c.value.trim()) ? 1 : 0; }; champs.forEach(c => c.addEventListener('input', p)); p(); },
       } },
 
-    tiroir: { nom: 'Tiroir', phrase: 'Retrouvez le passeport, surveillez les échéances, créez le PDF du dossier.', ecrans: ['Accueil', 'Échéances', 'Dossier de location', 'Passeport', 'Documents'],
+    tiroir: { nom: 'Tiroir', phrase: trad('Retrouvez le passeport, surveillez les échéances, créez le PDF du dossier.'), ecrans: ['Accueil', 'Échéances', 'Dossier de location', 'Passeport', 'Documents'],
       z: { 1: [[20, 462, 360, 198, 'Échéances', 2], [312, 426, 76, 30, 'Tout voir', 2], [20, 746, 360, 40, 'Derniers papiers', 5], ...sauf(T.tiroir, 1)], 2: sauf(T.tiroir, 2), 3: [[34, 543, 198, 46, 'Passeport', 4], [14, 60, 48, 46, 'Retour', 1], ...sauf(T.tiroir, 3)], 4: [[14, 60, 48, 46, 'Retour', 'retour'], ...T.tiroir], 5: [[16, 526, 368, 76, 'Passeport', 4], ...sauf(T.tiroir, 5)] },
       vue: { 2(a) { const b = a.zone(295, 193, 76, 34, 'Activer les rappels', () => { a.etat.rap = !a.etat.rap; p(); a.toast(a.etat.rap ? 'Rappels activés' : 'Rappels désactivés'); }, 'plein'); const p = () => { b.innerHTML = a.etat.rap ? '<span style="background:#e4e7f3;color:#32448b">Activés</span>' : ''; }; p(); },
         3(a) { const b = a.zone(20, 729, 360, 50, 'Créer le PDF du dossier', () => { b.innerHTML = '<span style="background:#32448b;color:#fff">Création du PDF…</span>'; a.dans(1100, () => { b.innerHTML = `<span style="background:#1f9d63;color:#fff">${CHECK} PDF du dossier prêt</span>`; a.dire('PDF du dossier prêt'); }); }, 'plein grand'); },
         4(a) { coeur2(a); }, 5(a) { filtre(a, { zone: [16, 236, 368, 634], fond: '#f2f1f6', actif: '#32448b', repos: '#fff', chips: [[19, 178, 57, 31, 'Tous', []], [85, 178, 92, 31, 'Favoris', [[526, 76], [664, 78]]]] }); $$('.pastille', a.el).forEach(b => b.style.zIndex = 2); T.tiroir.forEach(t => a.zone(...t)); } } },
 
-    elan: { nom: 'Élan', phrase: 'Demandez une autre phrase, puis gardez vos préférées.', ecrans: ['Phrase du jour', 'Écran d’accueil', 'Bibliothèque', 'Mes phrases', 'Widgets'],
+    elan: { nom: 'Élan', phrase: trad('Demandez une autre phrase, puis gardez vos préférées.'), ecrans: ['Phrase du jour', 'Écran d’accueil', 'Bibliothèque', 'Mes phrases', 'Widgets'],
       z: { 1: [[16, 700, 368, 88, 'Ajouter un widget', 5], ...sauf(T.elan, 1)], 2: [[26, 90, 348, 162, 'Ouvrir Élan depuis le widget', 1], [302, 386, 72, 88, 'Ouvrir Élan', 1]], 3: sauf(T.elan, 3), 4: sauf(T.elan, 4), 5: [[16, 170, 298, 216, 'Voir le widget sur l’écran d’accueil', 2], ...sauf(T.elan, 5)] },
       vue: { 1(a) {
         const F = [['Persévérance', 'Les racines poussent avant les fleurs.'], ['Discipline', 'Gagne la matinée, et la journée suivra.'], ['Confiance', 'Le doute est normal. Avance quand même.'], ['Persévérance', 'Chaque pas compte, même les plus petits.'], ['Discipline', 'Commence petit, mais commence aujourd’hui.'], ['Confiance', 'Tu es plus capable que tu ne le crois.']];
@@ -253,12 +260,12 @@
         a.zone(205, 612, 84, 68, 'Copier la phrase', async () => { try { await navigator.clipboard.writeText(F[e.f][1]); a.toast('Phrase copiée'); } catch { a.toast('Copie impossible ici'); } });
       }, 3(a) { [307, 431, 511, 591, 692].forEach(y => coeur(a, 352, y, 17, false, '#ff5d73', '#1c1c1e')); }, 4(a) { [238, 403].forEach(y => coeur(a, 352, y, 17, false, '#ff5d73', '#1c1c1e')); } } },
 
-    memora: { nom: 'Memora', phrase: 'Touchez l’épingle bleue pour ouvrir le belvédère, ou ajoutez un lieu.', ecrans: ['Carte', 'Fiche d’un lieu', 'Statistiques', 'Mes spots', 'Lieu ajouté'],
+    memora: { nom: 'Memora', phrase: trad('Touchez l’épingle bleue pour ouvrir le belvédère, ou ajoutez un lieu.'), ecrans: ['Carte', 'Fiche d’un lieu', 'Statistiques', 'Mes spots', 'Lieu ajouté'],
       z: { 1: [[317, 178, 44, 48, 'Belvédère du parc', 2], [338, 730, 50, 50, 'Ajouter un lieu', 5], ...sauf(T.memora, 1)], 2: [[16, 78, 92, 44, 'Fermer', 'retour'], [110, 613, 86, 58, 'Voir sur la carte', 1]], 3: [[16, 668, 368, 48, 'Belvédère du parc', 2], [16, 217, 178, 96, 'Spots', 4], ...sauf(T.memora, 3)], 4: [[340, 60, 46, 46, 'Ajouter un lieu', 5], ...sauf(T.memora, 4)], 5: [[336, 604, 46, 46, 'Fermer', 1], ...sauf(T.memora, 1)] },
       vue: { 2(a) { coeur(a, 362, 485, 19, true, '#ff2d55', '#fcfbfc');
         const ss = [44, 82, 120, 158, 196], e = a.etat; e.et = e.et || 5; const m = ['À éviter', 'Moyen', 'Bien', 'Très bien', 'Incontournable'], l = a.bloc(236, 562, 140, 26, 'background:#fff;color:#1c1c1e;font-size:15px;line-height:26px;text-align:right;padding-right:4px'); const bs = ss.map((x, i) => a.zone(x - 19, 552, 38, 46, `${i + 1} étoile${i ? 's' : ''}`, () => { e.et = i + 1; p(); }, 'etoile')); const p = () => { l.textContent = m[e.et - 1]; bs.forEach((b, i) => { b.innerHTML = i < e.et ? '' : `<i>${svg('<path d="M12 4l2.500 5.200 5.700.700-4.200 3.900 1.100 5.600L12 16.700 6.900 19.400 8 13.800 3.800 9.900l5.700-.700z"/>', 1.6)}</i>`; }); }; p(); } } },
 
-    maillon: { nom: 'Maillon', phrase: 'Ouvrez un chantier et validez le jalon pour libérer les fonds.', ecrans: ['Entreprises', 'Chantier', 'Mes gains', 'Côté artisan', 'Confier un chantier'],
+    maillon: { nom: 'Maillon', phrase: trad('Ouvrez un chantier et validez le jalon pour libérer les fonds.'), ecrans: ['Entreprises', 'Chantier', 'Mes gains', 'Côté artisan', 'Confier un chantier'],
       z: { 1: [[16, 415, 368, 205, 'Bois & Lumière', 5], ...sauf(T.maillon, 1)], 2: [[14, 62, 46, 44, 'Retour', 1], ...sauf(T.maillon, 2)], 3: sauf(T.maillon, 3), 4: [[16, 153, 368, 126, 'Revenir côté client', 1]], 5: [[134, 768, 250, 54, 'Continuer', 2], [14, 78, 96, 44, 'Annuler', 1], [16, 768, 108, 54, 'Retour', 1]] },
       vue: { 2(a) {
         const e = a.etat, t = a.bloc(30, 660, 240, 18, 'background:#fdfdfd;color:#1c1c1e;font-size:12.500px;font-weight:500;line-height:18px'), b = a.bloc(32, 680, 336, 5, 'background:#e3e3e8;border-radius:9px;overflow:hidden', '<i style="display:block;height:100%;background:#3bbc87;border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)"></i>'), c = a.bloc(32, 728, 20, 20, 'background:#3bbc87;color:#fff;border-radius:50%;padding:3px;box-shadow:0 0 0 2px #fdfdfd', CHECK);
@@ -267,7 +274,7 @@
       }, 3(a) { const e = a.etat, m = a.bloc(34, 232, 190, 52, 'background:linear-gradient(90deg,#10111a,#1a3430);color:#fff;font-size:44px;font-weight:800;line-height:52px;letter-spacing:-.02em;font-variant-numeric:tabular-nums'), z = a.zone(36, 327, 328, 52, 'Virer sur mon compte', () => { if (e.vire) return; e.vire = true; let v = 1073; const t0 = performance.now(); a.image((d, t) => { if (v <= 0) return; v = calme ? 0 : Math.max(0, Math.round(1073 * (1 - (t - t0) / 700))); m.textContent = eur(v); }); p(true); a.toast('Virement de 1\u202f073\u00a0€ demandé'); }, 'plein grand');
         const p = n => { m.style.display = e.vire ? '' : 'none'; if (!n) m.textContent = eur(0); z.innerHTML = e.vire ? '<span style="background:#24443d;color:#9fe3c8">Virement en cours</span>' : ''; }; p(); } } },
 
-    loyalty: { nom: 'MTX Loyalty', phrase: 'Scannez la carte de Camille et posez le dernier tampon.', ecrans: ['Accueil du commerce', 'Tampons', 'Clients', 'Opérations', 'Programme'],
+    loyalty: { nom: 'MTX Loyalty', phrase: trad('Scannez la carte de Camille et posez le dernier tampon.'), ecrans: ['Accueil du commerce', 'Tampons', 'Clients', 'Opérations', 'Programme'],
       z: { 1: [[16, 183, 368, 50, 'Scanner une carte', 2], [16, 450, 176, 114, 'Clients', 3], [16, 744, 368, 40, 'Voir la suite', 4], ...sauf(T.loyalty, 1)], 2: [[280, 78, 106, 44, 'Terminer', 1]], 3: [[16, 222, 368, 64, 'Camille Martin', 2], ...sauf(T.loyalty, 3)], 4: [[16, 62, 368, 48, 'Haut de l’accueil', 1], ...sauf(T.loyalty, 1)], 5: sauf(T.loyalty, 5) },
       vue: { 2(a) {
         const e = a.etat, d = a.bloc(314, 318, 34, 34, 'border-radius:50%;background:#1d3731;color:#fff;padding:8px', CHECK), t = a.bloc(36, 366, 330, 24, 'background:#fdfdfd;color:#1c1c1e;font-size:14.500px;line-height:24px');
@@ -281,7 +288,7 @@
   /* ── Projets Mac, web et IA ── */
   const feux = [4, 6, 34, 15, 'Fermer la fenêtre\u00a0: galerie de modèles', 5];
   Object.assign(P, {
-    volta: { nom: 'Volta', mac: 1, h: [513, 513, 513, 513, 513], phrase: 'Naviguez dans la barre latérale, puis choisissez un article du stock.', ecrans: ['Tableau de bord', 'Stock', 'Devis', 'Budget', 'Fournisseurs'],
+    volta: { nom: 'Volta', mac: 1, h: [513, 513, 513, 513, 513], phrase: trad('Naviguez dans la barre latérale, puis choisissez un article du stock.'), ecrans: ['Tableau de bord', 'Stock', 'Devis', 'Budget', 'Fournisseurs'],
       z: { 1: [[258, 42, 135, 80, 'Articles à commander', 2], [112, 372, 284, 62, 'Budget', 4], ...sauf(T.volta, 1)], 2: sauf(T.volta, 2), 3: sauf(T.volta, 3), 4: sauf(T.volta, 4), 5: sauf(T.volta, 5) },
       vue: { 2(a) {
         const L = ['Interrupteur double va-et-vient anthracite|Magasin A', 'Détecteur de présence mural 360°|Atelier, armoire', 'Plaque de finition triple blanche|Magasin A', 'Prise 2P+T anthracite en saillie|Magasin A', 'Interrupteur simple allumage anthracite|Atelier, armoire', 'Prise 2P+T alu encastrée|Magasin B', 'Interrupteur double va-et-vient blanc|Magasin A', 'Plaque de finition simple blanche|Magasin B', 'Plaque de finition double anthracite|Réserve sous-sol', 'Interrupteur va-et-vient anthracite|Magasin A', 'Interrupteur simple allumage blanc|Magasin A'];
@@ -289,34 +296,34 @@
         L.forEach((t, i) => { const [n, l] = t.split('|'), y = 93 + i * 12.8; a.zone(99, y, 436, 12.8, n, () => { s.style.display = f.style.display = ''; s.style.top = y * 513 / 437.5 + 'px'; f.innerHTML = `<small style="color:#6e6e73">APP-${String(i + 1).padStart(5, '0')}</small><p style="font-size:16px;font-weight:600;line-height:1.250;margin:4px 0 12px">${n}</p><p>Catégorie\u00a0: Appareillage</p><p>Emplacement\u00a0: ${l}</p><p style="margin-top:8px;color:${i === 10 ? '#c4262e' : '#1c7c34'}">${i === 10 ? 'En rupture' : 'En stock'}</p>`; a.dire(n); }, 'ligne'); });
       } } },
 
-    gestion: { nom: 'Gestion', mac: 1, h: [500, 500, 500, 500, 500, 500], phrase: 'Passez des devis aux factures, puis lancez le chronomètre.', ecrans: ['Tableau de bord', 'Factures', 'Devis', 'Trésorerie', 'Temps', 'Projets'],
+    gestion: { nom: 'Gestion', mac: 1, h: [500, 500, 500, 500, 500, 500], phrase: trad('Passez des devis aux factures, puis lancez le chronomètre.'), ecrans: ['Tableau de bord', 'Factures', 'Devis', 'Trésorerie', 'Temps', 'Projets'],
       z: { 1: [[410, 118, 134, 62, 'À encaisser\u00a0: factures', 2], [474, 93, 42, 17, 'Devis', 3], [518, 93, 50, 17, 'Factures', 2], [631, 93, 50, 17, 'Chronomètre', 5], [134, 118, 134, 62, 'Chiffre d’affaires\u00a0: trésorerie', 4], ...sauf(T.gestion, 1)], 2: sauf(T.gestion, 2), 3: sauf(T.gestion, 3), 4: sauf(T.gestion, 4), 5: sauf(T.gestion, 5), 6: sauf(T.gestion, 6) },
       vue: { 5(a) { const e = a.etat; e.t = e.t || 0; const c = a.bloc(256, 92, 380, 15, 'background:#0f0f0f;color:#fff;font-size:13px;line-height:17px;padding-left:4px;font-variant-numeric:tabular-nums;display:none'), b = a.zone(645, 86, 27, 27, 'Lancer le chronomètre', () => { e.on = !e.on; p(); a.dire(e.on ? 'Chronomètre lancé' : 'Chronomètre arrêté'); }, 'rond');
         const p = () => { c.style.display = e.on || e.t ? '' : 'none'; c.textContent = `Refonte du site · 00:${mmss(e.t).padStart(5, '0')}${e.on ? '' : ' enregistré'}`; b.innerHTML = e.on ? '<i style="background:#e5484d;color:#fff"><b class="stop"></b></i>' : ''; b.setAttribute('aria-label', e.on ? 'Arrêter le chronomètre' : 'Lancer le chronomètre'); }; p(); a.toutes(1000, () => { if (e.on) { e.t++; p(); } }); } } },
 
-    startup3d: { nom: 'Startup3D', mac: 1, h: [500, 500, 500, 500, 500], phrase: 'Entrez dans l’agence, ouvrez les panneaux, éteignez la lumière.', ecrans: ['L’agence, de jour', 'Projets', 'Planning', 'Finances', 'L’agence, de nuit'],
+    startup3d: { nom: 'Startup3D', mac: 1, h: [500, 500, 500, 500, 500], phrase: trad('Entrez dans l’agence, ouvrez les panneaux, éteignez la lumière.'), ecrans: ['L’agence, de jour', 'Projets', 'Planning', 'Finances', 'L’agence, de nuit'],
       z: (() => { const haut = [[240, 10, 47, 17, 'Projets', 2], [342, 10, 51, 17, 'Finances', 4], [395, 10, 50, 17, 'Planning', 3]], pan = [[136, 10, 57, 17, 'Ordinateur', 1], [194, 10, 45, 17, 'Projets', 2], [287, 10, 50, 17, 'Finances', 4], [341, 10, 50, 17, 'Planning', 3]], x = [667, 45, 19, 18, 'Fermer le panneau', 1];
         return { 1: [[653, 9, 19, 19, 'Passer en mode nuit', 5], ...haut], 2: [x, ...sauf(pan, 2)], 3: [x, ...sauf(pan, 3)], 4: [x, ...sauf(pan, 4)], 5: [[653, 9, 19, 19, 'Passer en mode jour', 1], ...haut] }; })(),
       vue: Object.fromEntries([1, 5].map(k => [k, a => { const e = a.etat, b = a.zone(14, 168, 57, 16, 'Lancer 25 minutes de concentration', () => { e.f = e.f ? 0 : Date.now(); p(); a.toast(e.f ? 'Concentration lancée\u00a0: 25 minutes' : 'Concentration arrêtée'); }, 'plein'); const p = () => { b.innerHTML = e.f ? `<span style="background:#0170e1;color:#fff;font-size:11px;border-radius:99px;font-variant-numeric:tabular-nums">${mmss(Math.max(0, 1500 - (Date.now() - e.f) / 1000))}</span>` : ''; }; p(); a.toutes(1000, p); }])) },
 
-    'knowledge-ai': { nom: 'Knowledge AI', mac: 1, h: [500, 500, 500, 500, 500], phrase: 'Posez une question\u00a0: la réponse s’ouvre avec ses sources.', ecrans: ['Réponse avec ses sources', 'Accueil', 'Vérification des citations', 'Carte des connaissances', 'Bibliothèque'],
+    'knowledge-ai': { nom: 'Knowledge AI', mac: 1, h: [500, 500, 500, 500, 500], phrase: trad('Posez une question\u00a0: la réponse s’ouvre avec ses sources.'), ecrans: ['Réponse avec ses sources', 'Accueil', 'Vérification des citations', 'Carte des connaissances', 'Bibliothèque'],
       z: { 1: [[402, 252, 60, 16, 'Indice de fiabilité\u00a0: vérifier les citations', 3], ...sauf(T.ka, 1)], 2: [[423, 283, 176, 24, 'Quelles sont les origines de l’intelligence artificielle\u00a0?', 1], ...sauf(T.ka, 2)], 3: [[146, 48, 346, 18, 'Revenir à la réponse', 1], ...T.ka], 4: [[522, 149, 147, 18, 'Rechercher sur ce sujet', 1], [522, 171, 147, 18, 'Voir le document', 5], ...sauf(T.ka, 4)], 5: sauf(T.ka, 5) },
       vue: { 2(a) {
         const Q = 'Quelles sont les origines de l’intelligence artificielle\u00a0?', b = a.bloc(250, 158, 330, 20, 'background:#151515;color:#eee;font-size:13.500px;line-height:23px;padding-left:3px;display:none');
         const poser = a.zone(244, 152, 352, 32, 'Poser la question', () => { let i = 0; b.style.display = ''; poser.disabled = true; a.toutes(22, () => { b.textContent = Q.slice(0, ++i); if (i === Q.length + 14) a.aller(1); }); }); a.zone(575, 197, 20, 20, 'Envoyer', () => poser.click());
       } } },
-    'ka-tel': { nom: 'Knowledge AI', img: 'knowledge-ai', phrase: 'La même réponse, sur le téléphone.', virtuel: { 1: 1 },
+    'ka-tel': { nom: 'Knowledge AI', img: 'knowledge-ai', phrase: trad('La même réponse, sur le téléphone.'), virtuel: { 1: 1 },
       vue: { 1(a) { const im = new Image(); im.src = IMG + 'ecrans/knowledge-ai-6.webp'; im.alt = ''; a.el.append(im); coeurE(a); a.zone(20, 210, 348, 46, 'Voir les six articles lus', b => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); d.style.display = o ? '' : 'none'; });
         const d = a.bloc(20, 262, 348, 190, 'background:#1c1c1d;color:#e8e8ea;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.900;box-shadow:0 14px 40px #000a;display:none', ['Intelligence artificielle', 'Histoire de l’intelligence artificielle', 'Intelligence artificielle générative', 'Réglementation de l’IA', 'Antiquité', 'Intelligence artificielle générale'].map((t, i) => `<b style="color:#6d8bff;font-weight:600">${i + 1}</b>\u2002${t}`).join('<br>')); } } },
 
-    triade: { nom: 'Triade', mac: 1, h: [529, 643, 513, 557, 555], phrase: 'Sélectionnez une cellule, changez une quantité\u00a0: le total suit.', ecrans: ['Tableur', 'Texte', 'Présentation', 'Tableur sur iPad', 'Galerie de modèles'],
+    triade: { nom: 'Triade', mac: 1, h: [529, 643, 513, 557, 555], phrase: trad('Sélectionnez une cellule, changez une quantité\u00a0: le total suit.'), ecrans: ['Tableur', 'Texte', 'Présentation', 'Tableur sur iPad', 'Galerie de modèles'],
       z: { 1: [feux], 2: [feux], 3: [feux], 4: [[8, 18, 70, 17, 'Documents\u00a0: galerie', 5]], 5: [[140, 50, 84, 128, 'Document vierge', 2], [281, 50, 82, 128, 'Modèle Lettre', 2], [7, 74, 107, 15, 'Tableur', 1], [7, 91, 107, 15, 'Présentation', 3], [7, 56, 107, 15, 'Texte', 2]] },
       vue: { 1: a => tableur(a) } },
-    'triade-tel': { nom: 'Triade', img: 'triade', virtuel: { 1: 1 }, phrase: 'Créez un texte, un tableau ou une présentation.', vue: { 1(a) { const im = new Image(); im.src = IMG + 'ecrans/triade-6.webp'; im.alt = ''; a.el.append(im);
+    'triade-tel': { nom: 'Triade', img: 'triade', virtuel: { 1: 1 }, phrase: trad('Créez un texte, un tableau ou une présentation.'), vue: { 1(a) { const im = new Image(); im.src = IMG + 'ecrans/triade-6.webp'; im.alt = ''; a.el.append(im);
       const vers = k => { const m = a.dm.closest('.cq'), v = m && $$('.k', m).map(x => x._demo).find(x => x && x.cle === 'triade'); if (v) { v.ouvrir(); v.demo.aller(k); a.toast('Ouvert sur le Mac'); } else ouvrir('triade', k); };
       a.zone(16, 98, 116, 136, 'Nouveau texte', () => vers(2)); a.zone(142, 98, 116, 136, 'Nouveau tableur', () => vers(1)); a.zone(268, 98, 116, 136, 'Nouvelle présentation', () => vers(3)); a.zone(16, 302, 170, 64, 'Modèle Lettre', () => vers(2)); a.zone(206, 486, 178, 230, 'Budget du foyer', () => vers(4)); a.zone(314, 258, 72, 32, 'Tous les modèles', () => vers(5)); } } },
 
-    mue: { nom: 'Mue', mac: 1, h: [560, 656, 500, 522], phrase: 'Choisissez un format sur la roue\u00a0: le fichier change de peau.', ecrans: ['La roue', 'Convertir et outils', null, 'Compresser'],
+    mue: { nom: 'Mue', mac: 1, h: [560, 656, 500, 522], phrase: trad('Choisissez un format sur la roue\u00a0: le fichier change de peau.'), ecrans: ['La roue', 'Convertir et outils', null, 'Compresser'],
       z: { 1: [[290, 353, 124, 18, 'Choisir des fichiers', 2]], 2: [[170, 329, 86, 58, 'Compresser', 4], [6, 8, 110, 13, 'Atelier', 1]], 4: [[617, 412, 68, 18, 'Compresser', [a => setTimeout(a.toast, 60, '<b>Compresser</b>photo.jpg, terminé', 'mac'), 2]], [566, 412, 44, 18, 'Annuler', 2]] },
       vue: { 1: a => roue(a), 2(a) { const c = ['PNG', 'JPG', 'WebP', 'HEIC', 'TIFF', 'AVIF', 'BMP', 'GIF', 'PDF', 'ICO', 'ICNS']; c.forEach((f, i) => a.zone(169 + (i % 5) * 102, 119 + Math.floor(i / 5) * 57.5, 88, 50, 'Convertir en ' + f, () => conv(a, f))); },
         4(a) { const r = document.createElement('input'); Object.assign(r, { type: 'range', min: 10, max: 100, value: a.etat.q || 70 }); r.setAttribute('aria-label', 'Qualité'); r.className = 'curseur'; const b = a.bloc(566, 76, 116, 18, 'background:#f7f7f7'); b.append(r);
@@ -324,9 +331,9 @@
           const p = () => { const q = a.etat.q = +r.value, m = Math.min(2.1, 2.1 * (.06 + q * .01)); v.textContent = q + '\u00a0%'; t.textContent = `${m.toFixed(1).replace('.', ',')} MB  (−${Math.round((1 - m / 2.1) * 100)}\u00a0%)`; }; r.addEventListener('input', p); p(); } } },
 
     /* Atelier Lune : un vrai site d'exemple (commerce fictif), en page défilante */
-    lune: { nom: 'Atelier Lune', dim: [1280, 800], phrase: 'Un site d’exemple\u00a0: faites défiler, ouvrez une création, réservez un atelier.', html: a => lune(a, true) },
-    'lune-tel': { nom: 'Atelier Lune', dim: [400, 865], phrase: 'Le même site, sur le téléphone.', html: a => lune(a, false) },
-    wallet: { nom: 'Cartes de fidélité', dim: [400, 865], phrase: 'Touchez une carte pour la présenter, puis son code pour valider un passage.', html: a => wallet(a) },
+    lune: { nom: 'Atelier Lune', dim: [1280, 800], phrase: trad('Un site d’exemple\u00a0: faites défiler, ouvrez une création, réservez un atelier.'), html: a => lune(a, true) },
+    'lune-tel': { nom: 'Atelier Lune', dim: [400, 865], phrase: trad('Le même site, sur le téléphone.'), html: a => lune(a, false) },
+    wallet: { nom: trad('Cartes de fidélité'), dim: [400, 865], phrase: trad('Touchez une carte pour la présenter, puis son code pour valider un passage.'), html: a => wallet(a) },
   });
   const coeurE = a => { const b = a.zone(270, 10, 38, 40, 'Favori', () => { const o = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', o); b.innerHTML = o ? `<i style="background:#111;color:#f5c451">${svg('<path fill="currentColor" d="M12 4l2.500 5.200 5.700.700-4.200 3.900 1.100 5.600L12 16.700 6.900 19.400 8 13.800 3.800 9.900l5.700-.700z"/>')}</i>` : ''; }, 'coeur'); };
   const conv = (a, f) => a.toast(`<b>Convertir en ${f}</b>photo.jpg → photo.${f.toLowerCase()}`, 'mac');
@@ -471,7 +478,7 @@
     const d = document.createElement('div'), ec = document.createElement('div'), b = document.createElement('button');
     d.className = im.className + ' ap'; d.style.cssText = im.style.cssText; im.removeAttribute('style'); im.className = ''; im.before(d); d.append(im);
     ec.className = 'ecr' + (tel ? ' tel' : ''); ec.style.width = L + 'px'; ec.style.height = H + 'px';
-    b.type = 'button'; b.className = 'ouvre'; b.setAttribute('aria-label', 'Essayer ' + p.nom); b.title = 'Essayer ' + p.nom;
+    b.type = 'button'; b.className = 'ouvre'; b.title = trad('Essayer ') + p.nom; b.setAttribute('aria-label', b.title);
     if (principal) b.innerHTML = '<i class="pt"></i>'; else { b.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); }
     ec.append(b); d.append(ec);
     let large = 0, t;
@@ -526,7 +533,7 @@
     if (M.fiche && document.getElementById('p-' + pr)) return M.fiche(pr, cle, n);
     if (!boite) {
       boite = document.createElement('dialog'); boite.className = 'dlg-e';
-      boite.innerHTML = '<div class="dl-m"></div><div class="dl-t"><h2></h2><p></p><p class="acts"></p></div><button type="button" class="dl-x" aria-label="Fermer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      boite.innerHTML = '<div class="dl-m"></div><div class="dl-t"><h2></h2><p></p><p class="acts"></p></div><button type="button" class="dl-x" aria-label="' + trad('Fermer') + '"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
       document.body.append(boite);
       const fermer = () => boite.close();
       $('.dl-x', boite).addEventListener('click', fermer); boite.addEventListener('click', e => { if (e.target === boite) fermer(); });
@@ -534,9 +541,9 @@
     }
     if (finir) finir(); else boite._r = document.activeElement;
     const lien = pr === 'wallet' ? ['carte-fidelite-digitale/', 'La carte de fidélité'] : /^lune/.test(pr) ? ['creation-site-internet/', 'La création de site'] : [`./#p-${pr}`, 'Film et écrans'], ici = location.pathname.includes(lien[0]);
-    $('h2', boite).textContent = p.nom; boite.setAttribute('aria-label', 'Essayer ' + p.nom);
-    $('.dl-t p', boite).textContent = pr === 'wallet' ? 'Six commerces fictifs, six mécaniques. La carte se met à jour à chaque passage.' : /^lune/.test(pr) ? 'Site d’exemple, commerce fictif.' : 'Les vraies interfaces du projet, avec des données de démonstration.';
-    const ac = $('.acts', boite); ac.replaceChildren(); if (!ici) { const a = document.createElement('a'); a.className = 'btn'; a.href = RACINE + lien[0].replace('./', ''); a.textContent = lien[1]; ac.append(a); }
+    $('h2', boite).textContent = p.nom; boite.setAttribute('aria-label', trad('Essayer ') + p.nom);
+    $('.dl-t p', boite).textContent = trad(pr === 'wallet' ? 'Six commerces fictifs, six mécaniques. La carte se met à jour à chaque passage.' : /^lune/.test(pr) ? 'Site d’exemple, commerce fictif.' : 'Les vraies interfaces du projet, avec des données de démonstration.');
+    const ac = $('.acts', boite); ac.replaceChildren(); if (!ici) { const a = document.createElement('a'); a.className = 'btn'; a.href = FR || lien[0][0] === '.' ? RACINE + lien[0].replace('./', '') : '#formules'; a.textContent = trad(lien[1]); if (a.hash === '#formules') a.addEventListener('click', () => { boite._r = null; boite.close(); }); ac.append(a); }
     if (!boite.open) boite.showModal(); document.documentElement.style.overflow = 'hidden';
     finir = grand($('.dl-m', boite), cle, n, carte); $('.dl-x', boite).focus({ preventScroll: true });
   }

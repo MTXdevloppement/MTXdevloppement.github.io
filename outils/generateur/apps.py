@@ -234,7 +234,7 @@ def page_assistance():
     body = f"""  <div class="doc-in">
     <p class="eyebrow">Assistance</p>
     <h1 class="h-l">Assistance des apps.</h1>
-    <p class="lead">Une question, un problème, une idée pour l’une des apps publiées par le studio&#8239;? Écrivez directement au studio qui les développe&#8239;: réponse sous 24&nbsp;h ouvrées.</p>
+    <p class="lead">Une question, un problème, une idée pour l’une des apps du studio&#8239;? Écrivez directement au studio qui les développe&#8239;: réponse sous 24&nbsp;h ouvrées.</p>
 
     <div class="doc-body">
       <h2>Nous écrire</h2>

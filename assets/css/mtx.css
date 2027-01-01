@@ -56,7 +56,10 @@ fieldset{border:0;min-width:0}
 :root:not([data-theme]) .theme-tg{display:none}
 .vt-reveal::view-transition-old(root),.vt-reveal::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .burger{display:none}
-.ruban{padding:13px 22px;text-align:center;font-size:14px;line-height:1.42859;letter-spacing:-.016em}
+.lgs{display:flex;margin-right:6px}
+.lgs a{display:grid;place-items:center;min-width:28px;height:44px;opacity:.72}
+.lgs [aria-current]{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.ruban{padding:13px 22px;text-wrap:balance;text-align:center;font-size:14px;line-height:1.42859;letter-spacing:-.016em}
 
 /* ── Tuiles de l'accueil ── */
 .tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -64,6 +67,7 @@ fieldset{border:0;min-width:0}
 .tile{display:flex;flex-direction:column;align-items:center;min-width:0;padding:54px 22px 0;overflow:hidden;background:var(--alt);color:var(--ink);text-align:center}
 .tile h1,.tile h2{font-size:56px;line-height:1.07143;letter-spacing:-.005em}
 .tile .sub{display:block;margin-top:6px;font-size:28px;line-height:1.14286;letter-spacing:.007em;font-weight:400;text-wrap:balance}
+.tile .px{margin-top:8px;color:var(--mut)}
 .tile .acts{justify-content:center;margin-top:18px}
 .tile .vis{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;margin-top:34px;padding-bottom:44px}
 .t1{height:clamp(640px,calc(100svh - 92px),860px)}
@@ -120,6 +124,7 @@ fieldset{border:0;min-width:0}
 .svc-grid .tile .more{margin-top:4px}
 .card ul{margin-block:20px 26px;border-top:1px solid var(--line)}
 .card li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.43;letter-spacing:-.016em}
+.card .prix{margin-top:6px;font-size:14px}.prix b{display:block;font-size:32px;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
 .card .acts{margin-top:auto;padding-top:6px}
 .card .btn{min-height:40px;padding:9px 18px;font-size:15px}
 .cmp-note{margin-top:30px;color:var(--mut);max-width:72ch}
@@ -142,7 +147,9 @@ fieldset{border:0;min-width:0}
 .ct .in{max-width:680px;margin-inline:auto;padding-inline:22px}
 .ct .top{text-align:center;margin-bottom:44px}
 .ct .top h2{font-size:56px;line-height:1.0714;letter-spacing:-.005em}
-.ct .top p{margin-top:12px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--mut)}
+.ct .top p:not(.acts){margin-top:12px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--mut)}
+.ct .top .acts{justify-content:center;margin-top:22px}
+.ct .top .btn{gap:9px}
 form{display:grid;gap:26px}
 fieldset{display:flex;flex-wrap:wrap;gap:10px}
 legend,form p>label{display:block;padding:0;margin-bottom:10px;font-weight:600}
@@ -159,7 +166,16 @@ form :is(input,textarea):focus{outline:2px solid var(--blue);outline-offset:0;bo
 [aria-invalid]{border-color:#e30000!important}
 #status{font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--mut)}
 #status.err{color:#c9000d}[data-theme="dark"] #status.err{color:#ff6961}
+.aide{font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--mut)}
+.two .aide{grid-column:1/-1;margin-top:-10px}
 form .acts{display:grid;gap:16px;justify-items:center;text-align:center}
+#status:empty{margin-top:-16px}
+[aria-busy] .btn{opacity:.6;pointer-events:none}
+.recu{display:grid;justify-items:center;gap:10px;padding-block:26px;text-align:center}
+.recu:focus{outline:0}
+.recu svg{width:64px;height:64px;fill:none;stroke:#1f9d4d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.recu h3{font-size:32px;line-height:1.125}
+.recu p{color:var(--mut)}
 .mail{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);text-align:center;color:var(--mut)}
 .cp{min-height:32px;margin-left:6px;color:var(--link)}
 
@@ -336,8 +352,15 @@ details p{padding:0 44px 24px 4px;color:var(--mut)}
    Un seul ton suffit aussi, par exemple --hero:#e8f1ff. */
 .heros{--hero:linear-gradient(125deg,#dbeaff 0%,#ece5ff 52%,#ffe9e0 100%);--ctl:#ffffffa6;background:var(--hero);justify-content:center;padding-bottom:54px;--res:linear-gradient(90deg,#0066cc 0%,#7442f0 42%,#db2777 76%,#c94a0e 100%)}
 [data-theme="dark"] .heros{--hero:linear-gradient(125deg,#0a1a44 0%,#1e1247 52%,#3a1433 100%);--ctl:#ffffff1f;--card:#ffffff24;--res:linear-gradient(90deg,#2997ff 0%,#a78bfa 45%,#ff8fb1 80%,#ffb86b 100%)}
-.eq-h{width:100%;max-width:1160px}
-.heros .sub{margin-top:clamp(28px,4.4vh,48px)}
+/* Une seule colonne, large comme l'équation : titre, phrase, boutons et avis partagent le même bord gauche */
+.eq-h{display:grid;justify-content:center;width:100%;max-width:1160px;text-align:left}
+.eq-h>:not(.eq){width:0;min-width:100%}
+.heros .sub{margin-top:clamp(24px,3.6vh,40px)}
+.heros .acts{justify-content:flex-start}
+.avis-l{margin-top:14px}
+.avis{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px;color:var(--ink)}
+.avis .g{width:22px;height:22px}
+.ets{width:105px;height:20px;background:linear-gradient(90deg,#f5a800 calc(var(--n)*20%),#8888 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 20'%3E%3Cpath d='M10.5 1l2.8 6 6.6.8-4.9 4.5 1.3 6.5-5.8-3.2-5.8 3.2L6 12.3 1.1 7.8 7.7 7z'/%3E%3C/svg%3E") 0/21px 20px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 20'%3E%3Cpath d='M10.5 1l2.8 6 6.6.8-4.9 4.5 1.3 6.5-5.8-3.2-5.8 3.2L6 12.3 1.1 7.8 7.7 7z'/%3E%3C/svg%3E") 0/21px 20px repeat-x}
 .eq{position:relative;isolation:isolate;display:inline-grid;vertical-align:top;text-align:left;font-size:var(--eq-fs,clamp(40px,min(9.4vw,15vh),136px));font-weight:700;line-height:1.02;letter-spacing:-.045em}
 .eq p{text-wrap:nowrap}
 .eq-row{grid-column:1;white-space:nowrap;animation:eqIn 1.1s var(--out) backwards}
@@ -415,7 +438,7 @@ details p{padding:0 44px 24px 4px;color:var(--mut)}
   .js .rv.vu{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}}
-:root:not(.js) :is(.rail-n,.bench .seg,#seg,#filtre,#metiers,#tampon,#filmBtn,.burger,[data-open],[data-essai],#copy){display:none}
+:root:not(.js) :is(.rail-n,.bench .seg,#seg,#filtre,#metiers,#tampon,#filmBtn,.burger,[data-open],[data-essai],#copy,#form){display:none}
 
 /* ── Tablette ── */
 @media (max-width:1068px){
@@ -458,7 +481,7 @@ details p{padding:0 44px 24px 4px;color:var(--mut)}
   .svc>.top{overflow-x:clip}.svc>.top .vis{height:auto;padding-inline:14px}
   .heros{min-height:calc(100svh - 150px)}
   .sec{padding-block:72px}
-  .hd p,.sec-head .lead,.top .lead,.fin p:not(.acts),.ct .top p,.doc-in>.lead,.film h2+p{font-size:19px;letter-spacing:.012em}
+  .hd p,.sec-head .lead,.top .lead,.fin p:not(.acts),.ct .top p:not(.acts),.doc-in>.lead,.film h2+p{font-size:19px;letter-spacing:.012em}
   .rail{gap:14px}
   .work{width:min(330px,82vw);height:auto}
   .work-t{flex-direction:column;padding:28px 24px 0;gap:16px}

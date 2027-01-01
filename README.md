@@ -1,22 +1,26 @@
 # MTX Développement
 
 Site de MTX Développement (nom commercial MTX Studio) : sites web, cartes de fidélité, applications iPhone, iPad, Mac
-et web, et outils IA sur mesure, pour les professionnels comme pour les particuliers. Aucun prix affiché : chaque
-projet a son devis gratuit.
+et web, et outils IA sur mesure, pour les professionnels comme pour les particuliers. Prix de départ affichés,
+devis gratuit à prix fixe.
 
 En ligne : https://mtx-developpement.fr/
 
 Contact : mtxdeveloppement@gmail.com
 
-## Structure (version 5.1, décembre 2026)
+## Structure (janvier 2027)
 
 Tout le site partage le même design, en thème sombre (fond noir) ou clair (fond blanc) : polices du système, même
 en-tête et même pied de page.
 
 - `index.html` : l’accueil, une page unique écrite à la main (services, fidélité, réalisations, formules, méthode,
-  studio, contact). Styles dans `assets/css/site.css`, interactions dans `assets/js/site.js`, thème dans
-  `assets/js/theme.js` (aucune dépendance).
+  studio, contact). Styles dans `assets/css/mtx.css`, interactions dans `assets/js/mtx.js`, thème dans
+  `assets/js/theme.js`, démonstrations à manipuler dans `assets/js/demos.js` (aucune dépendance). Quelques blocs sont
+  partagés avec les autres pages et réécrits par le générateur entre deux repères : `<!-- contact -->` (section
+  contact), `<!-- langues -->`, `<!-- hreflang -->`. Les modifier dans `outils/generateur/gabarit.py`, pas ici.
   Chaque réalisation a un lien direct qui ouvre sa fiche (son film, puis ses captures d’écran à un clic) : `/#p-<app>` (par exemple `/#p-gorun`).
+- `it/`, `en/` : accueil et page de confidentialité en italien et en anglais, fabriqués à partir des pages françaises
+  (voir « Langues »). Ne pas les modifier à la main.
 - `mentions-legales.html`, `confidentialite.html`, `404.html` : pages de texte, construites à partir de
   `outils/generateur/pages/<nom>.html`.
 - `assistance/` et `realisations/<app>/confidentialite/` : page d’assistance des apps et politique de confidentialité
@@ -24,9 +28,9 @@ en-tête et même pied de page.
   App Store Connect : ne pas les changer.
 - Pages de service (v5.6) : `/creation-site-internet/`, `/application-ios/`, `/application-macos/`,
   `/application-web/`, `/solutions-ia/`, `/carte-fidelite-digitale/`, une par intention de recherche. Construites par
-  `outils/generateur/services.py` (en-tête, méthode, autres expertises, appel final, JSON-LD WebPage, Service,
+  `outils/generateur/services.py` (en-tête, méthode, autres expertises, formulaire de contact, JSON-LD WebPage, Service,
   BreadcrumbList et FAQPage tirée des questions affichées) ; le corps propre à chaque page est dans
-  `outils/generateur/pages/services/<slug>.html` (jetons `{{ROOT}}`, `{{DEVIS}}`, `{{IC:nom}}`, `{{TRAVAUX:cle,cle}}`).
+  `outils/generateur/pages/services/<slug>.html` (jetons `{{ROOT}}`, `{{PRIX:cle}}`, `{{IC:nom}}`, `{{TRAVAUX:cle,cle}}`).
   Rien d’inventé : réalisations, garanties et délais sont ceux de l’accueil.
 - Anciennes adresses : `/sites-internet/` (et ses pages tarifs et refonte), `/fidelite/`, `/applications/` et
   `/intelligence-artificielle/` renvoient vers la page de service qui les remplace ; les anciennes pages de contact,
@@ -37,7 +41,7 @@ en-tête et même pied de page.
 
 ## Modifier le site
 
-- L’accueil : éditer `index.html`, `assets/css/site.css` ou `assets/js/site.js` directement, puis reconstruire : le
+- L’accueil : éditer `index.html`, `assets/css/mtx.css` ou `assets/js/mtx.js` directement, puis reconstruire : le
   générateur met à jour le `?v=` de chaque feuille de style et script dans toutes les pages (8 premiers caractères du
   SHA-1 du fichier). Un fichier modifié change ainsi d’adresse : dès que la page est rechargée, le navigateur (Safari sur iPhone
   compris) prend le nouveau au lieu de l’ancien gardé en cache. La page elle-même reste en cache 10 minutes au plus
@@ -55,25 +59,54 @@ python3 outils/verifier.py .
 Aperçu local : `npm run dev`, puis http://127.0.0.1:8765/ (si le port 8765 est déjà pris :
 `python3 -m http.server 8790 --bind 127.0.0.1`, puis http://127.0.0.1:8790/).
 
-Fichiers du générateur : `gabarit.py` (en-tête, menu, pied de page, sécurité), `construire.py` (ce qui est
-construit), `apps.py` (données des apps), `plan.py` (`sitemap.xml`), `pages/` (corps des pages de texte).
+Fichiers du générateur : `gabarit.py` (en-tête, menu, pied de page, sécurité, prix, section contact), `construire.py`
+(ce qui est construit), `services.py` (pages de service), `apps.py` (données des apps), `langues.py` et `langues.json`
+(italien et anglais), `plan.py` (`sitemap.xml`), `pages/` (corps des pages de texte).
+
+## Prix
+
+Une seule source : `PRIX`, en haut de `outils/generateur/gabarit.py`. Changer un montant puis reconstruire le met à jour
+partout : accueil (éléments `data-prix`), pages de service, données structurées, versions italienne et anglaise.
+À reprendre à la main : `llms.txt`. L’année du pied de page est celle de la construction.
+
+## Formulaire et note Google
+
+Le site est statique : deux petites fonctions hébergées chez Supabase (projet `mtx-site`, Paris) font ce qu’il ne peut pas
+faire seul. Leur source est dans `outils/supabase/`.
+
+- `contact` : vérifie la demande, l’enregistre dans la table `demandes`, puis l’envoie par e-mail avec Brevo. Si l’e-mail
+  échoue, la demande reste enregistrée et repart avec la suivante. Protection : champ piège pour les robots, cinq
+  demandes par heure et par adresse IP (gardée sous forme d’empreinte, effacée après un jour). Les demandes sont effacées
+  après trois ans (tâche `menage`, chaque nuit).
+- `avis` : demande à Google la note et le nombre d’avis de la fiche, trente fois par jour au plus. Sans réponse, la page
+  garde la note écrite dans `index.html` (5,0) : la corriger si la vraie note baisse.
+
+Secrets, à saisir dans Supabase (Edge Functions, Secrets), jamais dans ce dépôt : `BREVO_API_KEY` et `GOOGLE_PLACES_KEY` ;
+facultatifs : `EXPEDITEUR`, `DESTINATAIRE`, `GOOGLE_PLACE_ID`. L’expéditeur doit être validé dans Brevo.
+
+## Langues
+
+`langues.json` contient une ligne par texte : français, italien, anglais (`{€}` marque un prix). Après un changement de
+texte dans `index.html` ou `pages/confidentialite.html`, reconstruire : si une traduction manque, la construction s’arrête
+et affiche la ligne à compléter. Les textes écrits par les scripts (messages du formulaire, démonstrations) sont dans la
+table `T` de `mtx.js`, la table `trad` de `demos.js` et le début de `theme.js`. Pages de service, mentions légales, interfaces
+des apps et films restent en français.
 
 ## Thème clair et thème sombre
 
 Chaque page existe en thème sombre (celui de la version 5, inchangé) et en thème clair. La bascule soleil / lune de
 l’en-tête passe de l’un à l’autre sans recharger la page.
 
-- **Quel thème** : à la première visite, celui de l’appareil (`prefers-color-scheme`), et la page suit s’il change.
-  Dès que le visiteur touche la bascule, son choix est gardé dans ce navigateur (`localStorage`, clé `mtx-theme`), sur
+- **Quel thème** : clair à la première visite. Dès que le visiteur touche la bascule, son choix est gardé dans ce navigateur (`localStorage`, clé `mtx-theme`), sur
   toutes les pages et aux visites suivantes ; les autres onglets ouverts suivent.
 - `assets/js/theme.js` pose `data-theme="dark"` ou `"light"` sur `<html>`. Il est chargé dans le `<head>`, avant
-  `site.css` et sans `defer`, pour que le bon thème soit en place dès le premier affichage (aucun flash) ; c’est un
+  `mtx.css` et sans `defer`, pour que le bon thème soit en place dès le premier affichage (aucun flash) ; c’est un
   fichier à part parce que la CSP interdit les scripts écrits dans la page. Il met aussi à jour
   `meta[name=theme-color]` et le libellé de la bascule, et anime le changement : un cercle qui s’étend depuis le
   bouton (View Transitions), un simple fondu dans les navigateurs qui ne les connaissent pas, rien avec
   `prefers-reduced-motion`.
 - Sans JavaScript : thème sombre, bascule masquée.
-- **Couleurs** : elles passent par les jetons du `:root` de `site.css` (`--bg`, `--tile`, `--fg`, `--gray`, `--link`,
+- **Couleurs** : elles passent par les jetons du `:root` de `mtx.css` (`--bg`, `--tile`, `--fg`, `--gray`, `--link`,
   `--line`, `--grad`…), dont les valeurs sont celles du thème sombre. La section « THÈME CLAIR », en fin de fichier,
   les redéfinit (`:root[data-theme="light"]`) et ajuste les maquettes qui en ont besoin. Pour un voile qui s’inverse
   avec le thème : `rgba(var(--on),.08)` (blanc en sombre, noir en clair). Une nouvelle règle utilise ces jetons
@@ -114,7 +147,7 @@ l’en-tête passe de l’un à l’autre sans recharger la page.
   visiteur est respectée. En mouvement réduit, en économie de données ou si le navigateur refuse la lecture
   automatique (iPhone en mode économie d’énergie), l’affiche porte un bouton « Lire le film », qui le lance avec le
   son. Le fichier n’est téléchargé qu’à la première lecture (`preload="none"`). Script : « FILM DE LA FIDÉLITÉ » dans
-  `site.js`. Les liens « Essayer la carte » mènent à la démonstration, placée sous le film (`/#essayer`).
+  `mtx.js`. Les liens « Essayer la carte » mènent à la démonstration, placée sous le film (`/#essayer`).
   Pour le remplacer : `ffmpeg -i source.mp4 -c:v libx264 -preset slower -crf 27 -profile:v high -level:v 3.1 -refs 4
   -pix_fmt yuv420p -maxrate 1800k -bufsize 3600k -g 100 -c:a aac -b:a 96k -movflags +faststart -map_metadata -1
   assets/video/fidelite.mp4` (débit plus haut que pour les films des réalisations : ce sont de vraies prises de vue),
@@ -123,7 +156,8 @@ l’en-tête passe de l’un à l’autre sans recharger la page.
 - `assets/img/apps/` : icônes des apps.
 - `assets/img/photos/` : photos des exemples fictifs (Maison Arlette, Café Lumen, Les Aubiers), toutes libres de
   droits (CC0) ; auteurs et liens dans les mentions légales.
-- Tout est hébergé ici : aucune requête vers un service tiers (CSP `default-src 'self'`). Toute nouvelle image doit
+- Images, films et scripts sont hébergés ici. La CSP n’autorise qu’une adresse extérieure, celle des deux fonctions
+  Supabase (`connect-src`). Toute nouvelle image doit
   être libre de droits ou produite pour le site.
 
 Les versions précédentes (pages d’offres, anciennes pages des réalisations et leurs outils de fabrication des films)

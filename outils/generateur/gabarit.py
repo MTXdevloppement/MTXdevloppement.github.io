@@ -132,6 +132,7 @@ ACTIF = ' aria-current="page"'
 TRADUITES = {'index.html': {'it': 'it/index.html', 'en': 'en/index.html'},
              'confidentialite.html': {'it': 'it/privacy.html', 'en': 'en/privacy.html'}}
 NOMS_LANGUES = {'fr': 'Français', 'it': 'Italiano', 'en': 'English'}
+TITRE_LANGUES = {'fr': 'Langue : ', 'it': 'Lingua: ', 'en': 'Language: '}
 
 
 def versions(out):
@@ -140,12 +141,15 @@ def versions(out):
 
 
 def langues(r, source='', langue='fr'):
-    """Choix de la langue. Sur une page sans traduction, IT et EN mènent à l’accueil traduit."""
+    """Menu déroulant des langues. Sur une page sans traduction, IT et EN mènent à l’accueil traduit."""
     v = versions(source) or {'fr': source, **TRADUITES['index.html']}
     lien = lambda f: (r + re.sub(r'(^|/)index\.html$', r'\1', f)) or './'
-    return '<span class="lgs">' + ''.join(
-        f'<a href="{lien(f)}" lang="{l}" hreflang="{l}" aria-label="{NOMS_LANGUES[l]}"{" aria-current=" + chr(34) + "true" + chr(34) if l == langue else ""}>{l.upper()}</a>'
-        for l, f in v.items()) + '</span>'
+    def ligne(l, f):
+        ici = (' aria-current="true"', '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>') if l == langue else ('', '')
+        return f'<li><a href="{lien(f)}" lang="{l}" hreflang="{l}"{ici[0]}>{NOMS_LANGUES[l]}{ici[1]}</a></li>'
+    return (f'<details class="lgs"><summary><span class="vh">{TITRE_LANGUES[langue]}</span>{NOMS_LANGUES[langue]}'
+            '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><ul>'
+            + ''.join(ligne(l, f) for l, f in v.items()) + '</ul></details>')
 
 
 def alternances(source):

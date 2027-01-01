@@ -1,8 +1,38 @@
-/* MTX Studio · v5.1 — thème clair ou sombre, sur toutes les pages. Aucune dépendance.
+/* MTX Studio — langue du visiteur, puis thème clair ou sombre, sur toutes les pages. Aucune dépendance.
    Chargé de façon bloquante dans <head>, avant la feuille de style (la CSP interdit les scripts en ligne) : le thème
    est posé sur <html data-theme> avant le premier affichage, sans flash.
    Clair par défaut, comme les pages produit dont le site s'inspire ; le choix du visiteur (localStorage « mtx-theme »)
    est retenu. Les boutons [data-theme-toggle] basculent sans recharger la page. */
+
+/* ── Langue : l'adresse principale s'ouvre dans la langue choisie au menu (localStorage « mtx-langue »), sinon dans celle du
+   navigateur ; anglais si ce n'est ni le français ni l'italien. Les liens directs vers /it/, /en/ ou une autre page sont
+   respectés. Les robots restent sur la page française : Googlebot se présente en anglais, et la retirerait de Google. ── */
+(() => {
+  'use strict';
+  const CLE = 'mtx-langue', CONNUES = ['fr', 'it', 'en'], root = document.documentElement;
+  const robot = /bot|crawl|spider|slurp|google-|inspectiontool|lighthouse|preview/i.test(navigator.userAgent);
+  if (root.lang === 'fr' && /^\/(index\.html)?$/.test(location.pathname) && !robot) {
+    let choix = null;
+    try { choix = localStorage.getItem(CLE); } catch {}
+    const l = CONNUES.includes(choix) ? choix : (navigator.languages || [navigator.language]).map(x => x.toLowerCase().split('-')[0]).find(x => CONNUES.includes(x)) || 'en';
+    if (l !== 'fr') {
+      root.style.visibility = 'hidden'; setTimeout(() => root.style.removeProperty('visibility'), 2500);   // rien ne clignote ; la page revient si le départ échoue
+      location.replace(`/${l}/${location.search}${location.hash}`);
+    }
+  }
+
+  // Menu des langues : un <details>, donc utilisable sans script. Ici : choix retenu, fermeture au clic dehors et avec Échap.
+  document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.querySelector('.lgs');
+    if (!menu) return;
+    menu.addEventListener('click', e => { const a = e.target.closest('a'); if (a) try { localStorage.setItem(CLE, a.lang); } catch {} });
+    document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener('focusout', e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
+    addEventListener('pageshow', e => { if (e.persisted) menu.open = false; });
+  });
+})();
+
 (() => {
   'use strict';
   const KEY = 'mtx-theme', root = document.documentElement;

@@ -88,6 +88,12 @@ facultatifs : `EXPEDITEUR`, `DESTINATAIRE`, `GOOGLE_PLACE_ID`. L’expéditeur d
 
 ## Langues
 
+L’adresse principale s’ouvre dans la langue du navigateur (début de `assets/js/theme.js`) : français, italien, et anglais
+pour toutes les autres. Le choix fait dans le menu déroulant de l’en-tête est retenu (`localStorage`, clé `mtx-langue`) et
+passe avant. Seule l’adresse `/` redirige : un lien direct vers `/it/`, `/en/` ou une autre page est respecté. Les robots ne
+sont jamais redirigés, sinon Google, qui se présente en anglais, ne verrait plus la page française. Pour tester avec
+Playwright, donner une langue au navigateur (`locale: 'fr-FR'`), anglais par défaut.
+
 `langues.json` contient une ligne par texte : français, italien, anglais (`{€}` marque un prix). Après un changement de
 texte dans `index.html` ou `pages/confidentialite.html`, reconstruire : si une traduction manque, la construction s’arrête
 et affiche la ligne à compléter. Les textes écrits par les scripts (messages du formulaire, démonstrations) sont dans la

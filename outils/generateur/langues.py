@@ -106,7 +106,7 @@ class Traducteur:
         titre = self.texte(re.search(r'<title>(.*?)</title>', h)[1])
         h = re.sub(r'<!--.*?-->', '', h, flags=re.S)
         h = preparer(h) if source == 'index.html' else h
-        h = re.sub(r'<span class="lgs">.*?</span>', '<LANGUES>', h, flags=re.S)
+        h = re.sub(r'<details class="lgs">.*?</details>', '<LANGUES>', h, flags=re.S)
         h = re.sub(r'<link rel="alternate"[^>]*>\n', '', h)
         h = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', h, flags=re.S)
         sortie_, morceaux = [], re.split(r'(<[^>]+>)', h)

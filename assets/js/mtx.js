@@ -365,6 +365,38 @@
     });
   }
 
+  /* ── Méthode : les cartes s'inclinent vers la souris, d'autant plus qu'elle est proche (ordinateur seulement) ── */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) $$('#methode .steps').forEach(liste => {
+    const PORTEE = 140, ANGLE = 7, zone = liste.closest('section'), cartes = $$('.step', liste).map(el => ({ el, x: 0, y: 0, f: 0 }));
+    let sx = 0, sy = 0, dedans = false, trame = 0, avant = 0;
+    const image = t => {
+      const k = 1 - Math.exp(-clamp(t - avant, 0, 50) / 110), r = liste.getBoundingClientRect(); avant = t;   // même douceur à 60 ou 120 images par seconde
+      // Position lue hors inclinaison (offsetLeft, offsetTop) : sinon la carte se mesurerait penchée et tremblerait
+      const vises = cartes.map(({ el }) => {
+        const l = el.offsetWidth / 2, h = el.offsetHeight / 2, dx = sx - r.left - el.offsetLeft - l, dy = sy - r.top - el.offsetTop - h;
+        const loin = Math.hypot(Math.max(0, Math.abs(dx) - l), Math.max(0, Math.abs(dy) - h));
+        const f = dedans && !el.classList.contains('m') ? clamp(1 - loin / PORTEE) ** 2 : 0;   // au carré : les voisines bougent à peine
+        return { f, x: clamp(dx / l, -1) * f, y: clamp(dy / h, -1) * f, hx: dx + l, hy: dy + h };
+      });
+      let bouge = false;
+      cartes.forEach((c, i) => {
+        const v = vises[i], s = c.el.style, ecart = Math.max(Math.abs(v.x - c.x), Math.abs(v.y - c.y), Math.abs(v.f - c.f)), fini = ecart < .002;
+        if (!fini) bouge = true;
+        ['x', 'y', 'f'].forEach(a => { c[a] = fini ? v[a] : c[a] + (v[a] - c[a]) * k; });
+        c.el.classList.toggle('penche', c.f > 0);
+        s.setProperty('--rx', (-c.y * ANGLE).toFixed(2) + 'deg'); s.setProperty('--ry', (c.x * ANGLE).toFixed(2) + 'deg'); s.setProperty('--f', c.f.toFixed(3));
+        if (dedans) { s.setProperty('--hx', v.hx.toFixed() + 'px'); s.setProperty('--hy', v.hy.toFixed() + 'px'); }
+      });
+      trame = bouge ? requestAnimationFrame(image) : 0;
+    };
+    const suivre = (e, ici) => {
+      if (e.pointerType === 'touch') return;
+      sx = e.clientX; sy = e.clientY; dedans = ici;
+      if (!trame) { avant = performance.now(); trame = requestAnimationFrame(image); }
+    };
+    zone.addEventListener('pointermove', e => suivre(e, true)); zone.addEventListener('pointerleave', e => suivre(e, false));
+  });
+
   /* ── Les visuels montent à leur place quand ils arrivent à l'écran ── */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach(e => io.observe(e));

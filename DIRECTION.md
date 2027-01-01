@@ -70,7 +70,8 @@ pages produit d’Apple : un titre fort, une phrase, un objet à toucher.
   bleu, violet, rose, orange réservé aux mots clés et au logo (le X du studio, sur carré noir).
 - **Typographie** : les polices du système (SF Pro sur les appareils Apple), titres très serrés (`letter-spacing`
   négatif), corps en 17 px. Aucune police téléchargée.
-- **Mouvement** : apparitions au défilement, maquettes qui réagissent au toucher, films des réalisations lancés sans
+- **Mouvement** : apparitions au défilement, maquettes qui réagissent au toucher, cartes de la méthode qui s’inclinent
+  vers la souris (ordinateur seulement), films des réalisations lancés sans
   le son à l’ouverture de leur fiche (« Avec le son » pour la musique) ; `prefers-reduced-motion` coupe le non-essentiel.
 - **Pages de texte** (mentions légales, confidentialité, 404, assistance et confidentialité des apps) : même en-tête,
   même menu et même pied de page que l’accueil, texte sur une colonne de 760 px, informations en tuiles sombres.

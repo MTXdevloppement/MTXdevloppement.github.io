@@ -128,7 +128,11 @@ fieldset{border:0;min-width:0}
 .card .acts{margin-top:auto;padding-top:6px}
 .card .btn{min-height:40px;padding:9px 18px;font-size:15px}
 .cmp-note{margin-top:30px;color:var(--mut);max-width:72ch}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+/* Carte inclinée vers la souris (mtx.js) : --rx et --ry l'angle, --f la force de 0 à 1, --hx et --hy la place du reflet */
+.step{--reflet:rgba(255,255,255,.85);--bord:0,0,0}.sec.alt .step{--reflet:rgba(0,113,227,.07)}[data-theme="dark"] .step{--reflet:rgba(255,255,255,.1);--bord:255,255,255}
+.step.penche{position:relative;isolation:isolate;will-change:transform;transform:perspective(900px) translateZ(calc(var(--f)*14px)) rotateX(var(--rx)) rotateY(var(--ry));box-shadow:0 0 0 1px rgba(var(--bord),calc(.07*var(--f))),0 18px 44px -14px rgba(0,0,0,calc(.2*var(--f)))}
+.step.penche::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:var(--f);background:radial-gradient(240px circle at var(--hx) var(--hy),var(--reflet),transparent)}
 
 /* Sélecteur à deux ou trois positions */
 .seg{display:inline-flex;padding:4px;border-radius:99px;background:var(--ctl)}

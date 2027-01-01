@@ -1,7 +1,7 @@
 -- Chaque matin : rappelle la fonction « contact » s'il reste une demande non partie (7 derniers jours), ou si aucun e-mail
 -- n'est parti depuis 30 jours. Évite deux pannes silencieuses : une demande en attente du visiteur suivant, et une clé
 -- Brevo désactivée après 90 jours sans usage.
-create extension if not exists pg_net;
+create extension if not exists pg_net with schema extensions;
 
 create function public.relance() returns void
 language plpgsql security invoker set search_path = '' as $$

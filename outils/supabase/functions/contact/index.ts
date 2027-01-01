@@ -1,5 +1,7 @@
 // Reçoit une demande du formulaire, l'enregistre dans la table `demandes`, puis l'envoie par e-mail (Brevo).
 // L'enregistrement passe d'abord : si l'e-mail échoue, la demande n'est pas perdue et repart avec la suivante.
+// Chaque matin, la base rappelle cette fonction s'il reste une demande non partie, ou si rien n'est parti depuis 30 jours
+// (voir relance() dans migrations/) : elle envoie alors un e-mail de contrôle, qui garde aussi la clé Brevo active.
 // Secrets : BREVO_API_KEY (obligatoire pour l'e-mail), EXPEDITEUR et DESTINATAIRE (facultatifs).
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -24,25 +26,27 @@ async function empreinte(ip: string) {
   return [...new Uint8Array(await crypto.subtle.sign('HMAC', cle, enc.encode(ip)))].slice(0, 16).map((o) => o.toString(16).padStart(2, '0')).join('');
 }
 
-async function envoyer(d: Demande) {
+async function poster(subject: string, textContent: string, replyTo?: { email: string; name: string }) {
   const cle = Deno.env.get('BREVO_API_KEY');
   if (!cle) throw new Error('BREVO_API_KEY absente');
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST', headers: { 'api-key': cle, 'content-type': 'application/json', accept: 'application/json' }, signal: AbortSignal.timeout(8000),
+    body: JSON.stringify({
+      sender: { name: 'Site MTX Studio', email: Deno.env.get('EXPEDITEUR') ?? STUDIO },
+      to: [{ email: Deno.env.get('DESTINATAIRE') ?? STUDIO }], ...(replyTo ? { replyTo } : {}), subject, textContent,
+    }),
+  });
+  if (!r.ok) throw new Error(`Brevo ${r.status} ${(await r.text()).slice(0, 200)}`);
+}
+
+async function envoyer(d: Demande) {
   const besoins = d.besoins.map((b) => BESOINS[b as keyof typeof BESOINS] ?? b).join(', ') || 'Non précisé';
   const corps = [
     `Nom : ${d.nom}`, `E-mail : ${d.email ?? 'non donné'}`, `Téléphone : ${d.telephone ?? 'non donné'}`,
     `Profil : ${d.profil === 'pro' ? 'Professionnel' : 'Particulier'}`, `Besoin : ${besoins}`,
     `Langue : ${LANGUES[d.langue]}`, `Page : ${d.page ?? '/'}`, '', d.message || '(pas de message)',
   ].join('\n');
-  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST', headers: { 'api-key': cle, 'content-type': 'application/json', accept: 'application/json' }, signal: AbortSignal.timeout(8000),
-    body: JSON.stringify({
-      sender: { name: 'Site MTX Studio', email: Deno.env.get('EXPEDITEUR') ?? STUDIO },
-      to: [{ email: Deno.env.get('DESTINATAIRE') ?? STUDIO }],
-      ...(d.email ? { replyTo: { email: d.email, name: d.nom } } : {}),
-      subject: `Nouvelle demande : ${besoins} · ${d.nom}`, textContent: corps,
-    }),
-  });
-  if (!r.ok) throw new Error(`Brevo ${r.status} ${(await r.text()).slice(0, 200)}`);
+  await poster(`Nouvelle demande : ${besoins} · ${d.nom}`, corps, d.email ? { email: d.email, name: d.nom } : undefined);
 }
 
 // Cette demande, puis celles des 7 derniers jours qui n'étaient pas parties.
@@ -55,6 +59,18 @@ async function expedier() {
   }
 }
 
+// Appel du matin : les demandes en attente, puis un e-mail de contrôle si rien n'est parti depuis 30 jours.
+async function controler() {
+  await expedier();
+  const mois = new Date(Date.now() - 30 * 864e5).toISOString();
+  const { count } = await db.from('demandes').select('id', { count: 'exact', head: true }).eq('envoyee', true).gte('cree_le', mois);
+  if (count) return;
+  try {
+    await poster('Contrôle du mois : le formulaire fonctionne', 'Aucune demande n’est arrivée par le site depuis 30 jours.\nCe message confirme que le formulaire et l’envoi des e-mails fonctionnent. Rien à faire.');
+    await db.from('reglages').upsert({ cle: 'controle', valeur: 'ok', maj: new Date().toISOString() });
+  } catch (e) { console.error('contrôle', String(e)); }
+}
+
 Deno.serve(async (req) => {
   const origine = req.headers.get('origin') ?? '';
   const entetes = { 'access-control-allow-origin': ORIGINES.includes(origine) ? origine : ORIGINES[0], 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST', vary: 'origin', 'content-type': 'application/json' };
@@ -65,6 +81,13 @@ Deno.serve(async (req) => {
   let b: Record<string, unknown>;
   try { const brut = await req.text(); if (brut.length > 20000) return dire(413, { ok: false, erreur: 'taille' }); b = JSON.parse(brut); } catch { return dire(400, { ok: false, erreur: 'format' }); }
   if (!b || typeof b !== 'object') return dire(400, { ok: false, erreur: 'format' });
+
+  if (typeof b.jeton === 'string') {   // jeton à usage unique, écrit par relance() juste avant l'appel
+    const { data } = await db.from('reglages').delete().eq('cle', 'jeton').eq('valeur', b.jeton).select('cle');
+    if (!data?.length) return dire(403, { ok: false, erreur: 'jeton' });
+    EdgeRuntime.waitUntil(controler());
+    return dire(200, { ok: true });
+  }
 
   const nom = ligne(b.nom, 120), email = ligne(b.email, 200), telephone = ligne(b.telephone, 40);
   if (!nom) return dire(422, { ok: false, erreur: 'nom' });

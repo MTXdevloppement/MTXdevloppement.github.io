@@ -75,7 +75,9 @@ Le site est statique : deux petites fonctions hébergées chez Supabase (projet 
 faire seul. Leur source est dans `outils/supabase/`.
 
 - `contact` : vérifie la demande, l’enregistre dans la table `demandes`, puis l’envoie par e-mail avec Brevo. Si l’e-mail
-  échoue, la demande reste enregistrée et repart avec la suivante. Protection : champ piège pour les robots, cinq
+  échoue, la demande reste enregistrée et repart avec la suivante, ou le lendemain matin (tâche `relance`). Sans aucune
+  demande pendant 30 jours, le studio reçoit un e-mail de contrôle, qui garde aussi la clé Brevo active (Brevo désactive
+  une clé restée 90 jours sans usage). Protection : champ piège pour les robots, cinq
   demandes par heure et par adresse IP (gardée sous forme d’empreinte, effacée après un jour). Les demandes sont effacées
   après trois ans (tâche `menage`, chaque nuit).
 - `avis` : demande à Google la note et le nombre d’avis de la fiche, trente fois par jour au plus. Sans réponse, la page

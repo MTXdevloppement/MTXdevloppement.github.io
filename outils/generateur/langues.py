@@ -131,11 +131,11 @@ class Traducteur:
 
 def preparer(h):
     """Accueil : ce qui mène aux pages de service, en français seulement, mène aux prix et au formulaire."""
-    h, n = re.subn(r'<a class="btn" href="[\w-]+/">En savoir plus</a><a class="btn b2" href="#contact" data-need="([\w-]+)">Demander un devis</a>',
-                   r'<a class="btn" href="#contact" data-need="\1">Demander un devis</a><a class="btn b2" href="#formules">Voir les prix</a>', h)
-    h, m = re.subn(r'<a class="btn" href="carte-fidelite-digitale/">En savoir plus</a><a class="btn b2" href="carte-fidelite-digitale/#essayer">Essayer la carte</a>',
-                   '<a class="btn" href="#contact" data-need="c-fid">Demander un devis</a><button type="button" class="btn b2" data-essai="wallet">Essayer la carte</button>', h)
-    h, k = re.subn(r'<a class="lk" href="[\w-]+/">En savoir plus<span class="vh">[^<]*</span></a>', '', h)
+    h, n = re.subn(r'<a class="btn" href="[\w-]+/">[^<]+</a><a class="btn b2" href="#contact" data-need="([\w-]+)">Obtenir mon devis</a>',
+                   r'<a class="btn" href="#contact" data-need="\1">Obtenir mon devis</a><a class="btn b2" href="#formules">Voir les tarifs</a>', h)
+    h, m = re.subn(r'<a class="btn" href="carte-fidelite-digitale/">[^<]+</a><a class="btn b2" href="carte-fidelite-digitale/#essayer">Tester la carte</a>',
+                   '<a class="btn" href="#contact" data-need="c-fid">Obtenir mon devis</a><button type="button" class="btn b2" data-essai="wallet">Tester la carte</button>', h)
+    h, k = re.subn(r'<a class="lk" href="[\w-]+/">Voir le détail<span class="vh">[^<]*</span></a>', '', h)
     assert (n, m, k) == (5, 1, 4), f'langues.py : boutons de l’accueil changés ({n}, {m}, {k})'
     return h
 

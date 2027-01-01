@@ -1,4 +1,4 @@
-/* MTX Studio — langue du visiteur, puis thème clair ou sombre, sur toutes les pages. Aucune dépendance.
+/* MTX Développement — langue du visiteur, puis thème clair ou sombre, sur toutes les pages. Aucune dépendance.
    Chargé de façon bloquante dans <head>, avant la feuille de style (la CSP interdit les scripts en ligne) : le thème
    est posé sur <html data-theme> avant le premier affichage, sans flash.
    Clair par défaut, comme les pages produit dont le site s'inspire ; le choix du visiteur (localStorage « mtx-theme »)

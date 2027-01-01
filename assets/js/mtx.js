@@ -1,4 +1,4 @@
-/* MTX Studio · version 6 — un seul script pour tout le site. Aucune dépendance, aucune requête tierce.
+/* MTX Développement · version 6 — un seul script pour tout le site. Aucune dépendance, aucune requête tierce.
    Chaque bloc ne s'active que si la page contient l'élément concerné. */
 (() => {
   'use strict';
@@ -12,28 +12,28 @@
     fr: {
       ouvrir: 'Ouvrir le menu', fermer: 'Fermer le menu', pause: 'Mettre en pause les exemples', lire: 'Faire défiler les exemples',
       exemple: (i, n, m, r) => `Exemple ${i} sur ${n} : votre ${m}, ${r}`,
-      equation: [['boutique', 'ventes 24 h/24.', 'Site web'], ['café', 'clients fidèles.', 'Fidélité'], ['cabinet', 'agenda en ligne.', 'Application'], ['atelier', 'devis en un clic.', 'IA'], ['talent', 'vous, en ligne.', 'Site web']],
-      projet: 'Un projet comme celui-ci\u00a0?', film: 'Voir le film', ecrans: 'Voir les écrans', essayer: 'Essayer', son: 'Avec le son', filmDe: 'Film de présentation : ', ecransDe: 'Écrans : ',
-      nom: 'Indiquez votre nom.', joignable: 'Indiquez un e-mail ou un téléphone, pour que le studio puisse vous répondre.', email: 'Vérifiez votre adresse e-mail.', telephone: 'Vérifiez votre numéro de téléphone.',
-      envoi: 'Envoi en cours…', trop: 'Plusieurs demandes sont déjà parties d’ici. Votre texte est gardé : appelez, ou ', echec: 'L’envoi n’a pas abouti. Votre texte est gardé : réessayez, ou ', mail: 'envoyez-le par e-mail',
+      equation: [['boutique', 'ventes en ligne.', 'Site internet'], ['café', 'clients fidèles.', 'Fidélité'], ['cabinet', 'agenda en ligne.', 'Application'], ['atelier', 'devis préparés.', 'IA'], ['équipe', 'un outil commun.', 'Application web']],
+      projet: 'Parler d’un projet similaire', film: 'Voir le film', ecrans: 'Voir les écrans', essayer: 'Essayer', son: 'Avec le son', filmDe: 'Film de présentation : ', ecransDe: 'Écrans : ',
+      nom: 'Il manque votre nom.', joignable: 'Laissez un e-mail ou un numéro de téléphone, pour que nous puissions vous répondre.', email: 'Cette adresse e-mail semble incomplète. Pouvez-vous la vérifier\u00a0?', telephone: 'Ce numéro semble incomplet. Pouvez-vous le vérifier\u00a0?',
+      envoi: 'Envoi en cours…', trop: 'Nous avons déjà reçu plusieurs demandes depuis votre connexion. Votre texte est conservé : appelez-nous, ou ', echec: 'Votre demande n’est pas partie. Votre texte est conservé : réessayez, ou ', mail: 'envoyez-le par e-mail',
       objet: 'Demande de projet : ', copier: 'Copier', copie: 'Copié', choisi: 'Sélectionné', avis: n => `sur Google, ${n} avis`, decimale: ',',
     },
     it: {
       ouvrir: 'Apri il menu', fermer: 'Chiudi il menu', pause: 'Metti in pausa gli esempi', lire: 'Fai scorrere gli esempi',
       exemple: (i, n, m, r) => `Esempio ${i} di ${n}: il tuo ${m}, ${r}`,
-      equation: [['negozio', 'vendite 24 ore su 24.', 'Sito web'], ['bar', 'clienti fedeli.', 'Fedeltà'], ['studio', 'agenda online.', 'App'], ['atelier', 'preventivi in un clic.', 'IA'], ['talento', 'tu, online.', 'Sito web']],
-      projet: 'Un progetto come questo?', film: 'Guarda il video', ecrans: 'Vedi le schermate', essayer: 'Prova', son: 'Con l’audio', filmDe: 'Video di presentazione: ', ecransDe: 'Schermate: ',
-      nom: 'Scrivi il tuo nome.', joignable: 'Scrivi un’e-mail o un telefono, così lo studio può risponderti.', email: 'Controlla il tuo indirizzo e-mail.', telephone: 'Controlla il tuo numero di telefono.',
-      envoi: 'Invio in corso…', trop: 'Da qui sono già partite diverse richieste. Il tuo testo è ancora qui: chiama, oppure ', echec: 'L’invio non è riuscito. Il tuo testo è ancora qui: riprova, oppure ', mail: 'mandalo per e-mail',
+      equation: [['negozio', 'vendite online.', 'Sito web'], ['bar', 'clienti fedeli.', 'Fedeltà'], ['studio', 'agenda online.', 'App'], ['atelier', 'preventivi pronti.', 'IA'], ['team', 'un solo strumento.', 'App web']],
+      projet: 'Parla di un progetto simile', film: 'Guarda il video', ecrans: 'Vedi le schermate', essayer: 'Prova', son: 'Con l’audio', filmDe: 'Video di presentazione: ', ecransDe: 'Schermate: ',
+      nom: 'Manca il tuo nome.', joignable: 'Lascia un’e-mail o un numero di telefono, così possiamo risponderti.', email: 'Questo indirizzo e-mail sembra incompleto. Puoi controllarlo?', telephone: 'Questo numero sembra incompleto. Puoi controllarlo?',
+      envoi: 'Invio in corso…', trop: 'Abbiamo già ricevuto diverse richieste dalla tua connessione. Il tuo testo è ancora qui: chiamaci, oppure ', echec: 'La richiesta non è partita. Il tuo testo è ancora qui: riprova, oppure ', mail: 'mandalo per e-mail',
       objet: 'Richiesta di progetto: ', copier: 'Copia', copie: 'Copiato', choisi: 'Selezionato', avis: n => `su Google, ${n} recensioni`, decimale: ',',
     },
     en: {
       ouvrir: 'Open the menu', fermer: 'Close the menu', pause: 'Pause the examples', lire: 'Play the examples',
       exemple: (i, n, m, r) => `Example ${i} of ${n}: your ${m}, ${r}`,
-      equation: [['shop', 'sales 24/7.', 'Website'], ['café', 'loyal customers.', 'Loyalty'], ['practice', 'online booking.', 'App'], ['workshop', 'one-click quotes.', 'AI'], ['talent', 'you, online.', 'Website']],
-      projet: 'A project like this one?', film: 'Watch the film', ecrans: 'See the screens', essayer: 'Try it', son: 'With sound', filmDe: 'Presentation film: ', ecransDe: 'Screens: ',
-      nom: 'Enter your name.', joignable: 'Enter an email address or a phone number so the studio can reply.', email: 'Check your email address.', telephone: 'Check your phone number.',
-      envoi: 'Sending…', trop: 'Several requests have already been sent from here. Your text is still here: call, or ', echec: 'Your request could not be sent. Your text is still here: try again, or ', mail: 'send it by email',
+      equation: [['shop', 'online sales.', 'Website'], ['café', 'loyal customers.', 'Loyalty'], ['practice', 'online booking.', 'App'], ['workshop', 'drafted quotes.', 'AI'], ['team', 'one shared tool.', 'Web app']],
+      projet: 'Talk about a similar project', film: 'Watch the film', ecrans: 'See the screens', essayer: 'Try it', son: 'With sound', filmDe: 'Presentation film: ', ecransDe: 'Screens: ',
+      nom: 'Your name is missing.', joignable: 'Leave an email address or a phone number so we can reply.', email: 'This email address looks incomplete. Could you check it?', telephone: 'This number looks incomplete. Could you check it?',
+      envoi: 'Sending…', trop: 'We’ve already received several requests from your connection. Your text is still here: call us, or ', echec: 'Your request wasn’t sent. Your text is still here: try again, or ', mail: 'send it by email',
       objet: 'Project enquiry: ', copier: 'Copy', copie: 'Copied', choisi: 'Selected', avis: n => `on Google, ${n} reviews`, decimale: '.',
     },
   }[root.lang];

@@ -1,4 +1,4 @@
-# Pages de service (version 5.6, décembre 2026) : une page par expertise, chacune pensée pour une intention de
+# Pages de service (version 5.6, décembre 2026 ; textes réécrits en version 6, janvier 2027) : une page par expertise, chacune pensée pour une intention de
 # recherche (création de site, app iPhone, app Mac, app web, IA, carte de fidélité). Construites par construire.py.
 #
 # - Le corps propre à chaque page est dans pages/services/<slug>.html (sections au milieu de la page).
@@ -8,7 +8,11 @@
 # - Jetons utilisables dans un corps : {{ROOT}}, {{HOME}}, {{PRIX:cle}} (prix de départ, PRIX dans gabarit.py),
 #   {{TRAVAUX:cle,cle}} (cartes de réalisations, données dans TRAVAUX ci-dessous).
 #
-# Règle : rien d'inventé. Les faits cités (garanties, délais de réponse, réalisations) sont ceux de l'accueil.
+# - Chaque page a son propre texte d'accroche, son bouton principal (cta), sa méthode et son appel final : ne pas
+#   recopier un argument d'une page à l'autre.
+#
+# Règle : rien d'inventé. Les faits cités (garanties, prix, réalisations) sont ceux de l'accueil ; pas de délai de
+# réponse annoncé, pas de classement Google promis, pas de client ni de chiffre d'usage.
 import html as H, json, os, re
 from gabarit import EMAIL, FLECHES, NOTE_MARQUES, O, TEL, contact, offre, prix, scene, typo, visuel
 
@@ -19,123 +23,164 @@ ZONES = [{"@type": "City", "name": "Menton"}, {"@type": "City", "name": "Monaco"
          {"@type": "City", "name": "Nice"}, {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"},
          {"@type": "Country", "name": "France"}]
 
-# Réalisations réelles (mêmes textes et mêmes captures que les cartes de l'accueil, #p-<cle>).
+# Réalisations réelles : version courte des cartes de l'accueil (#p-<cle>), avec les mêmes captures.
 # shots : (fichier dans assets/img/ecrans, largeur, hauteur, légende)
 TRAVAUX = {
     'kompagnion': ('Kompagnion', 'App iPhone · Gestion d’entreprise',
-                   'Clients, projets, demandes, devis et factures en PDF pour les indépendants et les petites entreprises, sans compte ni serveur.',
+                   'Clients, demandes, devis et factures réunis sur l’iPhone d’un indépendant, pour arrêter de jongler entre un carnet et trois applications.',
                    [('kompagnion-1.webp', 640, 1392, 'Accueil, avec ses widgets'), ('kompagnion-3.webp', 640, 1392, 'Documents : devis, factures, notes')]),
     'gorun': ('GoRun', 'Course à pied · iPhone et Apple Watch',
-              'Courir contre son meilleur temps sur son parcours habituel : avance en vert, retard en rouge, une voix à chaque kilomètre. Relié à Apple Santé.',
+              'Votre parcours habituel, face à votre meilleur temps : vert si vous êtes en avance, rouge si vous prenez du retard, et une voix à chaque kilomètre.',
               [('gorun-1.webp', 640, 1392, 'Course en direct'), ('gorun-3.webp', 640, 1392, 'Détail d’une course')]),
     'epure': ('Épure', 'Tri de photos et de mails · iPhone',
-              'Un geste pour garder, supprimer ou classer, photo par photo, puis mail par mail. Doublons et photos floues repérés sur l’iPhone.',
+              'Des milliers de photos à trier ? Un geste pour garder, supprimer ou classer. Les e-mails se trient de la même façon, par expéditeur.',
               [('epure-1.webp', 640, 1392, 'Le tri, photo par photo'), ('epure-4.webp', 640, 1392, 'Les photos similaires')]),
     'tiroir': ('Tiroir', 'Papiers du foyer · iPhone',
-               'Lit les papiers scannés, propose leur type, leurs dates et leur montant, puis prévient avant l’échéance. Sans compte ni serveur.',
+               'Scannez une facture ou un contrat : l’application propose son type, ses dates et son montant, puis vous prévient avant l’échéance.',
                [('tiroir-1.webp', 640, 1392, 'L’accueil'), ('tiroir-2.webp', 640, 1392, 'Les échéances')]),
     'memora': ('Memora', 'Carnet de lieux · iPhone',
-               'Une carte de vos lieux préférés, avec photos, notes et étoiles, et une alerte quand vous repassez tout près.',
+               'Gardez le restaurant ou le point de vue que vous voulez retrouver, avec photos et notes, et recevez une alerte en repassant à côté.',
                [('memora-1.webp', 640, 1392, 'La carte'), ('memora-2.webp', 640, 1392, 'La fiche d’un lieu')]),
     'loyalty': ('MTX Loyalty', 'Fidélité au comptoir · iPhone',
-                'L’app du commerçant : retrouver un client par son prénom, ajouter un tampon, fixer la récompense et suivre la semaine.',
+                'L’outil du commerçant derrière son comptoir : retrouver un client par son prénom, ajouter un tampon, suivre la semaine.',
                 [('loyalty-1.webp', 640, 1392, 'L’accueil du commerce'), ('loyalty-2.webp', 640, 1392, 'Un tampon à ajouter')]),
     'steno': ('Sténo', 'Mémos vocaux en notes · iPhone et iPad',
-              'Transcrit les mémos vocaux et en tire les tâches, les personnes, les décisions et les dates. Rien ne quitte l’iPhone.',
+              'Vous parlez, l’application écrit, puis relève les tâches, les dates et les décisions. L’enregistrement ne quitte pas votre appareil.',
               [('steno-2.webp', 640, 1392, 'La transcription en direct'), ('steno-3.webp', 640, 1392, 'Un mémo rangé, avec ses tâches et ses dates')]),
     'tirelire': ('Tirelire', 'Épargne par objectifs · iPhone',
-                 'Un objectif par projet : date d’arrivée, effort par mois, budget réparti par priorité, quatre widgets. Tout reste sur l’iPhone.',
+                 'Un voyage ou des travaux à financer : l’application calcule quand vous y arriverez et combien mettre de côté chaque mois.',
                  [('tirelire-1.webp', 640, 1392, 'Synthèse'), ('tirelire-2.webp', 640, 1392, 'Objectifs')]),
     'space': ('Space', 'Jeu iPhone · Arcade à un doigt',
-              'La bille tourne autour d’une planète ; un toucher, elle part tout droit et s’accroche à la suivante, ou tombe dans le vide. Parties de 30 s à 3 min, sans compte.',
+              'Une bille, des planètes et un seul doigt. Touchez au bon moment pour passer d’une orbite à l’autre, le temps d’une courte partie.',
               [('space-1.webp', 460, 1000, 'Écran d’accueil'), ('space-2.webp', 460, 1000, 'Partie en cours')]),
     'escale': ('Escale', 'Carnet de voyage · iPhone',
-               'Réservations, programme jour par jour, valise, budget et comptes entre voyageurs, au même endroit, sans compte ni serveur.',
+               'Réservations, programme, valise, budget et comptes entre amis : tout le voyage au même endroit, même sans réseau.',
                [('escale-1.webp', 640, 1392, 'Accueil, voyage à venir'), ('escale-3.webp', 640, 1392, 'Programme jour par jour')]),
     'triade': ('Triade', 'Texte, tableur, présentation · iPhone, iPad et Mac',
-               'Trois outils de bureau dans une seule app. Les fichiers Word, Excel et PowerPoint s’y ouvrent, et tout fonctionne sans Internet, l’assistant aussi.',
+               'Texte, tableur et présentations dans la même application. Elle ouvre les fichiers Word, Excel et PowerPoint et fonctionne sans connexion.',
                [('triade-1.webp', 1600, 1058, 'Tableur sur Mac')]),
     'volta': ('Volta', 'Logiciel Mac sur mesure · Service électricité',
-              'Le magasin d’un service électricité : ce qui sort, ce qui manque, ce qui est commandé et ce qu’il reste à dépenser. Sans tableur, sans serveur.',
+              'Conçu pour le magasin d’un service électricité : sorties, ruptures à venir, commandes en cours et budget restant.',
               [('volta-1.webp', 1600, 1026, 'Tableau de bord')]),
     'mue': ('Mue', 'Utilitaire Mac · Conversion de fichiers',
-            'On commence à glisser un fichier, on touche une touche : une roue s’ouvre sous le pointeur et la copie convertie arrive à côté de l’original, sans rien envoyer en ligne.',
+            'Glissez un fichier, appuyez sur une touche et choisissez un format : la copie convertie arrive à côté de l’original, sans passer par Internet.',
             [('mue-3.webp', 1600, 1120, 'Roue de conversion')]),
     'gestion': ('Gestion', 'Logiciel de gestion · Mac, relié à Startup3D',
-                'Clients, devis, factures, temps passé et trésorerie à venir. Devis et factures en PDF, une sauvegarde par jour, exports CSV.',
+                'Savoir ce qui est facturé, ce qui reste à encaisser et le temps réellement passé. Documents en PDF et export pour le comptable.',
                 [('gestion-1.webp', 1600, 1000, 'Tableau de bord')]),
     'startup3d': ('Startup3D', 'Application web · Gestion d’entreprise en 3D',
-                  'On clique sur l’ordinateur pour les projets, sur la porte pour clore la journée : chaque geste écrit dans de vraies données (projets, planning, finances).',
+                  'Un bureau en 3D où chaque objet a son rôle : l’ordinateur ouvre les projets, la porte clôt la journée. Les données derrière sont bien réelles.',
                   [('startup3d-1.webp', 1600, 1000, 'L’agence, de jour')]),
     'knowledge-ai': ('Knowledge AI', 'IA locale · Recherche documentaire',
-                     'Lit Wikipédia et Wikidata, rédige une réponse où chaque affirmation porte son numéro de source, puis vérifie elle-même ses citations. Le modèle tourne sur le Mac.',
+                     'Une synthèse tirée de Wikipédia et Wikidata, où chaque affirmation renvoie à sa source. Le modèle d’IA fonctionne sur le Mac.',
                      [('knowledge-ai-1.webp', 800, 500, 'Réponse avec ses sources')]),
 }
 
 # Pages de service. h1 : titre visible ; titre : balise <title> (65 caractères au plus) ; desc : 70 à 160.
+# cta : bouton principal ; methode : (titre, accroche, quatre étapes) ; contact : (titre, texte) de l'appel final.
 SERVICES = [
     dict(slug='creation-site-internet', court='Sites web', icone='web',
-         titre='Création de site internet sur mesure à Menton · MTX Développement',
-         desc='Création de site internet professionnel sur mesure : site vitrine, réservation ou boutique, rapide et pensé pour Google. Dès {{PRIX:vitrine}}, devis gratuit.',
+         titre='Création de site internet à Menton et Nice · MTX Développement',
+         desc='Création de site internet professionnel pour commerçants, artisans et entreprises : vitrine, réservation, boutique ou refonte. Dès {{PRIX:vitrine}}, devis gratuit.',
          eyebrow='Création de site internet',
-         h1='Un site internet sur mesure, <span class="grad">fait pour être trouvé.</span>',
-         lead='Site vitrine, réservation, commande ou boutique en ligne : conçu et codé pour votre activité, rapide sur téléphone, prêt pour Google et entièrement à votre nom.',
+         h1='Votre site internet doit vous amener des clients.',
+         lead='Être joli ne suffit pas. En quelques secondes, un visiteur doit comprendre ce que vous faites, où vous travaillez et comment vous joindre. Nous concevons votre site autour de ces réponses.',
          besoin='web', prix='vitrine',
          service='Création de site internet', type_service='Création de site internet',
-         resume='Conception et développement de sites internet sur mesure (vitrine, réservation, commande, boutique en ligne) et refonte de sites existants, rapides, adaptés au téléphone et prêts pour le référencement.',
+         resume='Conception et développement de sites internet professionnels (vitrine, réservation, commande, boutique en ligne) et refonte de sites existants, adaptés au téléphone et préparés pour le référencement.',
          points=['À partir de {{PRIX:vitrine}}', 'Domaine et hébergement compris la 1re année', 'Paiement en 3 fois sans frais'],
-         lien2=('Voir un exemple', '#exemple')),
+         cta='Obtenir mon devis', lien2=('Manipuler un exemple', '#exemple'),
+         methode=('De vos idées à un site en ligne.', 'Pas besoin d’arriver avec un cahier des charges. Quelques photos, vos prestations et les questions de vos clients suffisent pour démarrer.', [
+             ('Premier échange', 'Vous nous présentez votre activité et vos clients. Nous regardons votre site actuel, si vous en avez un.'),
+             ('Proposition', 'Le devis liste les pages et les fonctions prévues, avec un prix fixe et une date de livraison.'),
+             ('Maquette, puis création', 'Vous voyez l’apparence du site avant qu’il soit développé, et vous demandez vos corrections.'),
+             ('Mise en ligne', 'Nous publions le site, le déclarons à Google et vous montrons comment il fonctionne.')]),
+         contact=('Parlons de votre site internet.', 'Dites-nous ce que vous faites, à qui vous vous adressez et ce que votre site doit changer. Un premier message de trois lignes suffit.')),
     dict(slug='application-ios', court='Apps iPhone et iPad', icone='ios',
-         titre='Création d’application iPhone et iPad · MTX Développement',
-         desc='Développeur d’applications iOS natives pour iPhone et iPad : de la maquette interactive à la publication sur l’App Store. Dès {{PRIX:ios}}, devis gratuit.',
+         titre='Application iPhone et iPad sur mesure · MTX Développement',
+         desc='Développement d’application iOS native pour vos clients ou votre équipe, de la maquette à la publication sur l’App Store. Dès {{PRIX:ios}}, devis gratuit.',
          eyebrow='Application iPhone et iPad',
-         h1='Votre application iPhone, <span class="grad">native et sur mesure.</span>',
-         lead='Des apps iOS pensées pour votre activité, de la première maquette interactive à la publication sur l’App Store, au nom de votre entreprise.',
+         h1='Et si votre activité avait sa propre application ?',
+         lead='Une réservation en deux gestes, un rapport rempli sur place, un dossier suivi sans appeler : nous développons des applications iPhone et iPad pour vos clients ou pour votre équipe.',
          besoin='app', prix='ios',
-         service='Création d’application iPhone et iPad', type_service='Développement d’application iOS',
-         resume='Conception et développement d’applications natives pour iPhone et iPad (et Apple Watch), testées sur TestFlight et publiées sur l’App Store au nom du client.',
-         points=['À partir de {{PRIX:ios}}', 'Maquette interactive avant le code', 'Publiée sur l’App Store à votre nom']),
+         service='Développement d’application iPhone et iPad', type_service='Développement d’application iOS',
+         resume='Conception et développement d’applications natives pour iPhone et iPad (et Apple Watch), testées avec TestFlight et publiées sur l’App Store au nom du client.',
+         points=['À partir de {{PRIX:ios}}', 'Une maquette à essayer avant le développement', 'Publication au nom de votre entreprise'],
+         cta='Discuter de mon application', lien2=('Découvrir les applications', '#realisations'),
+         methode=('Du croquis à l’écran d’accueil.', 'Vous n’avez pas à connaître le fonctionnement de l’App Store. Racontez-nous la situation à améliorer, nous nous occupons du reste.', [
+             ('Votre idée, à plat', 'Qui utilisera l’application, à quel moment, et pour éviter quoi ? Ce premier échange est gratuit.'),
+             ('Un périmètre clair', 'Nous séparons l’essentiel de ce qui peut attendre. Le devis fixe le prix et la date de livraison.'),
+             ('Une maquette, puis des essais', 'Vous testez les écrans sur votre téléphone, puis les versions provisoires de l’application.'),
+             ('La sortie', 'Nous préparons la publication et répondons aux demandes d’Apple, puis nous suivons les premiers retours.')]),
+         contact=('Parlons de votre application.', 'Même si l’idée est encore floue, racontez-la simplement. Nous vous dirons si une application est la bonne réponse, et par quoi commencer.')),
     dict(slug='application-macos', court='Apps Mac', icone='mac',
-         titre='Application macOS et logiciel Mac sur mesure · MTX Développement',
-         desc='Développement d’applications macOS natives : logiciel Mac sur mesure pour votre activité, utilitaire ou outil interne. Dès {{PRIX:mac}}, devis gratuit.',
+         titre='Logiciel Mac sur mesure, application macOS · MTX Développement',
+         desc='Un logiciel Mac conçu pour votre façon de travailler : stock, devis, suivi, documents. Développement d’application macOS dès {{PRIX:mac}}, devis gratuit.',
          eyebrow='Application macOS',
-         h1='Un logiciel Mac <span class="grad">taillé pour votre travail.</span>',
-         lead='Des applications macOS natives, rapides et simples, qui remplacent les tableurs bricolés et gardent vos données sur vos Mac.',
+         h1='Un logiciel conçu pour votre façon de travailler.',
+         lead='Vous avez un tableur que plus personne n’ose modifier ? Nous pouvons en faire un vrai logiciel pour Mac, avec vos mots, vos étapes et vos documents.',
          besoin='app', prix='mac',
          service='Développement d’application macOS', type_service='Développement de logiciel Mac sur mesure',
-         resume='Conception et développement d’applications natives pour macOS : logiciels métier sur mesure, outils internes et utilitaires, avec données locales et versions iPhone et iPad possibles.',
-         points=['À partir de {{PRIX:mac}}', 'Données gardées sur vos Mac', 'Code source à votre nom']),
+         resume='Conception et développement d’applications natives pour macOS : logiciels métiers, outils internes et utilitaires, avec données gardées sur le Mac et versions iPhone et iPad possibles.',
+         points=['À partir de {{PRIX:mac}}', 'Vos données peuvent rester sur vos Mac', 'Peut fonctionner hors connexion'],
+         cta='Décrire mon besoin', lien2=('Parcourir les logiciels', '#realisations'),
+         methode=('On part de vos fichiers actuels.', 'Le meilleur point de départ, c’est votre méthode d’aujourd’hui, avec ses détours et ses exceptions.', [
+             ('Observer', 'Vous nous montrez vos tableurs, vos documents et ce qui vous fait perdre du temps.'),
+             ('Chiffrer', 'Nous décrivons le logiciel et ses règles de calcul dans un devis, à prix fixe et daté.'),
+             ('Dessiner et développer', 'Vous validez les écrans, puis vous essayez le logiciel avec des données proches des vôtres.'),
+             ('Installer', 'Nous l’installons sur vos postes, reprenons les données prévues et formons ceux qui l’utiliseront.')]),
+         contact=('Parlons de votre logiciel.', 'Décrivez la tâche qui vous prend trop de temps et la façon dont vous la faites aujourd’hui. C’est le meilleur des cahiers des charges.')),
     dict(slug='application-web', court='Apps web', icone='webapp',
-         titre='Application web et logiciel sur mesure · MTX Développement',
-         desc='Création d’applications web et de logiciels de gestion sur mesure, sur ordinateur, tablette et téléphone. Dès {{PRIX:web}}, devis gratuit.',
+         titre='Application web sur mesure, logiciel métier · MTX Développement',
+         desc='Développement d’application web sur mesure : gestion, espace client, outil interne, sur PC, Mac, tablette et téléphone. Dès {{PRIX:web}}, devis gratuit.',
          eyebrow='Application web',
-         h1='Une application web <span class="grad">pour toute votre équipe.</span>',
-         lead='Logiciel de gestion, espace client ou outil interne : une application sur mesure qui s’ouvre dans un navigateur, sur Mac, PC, tablette et téléphone.',
+         h1='Vos outils de travail, accessibles depuis un navigateur.',
+         lead='Au bureau, chez un client ou en déplacement, votre équipe ouvre la même adresse et retrouve les mêmes informations, à jour.',
          besoin='app', prix='web',
-         service='Développement d’application web', type_service='Création de logiciel sur mesure',
-         resume='Conception et développement d’applications web et de logiciels de gestion sur mesure, accessibles depuis un navigateur sur tous les appareils, avec comptes, droits et connexions aux outils du client.',
-         points=['À partir de {{PRIX:web}}', 'Rien à installer', 'Code et données à votre nom']),
+         service='Développement d’application web', type_service='Développement de logiciel métier',
+         resume='Conception et développement d’applications web et de logiciels métiers, accessibles depuis un navigateur sur tous les appareils, avec comptes, droits d’accès et liaisons avec les outils du client.',
+         points=['À partir de {{PRIX:web}}', 'Aucune installation', 'PC, Mac, tablette et téléphone'],
+         cta='Présenter mon projet', lien2=('Explorer les exemples', '#realisations'),
+         methode=('Une première version utile, puis la suite.', 'Un outil d’équipe se construit avec ceux qui s’en serviront. Nous commençons par un besoin principal et nous ajoutons ce que l’usage réclame.', [
+             ('Comprendre le travail', 'Qui saisit quoi, qui valide, qui consulte ? Nous suivons le trajet d’une information dans votre équipe.'),
+             ('Fixer la première version', 'Le devis décrit les écrans, les droits d’accès, l’hébergement, le prix et la date de livraison.'),
+             ('Montrer, corriger, développer', 'Vos collègues donnent leur avis sur une maquette avant le développement.'),
+             ('Ouvrir les accès', 'Nous mettons l’outil en service, accompagnons l’équipe et préparons les évolutions utiles.')]),
+         contact=('Parlons de votre outil de travail.', 'Combien de personnes l’utiliseront, sur quels appareils, et pour remplacer quoi ? Avec ces trois réponses, nous pouvons déjà vous orienter.')),
     dict(slug='solutions-ia', court='Solutions IA', icone='ia',
-         titre='Solutions IA pour entreprises et indépendants · MTX Développement',
-         desc='Solutions d’intelligence artificielle sur mesure : assistant qui répond à partir de vos documents, automatisations. Dès {{PRIX:ia}}.',
+         titre='Automatisation et IA pour les entreprises · MTX Développement',
+         desc='Intelligence artificielle pour TPE, PME et indépendants : réponses tirées de vos documents, brouillons de devis, tri des e-mails. Dès {{PRIX:ia}}, devis gratuit.',
          eyebrow='Intelligence artificielle',
-         h1='L’intelligence artificielle, <span class="grad">enfin utile.</span>',
-         lead='Assistants qui s’appuient sur vos documents, automatisations des tâches répétitives, IA qui tourne sur vos appareils : des outils concrets, pensés pour votre activité.',
+         h1='Faites travailler l’IA pour votre activité.',
+         lead='Répondre aux mêmes questions, classer des documents, préparer des devis : nous confions à l’intelligence artificielle la partie répétitive, et vous gardez la décision.',
          besoin='ia', prix='ia',
-         service='Solutions d’intelligence artificielle', type_service='Développement de solutions d’intelligence artificielle',
-         resume='Conception d’assistants et d’automatisations par intelligence artificielle : chatbot appuyé sur les documents du client, devis préparés, tri d’e-mails et de documents, IA locale possible.',
-         points=['À partir de {{PRIX:ia}}', 'Appuyée sur vos documents', 'IA locale possible']),
+         service='Automatisation et intelligence artificielle pour les entreprises', type_service='Développement de solutions d’intelligence artificielle',
+         resume='Conception d’assistants et d’automatisations par intelligence artificielle : réponses tirées des documents du client, brouillons de devis, tri d’e-mails et de documents, avec validation humaine et fonctionnement local possible.',
+         points=['À partir de {{PRIX:ia}}', 'Des réponses tirées de vos documents', 'Peut fonctionner sur vos appareils'],
+         cta='Automatiser une tâche', lien2=('Voir des exemples', '#realisations'),
+         methode=('Une tâche, un essai, puis on décide.', 'Avant d’investir, mieux vaut vérifier que l’IA vous fait réellement gagner du temps. Nous avançons dans cet ordre.', [
+             ('Repérer la bonne tâche', 'Nous cherchons ensemble ce qui revient souvent, prend du temps et supporte une relecture.'),
+             ('Cadrer l’essai', 'Le devis précise les documents utilisés, le prix, les éventuels coûts d’usage et la date de livraison.'),
+             ('Tester sur vos cas réels', 'Vous jugez les réponses. Nous corrigeons les consignes et les sources avant d’aller plus loin.'),
+             ('Mettre en service', 'Votre équipe apprend à s’en servir, à contrôler les résultats et à reprendre la main.')]),
+         contact=('Parlons de la tâche à automatiser.', 'Quelle est celle que vous refaites chaque semaine sans plaisir ? Décrivez-la : nous vous dirons franchement si l’IA peut aider.')),
     dict(slug='carte-fidelite-digitale', court='Fidélité', icone='fid',
          titre='Carte de fidélité digitale Apple Wallet · MTX Développement',
-         desc='Carte de fidélité digitale dans Apple Wallet et Google Wallet, sans application à télécharger : tampons, points ou paliers. Dès {{PRIX:fidelite}}.',
+         desc='Carte de fidélité digitale pour commerces, dans Apple Wallet ou Google Wallet, sans application à télécharger. Dès {{PRIX:fidelite}}, devis gratuit.',
          eyebrow='Carte de fidélité digitale',
-         h1='Une carte de fidélité <span class="grad">toujours dans leur poche.</span>',
-         lead='Vos clients ajoutent votre carte à Apple Wallet ou Google Wallet en scannant un QR code. Pas d’application à télécharger, pas de caisse à changer.',
+         h1='Donnez à vos clients une bonne raison de revenir.',
+         lead='La carte en carton finit souvent au fond d’un sac. Celle-ci s’ajoute au téléphone avec un QR code, se tamponne au comptoir et reste à portée de main jusqu’à la récompense.',
          besoin='fid', prix='fidelite',
          service='Carte de fidélité digitale Apple Wallet et Google Wallet', type_service='Programme de fidélité',
-         resume='Cartes de fidélité pour Apple Wallet et Google Wallet, sans application à télécharger : tampons, points ou paliers, validation en caisse sur iPhone ou iPad, offres, relances avec l’accord du client, statistiques.',
-         points=['À partir de {{PRIX:fidelite}}', 'Aucune app à télécharger', 'Validation sur iPhone ou iPad'],
-         lien2=('Essayer la carte', '#essayer')),
+         resume='Cartes de fidélité pour Apple Wallet et Google Wallet, sans application à télécharger : tampons, points ou paliers, passages validés sur iPhone ou iPad. Offres, relances avec l’accord du client et statistiques selon les options choisies.',
+         points=['À partir de {{PRIX:fidelite}}', 'Aucune application à télécharger', 'Votre caisse ne change pas'],
+         cta='Obtenir mon devis', lien2=('Tester la carte', '#essayer'),
+         methode=('De la récompense au premier tampon.', 'Vous connaissez vos clients, nous connaissons la technique. Le programme se construit avec les deux.', [
+             ('Parler de vos habitués', 'À quel rythme viennent-ils, que dépensent-ils, qu’est-ce qui leur ferait plaisir ?'),
+             ('Choisir la règle', 'Nous comparons tampons, points et paliers. Le devis liste les options, le prix et les frais annuels éventuels.'),
+             ('Essayer la carte', 'Vous l’ajoutez sur votre propre téléphone et vous validez de faux passages avec votre équipe.'),
+             ('Lancer au comptoir', 'Le QR code est en place, chacun a son code, et nous restons joignables pour les premiers jours.')]),
+         contact=('Parlons de vos habitués.', 'Dites-nous quel commerce vous tenez et ce que vous aimeriez offrir à vos clients fidèles. Nous vous proposerons une règle facile à expliquer au comptoir.')),
 ]
 
 # Visuels (assets/img/produits, images de synthèse faites avec les vraies captures) : (fichier, description)
@@ -171,17 +216,9 @@ PROJETS = {
     'gestion': ('p-gestion', 'Gestion sur Mac : le tableau de bord'),
 }
 NOIRES = {'gorun', 'space', 'knowledge-ai', 'synapse', 'elan'}
-NOTE_VISUELS = 'Appareils en images de synthèse, avec les vraies interfaces du studio et des données de démonstration.'
-NOTES = {'creation-site-internet': 'Les Aubiers et Atelier Lune sont des entreprises fictives. <a href="../mentions-legales.html">Crédits des photos d’exemple</a>.',
+NOTE_VISUELS = 'Les appareils sont des images de synthèse. Les interfaces affichées sont celles des vraies applications, avec des données de démonstration.'
+NOTES = {'creation-site-internet': 'Les Aubiers et Atelier Lune sont des exemples fictifs, pas des clients. <a href="../mentions-legales.html">Crédits des photos d’exemple</a>.',
          'carte-fidelite-digitale': 'Les commerces des cartes d’exemple et le Café Lumen sont fictifs.'}
-
-
-ETAPES = [
-    ('Échange', 'Réponse sous 24 h ouvrées, puis une heure pour comprendre votre besoin. Gratuit.'),
-    ('Devis', 'Gratuit, à prix fixe, avec la date de livraison écrite.'),
-    ('Maquette et réalisation', 'Une maquette interactive d’abord. Rien n’avance sans votre accord.'),
-    ('Lancement', 'Mise en ligne, prise en main, puis suivi et évolutions.'),
-]
 
 
 def travaux(cles, r):
@@ -248,36 +285,37 @@ def chiffrer(t):
 
 def corps(s, r):
     """Corps complet de la page : premier écran, sections propres à la page, méthode, autres expertises, appel final."""
-    lien2, ancre2 = s.get('lien2', ('Voir les réalisations', '#realisations'))
-    etapes = ''.join(f'<li class="step"><h3>{t}</h3><p>{p}</p></li>' for t, p in ETAPES)
+    lien2, ancre2 = s['lien2']
+    titre_m, accroche_m, liste = s['methode']
+    etapes = ''.join(f'<li class="step"><h3>{t}</h3><p>{p}</p></li>' for t, p in liste)
     milieu = open(os.path.join(HERE, 'pages', 'services', s['slug'] + '.html'), encoding='utf8').read()
     suite = habiller(f'''{milieu.strip()}
 
 <section class="sec" id="methode" aria-labelledby="mt">
   <div class="wide">
-    <div class="sec-head"><h2 id="mt">Simple, du début à la fin.</h2><p class="lead">Vous parlez directement à la personne qui conçoit et code votre projet, sans sous-traitance.</p></div>
+    <div class="sec-head"><h2 id="mt">{titre_m}</h2><p class="lead">{accroche_m}</p></div>
     <ol class="steps">{etapes}</ol>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="autres">
   <div class="wide">
-    <div class="sec-head"><h2 id="autres">Les autres expertises.</h2></div>
+    <div class="sec-head"><h2 id="autres">Nos autres services.</h2></div>
     <div class="rail autres">{autres(s, r)}</div>
     {FLECHES}
   </div>
 </section>
 
 <section class="sec ct" id="contact" aria-labelledby="ct">
-    {contact(r, s['besoin'])}
+    {contact(r, s['besoin'], *s['contact'])}
 </section>''')
     suite = re.sub(r'\{\{TRAVAUX:([a-z0-9,-]+)\}\}', lambda m: travaux(m.group(1).split(','), r), suite)
     suite = suite.replace('{{ROOT}}', r)
     return f'''<section class="top" aria-labelledby="titre">
   <p class="name">{s['eyebrow']}</p>
-  <h1 id="titre">{re.sub(r'<[^>]+>', '', s['h1'])}</h1>
+  <h1 id="titre">{s['h1']}</h1>
   <p class="lead">{s['lead']}</p>
-  <p class="acts"><a class="btn" href="#contact">Demander un devis gratuit</a><a class="btn b2" href="{ancre2}">{lien2}</a></p>
+  <p class="acts"><a class="btn" href="#contact">{s['cta']}</a><a class="btn b2" href="{ancre2}">{lien2}</a></p>
   <div class="vis">{scene(*VISUELS[s['slug']], r, 1000, True, 'vu')}</div>
   <ul class="pts">{''.join(f'<li>{p}</li>' for p in s['points'])}</ul>
 </section>

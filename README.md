@@ -1,7 +1,8 @@
 # MTX Développement
 
-Site de MTX Développement (nom commercial MTX Studio) : sites web, cartes de fidélité, applications iPhone, iPad, Mac
-et web, et outils IA sur mesure, pour les professionnels comme pour les particuliers. Prix de départ affichés,
+Site de MTX Développement (nom commercial dans les mentions légales : MTX Studio) : sites internet, applications iPhone,
+iPad, Mac et web, outils métiers, cartes de fidélité et outils IA, d’abord pour les indépendants, commerçants, artisans,
+TPE et PME, et aussi pour les particuliers. Prix de départ affichés,
 devis gratuit à prix fixe.
 
 En ligne : https://mtx-developpement.fr/
@@ -31,13 +32,27 @@ en-tête et même pied de page.
   `outils/generateur/services.py` (en-tête, méthode, autres expertises, formulaire de contact, JSON-LD WebPage, Service,
   BreadcrumbList et FAQPage tirée des questions affichées) ; le corps propre à chaque page est dans
   `outils/generateur/pages/services/<slug>.html` (jetons `{{ROOT}}`, `{{PRIX:cle}}`, `{{IC:nom}}`, `{{TRAVAUX:cle,cle}}`).
-  Rien d’inventé : réalisations, garanties et délais sont ceux de l’accueil.
+  Rien d’inventé : réalisations, prix et garanties sont ceux de l’accueil. Chaque page a son bouton principal (`cta`), sa
+  méthode et son appel final dans `SERVICES`.
 - Anciennes adresses : `/sites-internet/` (et ses pages tarifs et refonte), `/fidelite/`, `/applications/` et
   `/intelligence-artificielle/` renvoient vers la page de service qui les remplace ; les anciennes pages de contact,
   formules… renvoient vers la section de l’accueil, et les anciennes pages des réalisations (`/realisations/<app>/`)
   ouvrent la carte de l’app sur l’accueil.
 - `realisations/viewer/exemple/atelier-lune/` : site d’exemple fictif qui sert aux démonstrations de MTX Viewer
   (non indexé, photos créditées dans `img/credits.txt` et dans les mentions légales).
+
+## Écrire pour le site (janvier 2027)
+
+- **Nom** : toujours « MTX Développement ». « MTX Studio » ne reste que dans les mentions légales, dans les alias des
+  données structurées (`alternateName`) et pour la fiche Google, qui porte encore ce nom.
+- **Ton** : « nous » pour le studio, « vous » pour le client (« tu » en italien). Partir d’une situation réelle, puis
+  dire ce que ça change. Pas de slogan en trois mots, pas de superlatif, pas de jargon sans explication.
+- **Ne pas écrire** sans preuve : délai de réponse, classement Google, nombre de clients, témoignage, mise en production.
+- **Propriété** : domaine, comptes et contenus au nom du client ; la remise du code et les droits d’utilisation sont
+  « précisés dans le devis ».
+- **Fidélité** : les fonctions avancées (relances, jeu, parrainage, statistiques…) sont des options du devis.
+- **Longueur** : sur l’accueil, la phrase sous le titre d’un service tient sur une ligne à 390 px (environ 35 signes) et
+  son premier bouton ne dépasse pas 16 signes, sinon le visuel vient toucher les boutons sur téléphone.
 
 ## Modifier le site
 

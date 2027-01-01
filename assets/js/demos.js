@@ -1,4 +1,4 @@
-/* MTX Studio · démos cliquables des appareils (décembre 2026). Chargé par mtx.js quand un visuel approche de l'écran.
+/* MTX Développement · démos cliquables des appareils (décembre 2026). Chargé par mtx.js quand un visuel approche de l'écran.
    Principe : les vraies captures des projets, reliées entre elles par leurs vrais boutons, plus quelques fonctions
    rejouées en direct (chrono, tampons, tri, jeu). Rien n'est enregistré, aucune requête tierce.
    ▸ Ajouter un écran ou un bouton : objet P plus bas. Une zone = [x, y, largeur, hauteur, 'nom lu à voix haute', action].

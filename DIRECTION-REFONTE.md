@@ -1,4 +1,7 @@
-# MTX Studio : refonte (version 7, 31 décembre 2026)
+# MTX Développement : refonte (version 7, 31 décembre 2026)
+
+> Textes entièrement réécrits le 1er janvier 2027 (refonte éditoriale, design inchangé). Règles de rédaction : voir
+> « Écrire pour le site » dans `README.md`. Les phrases citées ci-dessous peuvent dater de la version précédente.
 
 Validée et mise en ligne le 31 décembre 2026. L'ancienne direction reste décrite dans `DIRECTION.md`. La proposition précédente
 (« Sur mesure ») a été refusée ; elle est conservée dans `Versions précédentes/version-sur-mesure.zip`. L'état avant les animations : `version-7-avant-animations.zip` ; avant les démos cliquables : `version-7-animee.zip`.

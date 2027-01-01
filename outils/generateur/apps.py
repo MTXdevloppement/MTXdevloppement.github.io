@@ -75,7 +75,7 @@ APPS = [
     # les clés optionnelles (voici, bref, autorisations_html, achats) les reproduisent mot pour mot.
     dict(slug='tirelire', nom='Tirelire', appareils='iPhone', systeme='iOS 27.2 ou plus récent', maj='14 décembre 2026',
          resume='Tirelire vous aide à planifier et atteindre vos objectifs d’épargne, sans compte.',
-         bref=['Tirelire ne collecte aucune donnée pour MTX Studio&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
+         bref=['Tirelire ne collecte aucune donnée pour MTX Développement&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
                'L’app ne se connecte pas à votre banque et n’accède pas à Internet.',
                'Rien n’est vendu, loué ni partagé avec des tiers.'],
          autorisations=[],
@@ -85,7 +85,7 @@ APPS = [
          suppression='Supprimez l’app pour effacer vos objectifs et vos versements.'),
     dict(slug='escale', nom='Escale', appareils='iPhone', systeme='iOS 27 ou plus récent', maj='14 décembre 2026',
          resume='Escale est un carnet de voyage privé, sans compte ni serveur.',
-         bref=['Escale ne collecte aucune donnée pour MTX Studio&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
+         bref=['Escale ne collecte aucune donnée pour MTX Développement&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
                'Vos réservations, votre programme, vos dépenses, vos parcours et vos souvenirs restent sur votre appareil.',
                'Les achats Escale+ passent par l’App Store&#8239;: le paiement est traité par Apple.'],
          autorisations=[],
@@ -96,12 +96,12 @@ APPS = [
       </ul>
       <p>Vous pouvez refuser ou retirer chaque autorisation à tout moment dans les Réglages de l’iPhone.</p>''',
          stockage='Vos voyages, réservations, programme jour par jour, valise, budget, comptes entre amis, parcours GPS et souvenirs sont enregistrés sur l’iPhone, dans l’espace de l’app.',
-         achats='Les abonnements et l’achat à vie Escale+ sont gérés par l’App Store. MTX Studio ne reçoit ni votre identité ni vos informations de paiement&#8239;: seulement, de manière anonyme, les rapports de ventes fournis par Apple.',
+         achats='Les abonnements et l’achat à vie Escale+ sont gérés par l’App Store. MTX Développement ne reçoit ni votre identité ni vos informations de paiement&#8239;: seulement, de manière anonyme, les rapports de ventes fournis par Apple.',
          apple=None,
          suppression='Supprimez l’app pour effacer vos voyages. Vos abonnements se gèrent dans les Réglages de l’iPhone, rubrique Apple ID.'),
     dict(slug='tiroir', nom='Tiroir', appareils='iPhone', systeme='iOS 27 ou plus récent', maj='14 décembre 2026',
          resume='Tiroir range vos papiers et vous rappelle vos échéances, sans compte ni serveur.',
-         bref=['Tiroir ne collecte aucune donnée pour MTX Studio&#8239;: pas de compte, pas de serveur, pas de SDK tiers, pas de publicité, pas de suivi.',
+         bref=['Tiroir ne collecte aucune donnée pour MTX Développement&#8239;: pas de compte, pas de serveur, pas de SDK tiers, pas de publicité, pas de suivi.',
                'Vos papiers, le texte lu dessus, vos échéances et vos dossiers restent sur votre appareil, protégés par le chiffrement d’iOS.',
                'Les achats Tiroir+ passent par l’App Store&#8239;: le paiement est traité par Apple.'],
          autorisations=[],
@@ -113,13 +113,13 @@ APPS = [
       </ul>
       <p>Vous pouvez refuser ou retirer chaque autorisation à tout moment dans les Réglages.</p>''',
          stockage='Les pages de vos papiers (images et PDF), le texte lu sur ces pages, les informations que vous validez (titre, catégorie, émetteur, dates, montant, notes), vos échéances, contrats, dossiers et la liste des personnes du foyer sont enregistrés dans l’espace de l’app. Certains papiers contiennent des données sensibles (pièce d’identité, IBAN, santé)&#8239;: Tiroir les masque à l’écran par défaut, et elles ne quittent l’appareil que si vous les partagez vous-même.',
-         achats='Les abonnements, l’achat à vie Tiroir+ et l’option de sauvegarde sont gérés par l’App Store. MTX Studio ne reçoit ni votre identité ni vos informations de paiement. Une sauvegarde n’est créée que si vous la demandez, à l’endroit que vous choisissez.',
+         achats='Les abonnements, l’achat à vie Tiroir+ et l’option de sauvegarde sont gérés par l’App Store. MTX Développement ne reçoit ni votre identité ni vos informations de paiement. Une sauvegarde n’est créée que si vous la demandez, à l’endroit que vous choisissez.',
          apple=None,
          suppression='Supprimez l’app pour effacer vos papiers. Vos abonnements se gèrent dans les Réglages de l’iPhone, rubrique Apple ID.'),
     dict(slug='elan', nom='Élan', appareils='iPhone', systeme='iOS 27 ou plus récent', maj='14 décembre 2026',
          resume='Élan affiche une phrase de motivation par jour dans vos widgets, sans compte.',
          voici='Voici ce que l’app utilise et où vont vos données.',
-         bref=['Élan ne collecte aucune donnée pour MTX Studio&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
+         bref=['Élan ne collecte aucune donnée pour MTX Développement&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
                'Vos phrases et vos réglages restent sur votre iPhone.',
                'Rien n’est vendu, loué ni partagé avec des tiers.'],
          autorisations=[],
@@ -128,7 +128,7 @@ APPS = [
          suppression='Supprimez l’app et ses widgets pour effacer vos phrases et vos réglages.'),
     dict(slug='steno', nom='Sténo', appareils='iPhone et iPad', systeme='iOS 27 ou plus récent', maj='19 décembre 2026',
          resume='Sténo transcrit vos mémos vocaux et en tire l’essentiel, directement sur votre iPhone.',
-         bref=['Sténo ne collecte aucune donnée pour MTX Studio&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
+         bref=['Sténo ne collecte aucune donnée pour MTX Développement&#8239;: pas de compte, pas de serveur, pas de statistiques, pas de publicité.',
                'La transcription et l’analyse de vos mémos se font sur l’appareil&#8239;: Sténo n’envoie rien sur Internet.',
                'Rien n’est vendu, loué ni partagé avec des tiers. Un mémo ou une tâche ne part vers une autre app (Rappels, Calendrier, Notes, Mail…) que si vous le demandez.'],
          autorisations=[],
@@ -219,8 +219,8 @@ def page_confidentialite(a):
 def description_assistance():
     # Suit APPS : une app ajoutée y apparaît d’elle-même. Au-delà de 160 caractères (coupé par Google, signalé par
     # npm run check), la liste des noms laisse place au nombre d’apps.
-    noms = f'Assistance des apps de MTX Studio ({", ".join(a["nom"] for a in APPS)}) : contact, confidentialité, données.'
-    return noms if len(noms) <= 160 else f'Assistance des {len(APPS)} apps de MTX Studio : contact, confidentialité, suppression des données, conditions d’utilisation.'
+    noms = f'Assistance des apps de MTX Développement ({", ".join(a["nom"] for a in APPS)}) : contact, confidentialité, données.'
+    return noms if len(noms) <= 160 else f'Assistance des {len(APPS)} apps de MTX Développement : contact, confidentialité, suppression des données, conditions d’utilisation.'
 
 def page_assistance():
     mail_assistance = mailto('Assistance', 'Bonjour,\n\nApp :\nAppareil et version du système :\n\nMa question ou le problème rencontré :\n\n')
@@ -234,7 +234,7 @@ def page_assistance():
     body = f"""  <div class="doc-in">
     <p class="eyebrow">Assistance</p>
     <h1 class="h-l">Assistance des apps.</h1>
-    <p class="lead">Une question, un problème, une idée pour l’une des apps du studio&#8239;? Écrivez directement au studio qui les développe&#8239;: réponse sous 24&nbsp;h ouvrées.</p>
+    <p class="lead">Une question, un problème, une idée pour l’une de nos applications&#8239;? Écrivez-nous&#8239;: votre message arrive directement à la personne qui les développe.</p>
 
     <div class="doc-body">
       <h2>Nous écrire</h2>

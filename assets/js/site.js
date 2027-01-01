@@ -1,4 +1,4 @@
-/* MTX Studio · v5 — script de la page (base : test.html). Aucune dépendance, aucune requête vers un service tiers. */
+/* MTX Développement · v5 — script de la page (base : test.html). Aucune dépendance, aucune requête vers un service tiers. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

@@ -5,7 +5,7 @@ from urllib.parse import quote
 
 O = 'https://mtx-developpement.fr/'
 EMAIL = 'mtxdeveloppement@gmail.com'
-MARQUE = 'MTX Studio'
+MARQUE = 'MTX Développement'   # nom affiché partout ; « MTX Studio » ne reste que dans les mentions légales (nom commercial) et les alias du JSON-LD
 TEL, TEL_LU, WHATSAPP = '+33658497966', '06\u00a058\u00a049\u00a079\u00a066', 'https://wa.me/33658497966'
 SERVEUR = 'https://kocfsefzcexnocqitawz.supabase.co'   # projet Supabase « mtx-site » (Paris) : formulaire et note Google
 ANNEE = datetime.date.today().year                       # pied de page : se met à jour à chaque construction
@@ -182,25 +182,27 @@ def pied(r, h, notes=(), fil=''):
   <div class="ft-c">
     <div><h2>Services</h2><a href="{r}creation-site-internet/">Création de site internet</a><a href="{r}application-ios/">Applications iPhone et iPad</a><a href="{r}application-macos/">Applications Mac</a><a href="{r}application-web/">Applications web</a><a href="{r}solutions-ia/">Solutions IA</a><a href="{r}carte-fidelite-digitale/">Carte de fidélité digitale</a></div>
     <div><h2>Studio</h2><a href="{h}#realisations">Réalisations</a><a href="{h}#methode">Méthode</a><a href="{h}#studio">Le studio</a></div>
-    <div><h2>Pour vous</h2><a href="{h}#formules">Prix</a><a href="{r}assistance/">Assistance des apps</a></div>
-    <div><h2>Contact</h2><a href="{h}#contact">Démarrer un projet</a><a href="tel:{TEL}">{TEL_LU}</a><a href="{WHATSAPP}" rel="noopener">WhatsApp</a><a href="mailto:{EMAIL}">mtxdeveloppement<wbr>@gmail.com</a><a href="https://www.instagram.com/mtxstudiodev/" rel="me noopener">Instagram</a></div>
+    <div><h2>Pour vous</h2><a href="{h}#formules">Tarifs</a><a href="{r}assistance/">Assistance des apps</a></div>
+    <div><h2>Contact</h2><a href="{h}#contact">Parler de mon projet</a><a href="tel:{TEL}">{TEL_LU}</a><a href="{WHATSAPP}" rel="noopener">WhatsApp</a><a href="mailto:{EMAIL}">mtxdeveloppement<wbr>@gmail.com</a><a href="https://www.instagram.com/mtxstudiodev/" rel="me noopener">Instagram</a></div>
   </div>
   <div class="ft-b"><span>© {ANNEE} {MARQUE}, mtx-developpement.fr</span><span><a href="{r}mentions-legales.html">Mentions légales</a><a href="{r}confidentialite.html">Confidentialité</a></span></div>
 </div></footer>'''
 
 
-BESOINS = [('web', 'Site web'), ('fid', 'Fidélité'), ('app', 'Application'), ('ia', 'Solution IA'), ('nsp', 'Je ne sais pas encore')]
+BESOINS = [('web', 'Site internet'), ('fid', 'Carte de fidélité'), ('app', 'Application'), ('ia', 'Solution IA'), ('nsp', 'Je ne sais pas encore')]
 IC_TEL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.6l1.7 4.4-2.1 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.1L20 15.4V19a1.6 1.6 0 0 1-1.7 1.6A15.4 15.4 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4z"/></svg>'
 IC_WA = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.3-4.3a8.6 8.6 0 1 1 3.2 3.1z"/><path d="M9 8.4c.3 3.6 3 6.3 6.6 6.6l.9-1.7-2.1-1.2-1 .9a5.5 5.5 0 0 1-2.4-2.4l.9-1-1.2-2.1z" fill="currentColor" stroke="none"/></svg>'
 
 
-def contact(r, besoin='web'):
+def contact(r, besoin='web', titre='Vous avez un projet en tête ? Construisons‑le ensemble.', intro=(
+        'Site internet, application, outil métier ou automatisation : expliquez-nous votre besoin. Nous l’étudions et vous '
+        'proposons une solution adaptée, avec un devis gratuit et sans engagement.')):
     """Téléphone, WhatsApp et formulaire : le même bloc sur l’accueil (repères <!-- contact -->) et sur chaque page de service.
-    besoin : case cochée d’avance. mtx.js envoie la demande à la fonction « contact » (outils/supabase)."""
+    besoin : case cochée d’avance ; titre et intro : propres à chaque page de service (services.py). mtx.js envoie la demande à la fonction « contact » (outils/supabase)."""
     cases = ''.join(f'''
           <span class="ch"><input type="checkbox" name="b" id="c-{k}" value="{k}"{' checked' if k == besoin else ''}><label for="c-{k}">{t}</label></span>''' for k, t in BESOINS)
     return f'''<div class="in">
-      <div class="top"><h2 id="ct">Parlons de votre projet.</h2><p>Réponse sous 24 h ouvrées. Devis gratuit, sans engagement.</p>
+      <div class="top"><h2 id="ct">{titre}</h2><p>{intro}</p>
         <p class="acts"><a class="btn b2" href="tel:{TEL}">{IC_TEL}{TEL_LU}</a><a class="btn b2" href="{WHATSAPP}" target="_blank" rel="noopener">{IC_WA}WhatsApp</a></p></div>
       <form id="form" novalidate data-envoi="{SERVEUR}/functions/v1/contact?forceFunctionRegion=eu-west-3">
         <fieldset><legend>Vous êtes</legend>
@@ -210,18 +212,18 @@ def contact(r, besoin='web'):
         <p><label for="f-name">Nom</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></p>
         <div class="two"><p><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="f-aide"></p>
         <p><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" maxlength="40" aria-describedby="f-aide"></p>
-        <p class="aide" id="f-aide">L’un des deux suffit.</p></div>
-        <p><label for="f-msg">Votre projet en quelques lignes</label><textarea id="f-msg" name="msg" rows="5" maxlength="5000"></textarea></p>
+        <p class="aide" id="f-aide">E-mail ou téléphone : un seul des deux suffit.</p></div>
+        <p><label for="f-msg">Que souhaitez-vous créer ou améliorer ?</label><textarea id="f-msg" name="msg" rows="5" maxlength="5000"></textarea></p>
         <p class="vh" aria-hidden="true"><label for="f-ref">Ne pas remplir</label><input id="f-ref" name="ref" tabindex="-1" autocomplete="off"></p>
         <p class="acts"><button class="btn" type="submit">Envoyer ma demande</button><span id="status" role="status"></span>
-        <span class="aide">Ces informations servent uniquement à vous répondre, et sont effacées après 3\u00a0ans au plus. <a href="{r}confidentialite.html">Confidentialité</a></span></p>
+        <span class="aide">Après l’envoi, nous lisons votre demande et revenons vers vous par e-mail ou par téléphone. Vos informations ne servent qu’à vous répondre et sont effacées après 3\u00a0ans au plus. <a href="{r}confidentialite.html">Confidentialité</a></span></p>
       </form>
-      <div class="recu" id="recu" tabindex="-1" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14.5 24.5l6.5 6.5 13-14"/></svg><h3>C’est envoyé.</h3><p>Votre demande est bien arrivée au studio. Réponse sous 24 h ouvrées.</p></div>
-      <p class="mail">Ou par e-mail : <a id="mail" href="mailto:{EMAIL}">{EMAIL}</a><button class="cp" id="copy" type="button">Copier</button></p>
+      <div class="recu" id="recu" tabindex="-1" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14.5 24.5l6.5 6.5 13-14"/></svg><h3>Merci, votre demande est arrivée.</h3><p>Nous la lisons avec attention et revenons vers vous par e-mail ou par téléphone. Si c’est urgent, appelez-nous directement.</p></div>
+      <p class="mail">Vous préférez écrire ? <a id="mail" href="mailto:{EMAIL}">{EMAIL}</a><button class="cp" id="copy" type="button">Copier</button></p>
     </div>'''
 
 
-NOTE_MARQUES = 'Apple, iPhone, iPad, Mac, Apple Watch et App Store sont des marques d’Apple Inc. Google et Google Wallet sont des marques de Google LLC. MTX Studio est un studio indépendant.'
+NOTE_MARQUES = 'Apple, iPhone, iPad, Mac, Apple Watch et App Store sont des marques d’Apple Inc. Google et Google Wallet sont des marques de Google LLC. MTX Développement est un studio indépendant, sans lien avec ces sociétés.'
 
 
 # Version des feuilles de style et des scripts : les 8 premiers caractères du SHA-1 de leur contenu, ajoutés en ?v=
@@ -259,8 +261,8 @@ def accorder(html):
     html = bloc(html, 'langues', langues('', 'index.html'))
     html = bloc(html, 'hreflang', '\n' + alternances('index.html'))
     html = re.sub(r'(<(\w+)[^>]* data-prix="(\w+)"[^>]*>)[^<]*(</\2>)', lambda m: m[1] + prix(m[3]) + m[4], html)
-    html = re.sub(r'(sites web dès )\d[\d\u00a0 ]*€', lambda m: m[1] + prix('vitrine'), html)
-    html = re.sub(r'© \d{4}', f'© {ANNEE}', html)
+    html = re.sub(r'(sites internet dès )\d[\d\u00a0 ]*€', lambda m: m[1] + prix('vitrine'), html)
+    html = re.sub(r'© \d{4} [^,<]+,', f'© {ANNEE} {MARQUE},', html)
     html = re.sub(r'(http-equiv="Content-Security-Policy" content=")[^"]*', lambda m: m[1] + CSP, html)
 
     def donnees(m):

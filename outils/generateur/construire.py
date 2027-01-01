@@ -18,14 +18,14 @@ SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(HER
 
 TEXTES = [
     dict(out='mentions-legales.html', body='mentions-legales.html',
-         title='Mentions légales · MTX Studio',
+         title='Mentions légales · MTX Développement',
          desc='Mentions légales du site mtx-developpement.fr : éditeur, directeur de la publication, hébergeur, propriété intellectuelle et crédits des photos d’exemple.'),
     dict(out='confidentialite.html', body='confidentialite.html',
-         title='Confidentialité · MTX Studio',
+         title='Confidentialité · MTX Développement',
          desc='Ce que deviennent les demandes envoyées depuis mtx-developpement.fr, combien de temps elles sont gardées et comment exercer vos droits sur vos données.'),
     # Servie à n’importe quelle profondeur : liens et fichiers partent de la racine.
     dict(out='404.html', body='404.html', absolu=True, noindex=True,
-         title='Page introuvable · MTX Studio',
+         title='Page introuvable · MTX Développement',
          desc='Cette adresse n’existe pas ou plus sur mtx-developpement.fr. Retrouvez les sites web, la fidélité, les apps et l’IA du studio depuis l’accueil.'),
 ]
 

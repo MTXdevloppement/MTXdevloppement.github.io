@@ -1,4 +1,4 @@
-/* MTX Studio — pages construites (texte, assistance, pages de service) : menu mobile, et sur les pages de service
+/* MTX Développement — pages construites (texte, assistance, pages de service) : menu mobile, et sur les pages de service
    les mêmes apparitions au défilement que l'accueil (.fade, .step), coupées avec prefers-reduced-motion. */
 (() => {
   'use strict';
